@@ -8,13 +8,8 @@ test.beforeEach(async ({ page }) => {
 const CATEGORY = "/ua/catalogue/equipment/checkweigher/";
 /** Image wrapper of the first product card on a category page */
 const firstCardWrapper = (page: Page) => page.locator("[data-product-item] .skeleton").first();
-/**
- * Image wrapper of the first product card with a lazy picture. The first row of cards is eager
- * (it can be the largest element of the first screen) and never shows the skeleton hiding, so
- * the skeleton states are checked on a card further down.
- */
-const lazyCardWrapper = (page: Page) =>
-	page.locator('[data-product-item] .skeleton:has(> img[loading="lazy"])').first();
+/** What an unset background or a hidden alt text computes to */
+const TRANSPARENT = "rgba(0, 0, 0, 0)";
 
 /**
  * Holds back the requests that match `pattern` (and `only` accepts, or all of them) until the
@@ -56,6 +51,8 @@ const stylesheetsLoaded = (page: Page) =>
 
 const animationOf = (el: Locator) => el.evaluate((node) => getComputedStyle(node).animationName);
 const opacityOf = (el: Locator) => el.evaluate((node) => Number(getComputedStyle(node).opacity));
+const colorOf = (el: Locator) => el.evaluate((node) => getComputedStyle(node).color);
+const backgroundOf = (el: Locator) => el.evaluate((node) => getComputedStyle(node).backgroundColor);
 
 /** Opacity of every skeleton image on the page */
 const skeletonImageOpacities = (page: Page) =>
@@ -64,9 +61,9 @@ const skeletonImageOpacities = (page: Page) =>
 		.evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)));
 
 /**
- * The URLs of the first lazy card's picture (its src and every srcset file), read in a separate context
- * with scripts off, so nothing is cached for the page under test. Holding back only these keeps
- * the page's other pictures loading normally: delaying every image can tie up the browser's
+ * The URLs of the first card's picture (its src and every srcset file), read in a separate
+ * context with scripts off, so nothing is cached for the page under test. Holding back only these
+ * keeps the page's other pictures loading normally: delaying every image can tie up the browser's
  * connections (seen in Firefox).
  */
 async function firstCardImageUrls(browser: Browser): Promise<string[]> {
@@ -74,7 +71,7 @@ async function firstCardImageUrls(browser: Browser): Promise<string[]> {
 	const probePage = await probe.newPage();
 	await probePage.route("**/*.webp", (route) => route.abort());
 	await probePage.goto(CATEGORY, { waitUntil: "domcontentloaded" });
-	const urls = await lazyCardWrapper(probePage)
+	const urls = await firstCardWrapper(probePage)
 		.locator("img")
 		.evaluate((img) => {
 			const image = img as HTMLImageElement;
@@ -86,24 +83,53 @@ async function firstCardImageUrls(browser: Browser): Promise<string[]> {
 	return urls;
 }
 
+/**
+ * While loading: a gray block behind the picture, the picture itself not hidden (it paints as its
+ * bytes arrive, which keeps the largest element of the first screen visible), and its alt text
+ * invisible.
+ */
+async function expectLoadingState(wrapper: Locator) {
+	const img = wrapper.locator("img");
+	await expect(wrapper).not.toHaveAttribute("data-loaded", /.*/);
+	expect(await backgroundOf(wrapper)).not.toBe(TRANSPARENT);
+	expect(await opacityOf(img)).toBe(1);
+	expect(await colorOf(img)).toBe(TRANSPARENT);
+}
+
+/** Once loaded: no pulse, the box has its own background back and the alt text its color */
+async function expectLoadedState(wrapper: Locator, timeout = 10_000) {
+	const img = wrapper.locator("img");
+	await expect(wrapper).toHaveAttribute("data-loaded", "", { timeout });
+	await expect.poll(() => colorOf(img)).not.toBe(TRANSPARENT);
+	expect(await opacityOf(img)).toBe(1);
+	expect(await animationOf(wrapper)).toBe("none");
+}
+
 test.describe("image skeletons", () => {
-	test("pulse while the picture loads, then fade the picture in", async ({ page, browser }) => {
+	test("pulse while the picture loads, then show it", async ({ page, browser }) => {
 		const urls = await firstCardImageUrls(browser);
 		const releaseImages = holdImages(page, (url) => urls.includes(new URL(url).pathname));
 		await page.goto(CATEGORY, { waitUntil: "domcontentloaded" });
 		await expect(page.locator("html")).toHaveClass(/skeleton-on/);
+		await stylesheetsLoaded(page);
 
-		const wrapper = lazyCardWrapper(page);
-		await wrapper.scrollIntoViewIfNeeded();
-		const img = wrapper.locator("img");
+		const wrapper = firstCardWrapper(page);
 		await expect(wrapper).toHaveClass(/\bskeleton\b/);
-		await expect(wrapper).not.toHaveAttribute("data-loaded", /.*/);
+		await expectLoadingState(wrapper);
 		expect(await animationOf(wrapper)).not.toBe("none");
-		expect(await opacityOf(img)).toBe(0);
 
 		releaseImages();
+		await expectLoadedState(wrapper);
+	});
+
+	test("a picture that fails to load ends its skeleton", async ({ page, browser }) => {
+		const urls = await firstCardImageUrls(browser);
+		await page.route("**/_astro/*.webp", (route) =>
+			urls.includes(new URL(route.request().url()).pathname) ? route.abort() : route.continue()
+		);
+		await page.goto(CATEGORY, { waitUntil: "domcontentloaded" });
+		const wrapper = firstCardWrapper(page);
 		await expect(wrapper).toHaveAttribute("data-loaded", "", { timeout: 10_000 });
-		await expect.poll(() => opacityOf(img)).toBe(1);
 		expect(await animationOf(wrapper)).toBe("none");
 	});
 
@@ -113,10 +139,7 @@ test.describe("image skeletons", () => {
 
 		// Second visit: the picture comes from the cache, so it is marked loaded right away
 		await page.goto(CATEGORY, { waitUntil: "domcontentloaded" });
-		const wrapper = firstCardWrapper(page);
-		await expect(wrapper).toHaveAttribute("data-loaded", "", { timeout: 2_000 });
-		expect(await animationOf(wrapper)).toBe("none");
-		await expect.poll(() => opacityOf(wrapper.locator("img"))).toBe(1);
+		await expectLoadedState(firstCardWrapper(page), 2_000);
 	});
 
 	test("the skeleton stays up while the page scripts have not arrived", async ({
@@ -132,64 +155,48 @@ test.describe("image skeletons", () => {
 		// Deferred scripts hold up domcontentloaded, so only wait for the page to start
 		await page.goto(CATEGORY, { waitUntil: "commit" });
 
-		const wrapper = lazyCardWrapper(page);
-		await wrapper.scrollIntoViewIfNeeded();
-		const img = wrapper.locator("img");
+		const wrapper = firstCardWrapper(page);
 		await expect(page.locator("html")).toHaveClass(/skeleton-on/);
-		await expect(wrapper).not.toHaveAttribute("data-loaded", /.*/);
 		await stylesheetsLoaded(page);
-		expect(await opacityOf(img)).toBe(0);
-		const background = await wrapper.evaluate((el) => getComputedStyle(el).backgroundColor);
-		expect(background).not.toBe("rgba(0, 0, 0, 0)");
+		await expectLoadingState(wrapper);
 
 		// domcontentloaded waits for the deferred scripts, so after it they have run
 		releaseScripts();
 		await page.waitForLoadState("domcontentloaded");
-		await expect(wrapper).not.toHaveAttribute("data-loaded", /.*/);
-		expect(await opacityOf(img)).toBe(0);
+		await expectLoadingState(wrapper);
 
 		releaseImages();
-		await expect(wrapper).toHaveAttribute("data-loaded", "", { timeout: 15_000 });
-		await expect.poll(() => opacityOf(img)).toBe(1);
+		await expectLoadedState(wrapper, 15_000);
 	});
 
-	test("reduced motion: the gray block stays but does not pulse, the picture still shows", async ({
-		page,
-		browser,
-	}) => {
+	test("reduced motion: the gray block stays but does not pulse", async ({ page, browser }) => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		const urls = await firstCardImageUrls(browser);
 		const releaseImages = holdImages(page, (url) => urls.includes(new URL(url).pathname));
 		await page.goto(CATEGORY, { waitUntil: "domcontentloaded" });
-
-		const wrapper = lazyCardWrapper(page);
-		await wrapper.scrollIntoViewIfNeeded();
-		const img = wrapper.locator("img");
-		// The placeholder shows while loading, without the pulse
 		await expect(page.locator("html")).toHaveClass(/skeleton-on/);
-		await expect(wrapper).not.toHaveAttribute("data-loaded", /.*/);
-		expect(await animationOf(wrapper)).toBe("none");
-		const background = await wrapper.evaluate((el) => getComputedStyle(el).backgroundColor);
-		expect(background).not.toBe("rgba(0, 0, 0, 0)");
-		expect(await opacityOf(img)).toBe(0);
+		await stylesheetsLoaded(page);
 
-		// And the picture shows once it has loaded
+		const wrapper = firstCardWrapper(page);
+		await expectLoadingState(wrapper);
+		expect(await animationOf(wrapper)).toBe("none");
+
 		releaseImages();
-		await expect(wrapper).toHaveAttribute("data-loaded", "", { timeout: 10_000 });
-		await expect.poll(() => opacityOf(img)).toBe(1);
+		await expectLoadedState(wrapper);
 	});
 
 	/**
 	 * Scrolls every skeleton into view and checks that none is left hidden: each one whose
-	 * picture has loaded gets `data-loaded` and its picture reaches full opacity.
+	 * picture has loaded gets `data-loaded`, its picture is at full opacity and its alt text has
+	 * its color back.
 	 */
 	async function expectNothingStuck(page: Page, path: string) {
 		await page.goto(path, { waitUntil: "load" });
 		const wrappers = page.locator(".skeleton");
 		const count = await wrappers.count();
 		expect(count).toBeGreaterThan(0);
-		// Scroll down the page in steps so every lazy picture below the fold starts loading. The
-		// marquee logos keep moving, so Playwright's own scroll-into-view (which waits for a stable
+		// Scroll down the page in steps so every picture comes into view. The marquee logos keep
+		// moving, so Playwright's own scroll-into-view (which waits for a stable
 		// element) cannot be used.
 		const height = await page.evaluate(() => document.documentElement.scrollHeight);
 		for (let y = 0; y < height; y += 600) {
@@ -210,7 +217,9 @@ test.describe("image skeletons", () => {
 								.filter(({ img }) => img?.complete)
 								.filter(
 									({ el, img }) =>
-										!el.hasAttribute("data-loaded") || Number(getComputedStyle(img).opacity) !== 1
+										!el.hasAttribute("data-loaded") ||
+										Number(getComputedStyle(img).opacity) !== 1 ||
+										getComputedStyle(img).color === "rgba(0, 0, 0, 0)"
 								).length
 					),
 				{ timeout: 10_000 }
@@ -244,5 +253,6 @@ test.describe("no JavaScript", () => {
 		expect(opacities.length).toBeGreaterThan(0);
 		expect(opacities.every((o) => o === 1)).toBe(true);
 		expect(await animationOf(firstCardWrapper(page))).toBe("none");
+		expect(await colorOf(firstCardWrapper(page).locator("img"))).not.toBe(TRANSPARENT);
 	});
 });

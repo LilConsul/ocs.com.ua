@@ -308,7 +308,9 @@ test.describe("first screen from the first frame", () => {
 		);
 
 	for (const { path, block, count = 0 } of PAGES) {
-		test(`${path}: the hero, eager pictures and what follows are opaque`, async ({ page }) => {
+		test(`${path}: the hero, first-screen pictures and what follows are opaque`, async ({
+			page,
+		}) => {
 			await holdFailsafe(page);
 			await page.route("**/_astro/**/*.js", (route) => route.abort());
 			await page.goto(path, { waitUntil: "domcontentloaded" });
@@ -319,8 +321,9 @@ test.describe("first screen from the first frame", () => {
 			);
 			await expect(page.locator("html")).toHaveClass(/motion-on/);
 
+			// Every picture is eager; the first-screen ones are those not marked low priority
 			const hero = await paintedOpacity(
-				page.locator('.hero-rise, .hero-media, img[loading="eager"]')
+				page.locator('.hero-rise, .hero-media, img[loading="eager"]:not([fetchpriority="low"])')
 			);
 			const following = block ? await paintedOpacity(block(page)) : [];
 			// Still in hidden-state mode, so this is not a pass by the failsafe

@@ -34,7 +34,7 @@ export function initFeaturedGallery(stage: HTMLElement): void {
 		if (index === current) return;
 		current = index;
 		// The loading skeleton waits for the first photo only; a step ends it, so the photo the
-		// user asked for is never kept transparent
+		// user asked for never sits on a pulsing gray block
 		if (stage.classList.contains("skeleton")) markLoaded(stage);
 		images.forEach((img, i) => {
 			img.hidden = i !== index;
