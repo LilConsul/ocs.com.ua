@@ -140,6 +140,7 @@ const titleParts = (entry: EquipmentEntry) => {
 												format="webp"
 												class="relative h-full max-h-80 w-full object-contain mix-blend-multiply"
 												loading="lazy"
+												fetchpriority="low"
 												hidden={i > 0}
 											/>
 										))}
@@ -227,6 +228,7 @@ const titleParts = (entry: EquipmentEntry) => {
 													format="webp"
 													class="h-full max-h-28 w-full object-contain mix-blend-multiply"
 													loading="lazy"
+													fetchpriority="low"
 													hidden={i > 0}
 												/>
 											))}

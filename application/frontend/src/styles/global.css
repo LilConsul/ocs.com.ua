@@ -473,15 +473,16 @@ html.motion-on .eyebrow-rule:not([data-revealed]) {
 }
 
 /* Picture loading skeletons (shadcn style). Put `skeleton` on the box that holds a picture:
- * while the picture loads the box is a gray block and the picture is transparent (except an
- * eager picture, `loading="eager"`: it can be the largest element of the first screen, and
- * Lighthouse ignores an element until it is visible, so it paints as it arrives);
+ * while the picture loads the box is a gray block. The picture itself is never hidden: it paints
+ * as its bytes arrive (the largest element of the first screen must, and Lighthouse ignores an
+ * element until it is visible), and until then it is empty, so the gray block shows through.
+ * Only its alt text is hidden, which a browser draws in an empty picture's box while it loads.
  * src/lib/image-skeleton.ts sets [data-loaded] on load (or error), the box gets its own
- * background back and the picture shows. This applies only under `html.skeleton-on`, which
- * skeleton-on.js sets in <head> whenever JavaScript runs, so without JavaScript pictures simply
- * show. It does not depend on reduced motion: the block is a placeholder, not an animation. The
- * pulse and the fade are added only when motion is allowed.
- * The pulse animates the background, not opacity, so badges inside the box stay steady. */
+ * background back and the alt text its color. This applies only under `html.skeleton-on`, which
+ * skeleton-on.js sets in <head> whenever JavaScript runs, so without JavaScript nothing changes.
+ * It does not depend on reduced motion: the block is a placeholder, not an animation. The pulse
+ * is added only when motion is allowed. It animates the background, not opacity, so badges
+ * inside the box stay steady. */
 @keyframes skeleton-pulse {
 	50% {
 		background-color: color-mix(in oklab, var(--color-skeleton) 55%, transparent);
@@ -492,26 +493,14 @@ html.skeleton-on .skeleton:not([data-loaded]) {
 	background-color: var(--color-skeleton);
 }
 
-html.skeleton-on .skeleton:not([data-loaded]) > img:not([loading="eager"]),
-html.skeleton-on .skeleton:not([data-loaded]) > picture > img:not([loading="eager"]) {
-	opacity: 0;
+html.skeleton-on .skeleton:not([data-loaded]) > img,
+html.skeleton-on .skeleton:not([data-loaded]) > picture > img {
+	color: transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	html.skeleton-on .skeleton:not([data-loaded]) {
 		animation: skeleton-pulse var(--dur-pulse) var(--ease-in-out-pulse) infinite;
-	}
-
-	/* Keeps the component's own transform transition (hover zoom) and its duration, and adds the
-	 * fade. A stepped gallery photo goes from display:none to visible, which never transitions,
-	 * so photo changes still cut instantly. */
-	html.skeleton-on .skeleton > img,
-	html.skeleton-on .skeleton > picture > img {
-		transition-property: opacity, transform, translate, scale, rotate;
-		transition-duration:
-			var(--dur-base), var(--tw-duration, var(--dur-base)), var(--tw-duration, var(--dur-base)),
-			var(--tw-duration, var(--dur-base)), var(--tw-duration, var(--dur-base));
-		transition-timing-function: var(--ease-out-quart);
 	}
 }
 

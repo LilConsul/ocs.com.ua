@@ -201,6 +201,7 @@ const thumbBase =
 								format="webp"
 								class="pointer-events-none h-full w-full object-contain transition-transform duration-(--dur-fast) motion-safe:group-hover/thumb:scale-105"
 								loading="lazy"
+								fetchpriority="low"
 							/>
 						</button>
 					</li>
@@ -268,6 +269,7 @@ const thumbBase =
 				{...lightboxProps(galleryImages[0])}
 				class="border-border-subtle/50 max-h-full max-w-full rounded-lg border bg-white object-contain shadow-lg select-none"
 				loading="lazy"
+				fetchpriority="low"
 				draggable="false"
 			/>
 
@@ -313,6 +315,7 @@ const thumbBase =
 							sizes="80px"
 							format="webp"
 							loading="lazy"
+							fetchpriority="low"
 							class="pointer-events-none h-full w-full object-contain"
 						/>
 					</button>

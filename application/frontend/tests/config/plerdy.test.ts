@@ -23,6 +23,13 @@ describe("plerdy on demand", () => {
 		expect(script).not.toMatch(/setTimeout|setInterval|requestIdleCallback/);
 	});
 
+	it("never starts on a page lifecycle event, so a prerendered page cannot load it", () => {
+		// A prerendered page gets load, visibility and activation events but no trusted input
+		expect(script).not.toMatch(
+			/prerenderingchange|visibilitychange|pageshow|DOMContentLoaded|readystatechange|["']load["']/
+		);
+	});
+
 	it("keeps Plerdy's snippet values", () => {
 		expect(script).toContain("4032906a023912ef8712153f97e74d4c");
 		expect(script).toContain("83066");

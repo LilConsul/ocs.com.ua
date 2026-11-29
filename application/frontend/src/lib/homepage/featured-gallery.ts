@@ -29,13 +29,12 @@ export function initFeaturedGallery(stage: HTMLElement): void {
 	const dots = Array.from(stage.querySelectorAll<HTMLElement>("[data-gallery-dot]"));
 
 	let current = 0;
-	let preloaded = false;
 
 	const show = (index: number) => {
 		if (index === current) return;
 		current = index;
 		// The loading skeleton waits for the first photo only; a step ends it, so the photo the
-		// user asked for is never kept transparent
+		// user asked for never sits on a pulsing gray block
 		if (stage.classList.contains("skeleton")) markLoaded(stage);
 		images.forEach((img, i) => {
 			img.hidden = i !== index;
@@ -46,16 +45,6 @@ export function initFeaturedGallery(stage: HTMLElement): void {
 		});
 	};
 
-	// Hidden photos are lazy and would not load until shown, which would flash a blank frame
-	const preload = () => {
-		if (preloaded) return;
-		preloaded = true;
-		for (const img of images) img.loading = "eager";
-	};
-
-	stage.addEventListener("pointerenter", (event) => {
-		if (event.pointerType === "mouse") preload();
-	});
 	// Touch and pen: a horizontal swipe steps through the photos. The stage allows vertical panning
 	// (`touch-action: pan-y`) so scrolling the page still works.
 	let startX = 0;
@@ -75,7 +64,6 @@ export function initFeaturedGallery(stage: HTMLElement): void {
 		const step = swipeDirection(event.clientX - startX, event.clientY - startY);
 		if (step === 0) return;
 		swiped = true;
-		preload();
 		show(Math.min(images.length - 1, Math.max(0, current + step)));
 	});
 	stage.addEventListener("pointercancel", () => {
@@ -89,7 +77,6 @@ export function initFeaturedGallery(stage: HTMLElement): void {
 
 	stage.addEventListener("pointermove", (event) => {
 		if (event.pointerType !== "mouse") return;
-		preload();
 		const rect = stage.getBoundingClientRect();
 		show(indexFromPosition(event.clientX - rect.left, rect.width, images.length));
 	});

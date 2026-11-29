@@ -1,6 +1,7 @@
 /**
- * Loading skeletons for pictures. A `.skeleton` wrapper shows a gray block and keeps its picture
- * transparent (global.css, only under `html.skeleton-on`) until `data-loaded` is set on it.
+ * Loading skeletons for pictures. A `.skeleton` wrapper shows a gray block behind its picture and
+ * hides the picture's alt text (global.css, only under `html.skeleton-on`) until `data-loaded` is
+ * set on it. The picture itself is never hidden, so it paints as its bytes arrive.
  *
  * skeleton-on.js (inlined in <head>) already does that as pictures load, with a capturing
  * `load`/`error` listener, so skeletons never wait for this bundle. This module sweeps up what
@@ -8,7 +9,7 @@
  * wrapper is first looked at, and markup inserted later with `innerHTML` (call it again then).
  * A failed picture is marked on `error`, so it never stays hidden. Safe to call repeatedly.
  * Without JavaScript `skeleton-on` is not set and nothing is hidden. With reduced motion the gray
- * block stays but it does not pulse and the picture does not fade.
+ * block stays but it does not pulse.
  */
 const watched = new WeakSet<Element>();
 
@@ -21,7 +22,7 @@ function pictureOf(wrapper: Element): HTMLImageElement | null {
 }
 
 /**
- * Ends a skeleton now: the pulse stops and its pictures show. A gallery calls it when the user
+ * Ends a skeleton now: the pulse stops and the gray block goes. A gallery calls it when the user
  * steps to another photo, so the new photo cuts in as soon as it has loaded instead of waiting
  * for the first one.
  */
