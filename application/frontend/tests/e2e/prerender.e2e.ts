@@ -56,7 +56,10 @@ test.describe("catalogue prerender", () => {
 		expect(attempts).toEqual([]);
 	});
 
-	test("hovering a catalogue link does not load Plerdy", async ({ page }) => {
+	// Smoke check only: no prerendered page runs under DevTools (see the top of this file), so this
+	// cannot catch a prerender loading Plerdy. tests/config/plerdy.test.ts pins what prevents that:
+	// Plerdy starts on trusted input only, never on a lifecycle event a prerendered page receives.
+	test("smoke: hovering a catalogue link loads Plerdy at most once", async ({ page }) => {
 		let plerdy = 0;
 		await page.context().route(PLERDY, (route) => {
 			plerdy += 1;

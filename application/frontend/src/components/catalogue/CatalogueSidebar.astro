@@ -240,6 +240,7 @@ const sections = [
 
 <script>
 	import { observeReveals } from "@/lib/anims/reveal";
+	import { eagerAllPictures } from "@/lib/eager-after-load";
 	import { initImageSkeletons } from "@/lib/image-skeleton";
 
 	const toggleBtn = document.getElementById("mobile-filter-toggle");
@@ -413,6 +414,8 @@ const sections = [
 			results.innerHTML = nextResults.innerHTML;
 			observeReveals(results);
 			initImageSkeletons(results);
+			// The page has loaded long ago: the swapped-in cards download now, like the first page's
+			eagerAllPictures(results);
 			setupProductSearch();
 
 			syncChrome(next);
@@ -536,6 +539,7 @@ const sections = [
 				results.innerHTML = savedResultsHTML;
 				observeReveals(results);
 				initImageSkeletons(results);
+				eagerAllPictures(results);
 				savedResultsHTML = null;
 			}
 			return;
