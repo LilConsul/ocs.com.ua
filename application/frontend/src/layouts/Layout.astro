@@ -176,10 +176,13 @@ const defaultDescription =
 		/>
 		<script>
 			import "@/lib/anims/runtime";
+			import { loadPicturesAfterLoad } from "@/lib/eager-after-load";
 			import { initImageSkeletons } from "@/lib/image-skeleton";
 
 			// skeleton-on.js (in <head>) ends skeletons as pictures load; this sweeps up the rest
 			initImageSkeletons();
+			// Pictures below the first screen start downloading as soon as the page has loaded
+			loadPicturesAfterLoad();
 		</script>
 		<script>
 			const progress = document.querySelector<HTMLElement>("[data-scroll-progress]");

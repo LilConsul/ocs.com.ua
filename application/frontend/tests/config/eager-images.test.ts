@@ -21,9 +21,26 @@ const files = astroFiles(SRC).map((path) => ({
 const pictureTags = (text: string) => text.match(/<(Image|img)\s[^>]*>/g) ?? [];
 
 describe("picture loading", () => {
-	it("no picture in src is lazy", () => {
+	it("no first-screen picture is low priority", () => {
+		// Eager is for the first screen; every other picture is lazy and low priority, and
+		// src/lib/eager-after-load.ts makes it eager once the page has loaded
 		const offenders = files
-			.filter((f) => /loading=\{?\s*["']lazy|"eager"\s*:\s*"lazy"/.test(f.text))
+			.filter((f) =>
+				pictureTags(f.text).some(
+					(tag) => /loading="eager"/.test(tag) && /fetchpriority="low"/.test(tag)
+				)
+			)
+			.map((f) => f.path);
+		expect(offenders).toEqual([]);
+	});
+
+	it("every lazy picture is low priority", () => {
+		const offenders = files
+			.filter((f) =>
+				pictureTags(f.text).some(
+					(tag) => /loading="lazy"/.test(tag) && !/fetchpriority="low"/.test(tag)
+				)
+			)
 			.map((f) => f.path);
 		expect(offenders).toEqual([]);
 	});
@@ -35,15 +52,14 @@ describe("picture loading", () => {
 		expect(offenders).toEqual(["components/Header.astro"]);
 	});
 
-	it("every eager picture that is not first-screen is low priority", () => {
-		// A literal loading="eager" must come with a fetchpriority (high for a main picture)
-		const offenders = files
-			.flatMap((f) =>
-				pictureTags(f.text)
-					.filter((tag) => /loading="eager"/.test(tag) && !/fetchpriority=/.test(tag))
-					.map(() => f.path)
-			)
-			.sort();
-		expect(offenders).toEqual([]);
+	it("cards below the first row are lazy and low priority", () => {
+		for (const name of [
+			"components/catalogue/ProductCard.astro",
+			"components/wiki/WikiCard.astro",
+		]) {
+			const text = files.find((f) => f.path === name)?.text ?? "";
+			expect(text).toContain('loading={eager ? "eager" : "lazy"}');
+			expect(text).toContain('fetchpriority={eager ? (index === 0 ? "high" : undefined) : "low"}');
+		}
 	});
 });

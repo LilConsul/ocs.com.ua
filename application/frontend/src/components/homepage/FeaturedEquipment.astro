@@ -139,7 +139,7 @@ const titleParts = (entry: EquipmentEntry) => {
 												sizes={spotlightSizes(src)}
 												format="webp"
 												class="relative h-full max-h-80 w-full object-contain mix-blend-multiply"
-												loading="eager"
+												loading="lazy"
 												fetchpriority="low"
 												hidden={i > 0}
 											/>
@@ -227,7 +227,7 @@ const titleParts = (entry: EquipmentEntry) => {
 													sizes={rowSizes(src)}
 													format="webp"
 													class="h-full max-h-28 w-full object-contain mix-blend-multiply"
-													loading="eager"
+													loading="lazy"
 													fetchpriority="low"
 													hidden={i > 0}
 												/>
