@@ -167,7 +167,7 @@ for (const lang of ["ua", "en"]) {
 			expect(await shownIndex()).toBe(last);
 		});
 
-		test("spotlight photos have a srcset and hidden ones load eagerly after the first step", async ({
+		test("spotlight photos have a srcset and hidden ones load before any step", async ({
 			page,
 		}) => {
 			await page.setViewportSize({ width: 1440, height: 1000 });
@@ -180,16 +180,18 @@ for (const lang of ["ua", "en"]) {
 			for (let i = 0; i < count; i++) {
 				await expect(images.nth(i)).toHaveAttribute("srcset", /\.webp \d+w/);
 				await expect(images.nth(i)).toHaveAttribute("sizes", /.+/);
+				await expect(images.nth(i)).toHaveAttribute("loading", "eager");
 			}
-			const loadings = () =>
-				images.evaluateAll((els) => els.map((el) => (el as HTMLImageElement).loading));
-			expect((await loadings()).slice(1)).not.toContain("eager");
-			const box = await stage.boundingBox();
-			if (!box) throw new Error("stage has no box");
-			await page.mouse.move(box.x + box.width * 0.95, box.y + box.height / 2);
+			// No hover or swipe: the hidden photos are already downloaded
 			await expect
-				.poll(() => images.evaluateAll((els) => els.map((el) => (el as HTMLImageElement).loading)))
-				.toEqual(Array(count).fill("eager"));
+				.poll(() =>
+					images.evaluateAll((els) =>
+						els.map(
+							(el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0
+						)
+					)
+				)
+				.toEqual(Array(count).fill(true));
 		});
 
 		test("a photo change cuts instantly with no animation", async ({ page }) => {
