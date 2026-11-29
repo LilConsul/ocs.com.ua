@@ -241,3 +241,43 @@ Expected: all PASS.
 git add AGENTS.md docs/info/pagespeed.md
 git commit -m "docs: describe eager pictures, skeleton and prerender rules"
 ```
+
+### Task 5: Below-the-fold pictures lazy until `load`, then eager
+
+Added after Task 4 stopped at the PageSpeed gate (home 84 to 77). The user picked "start after
+page load"; the spec's Pictures approach and Design step 1 are updated.
+
+**Files:**
+
+- Create: `application/frontend/src/lib/eager-after-load.ts`
+- Modify: `src/layouts/Layout.astro` (bundle script), every component with
+  `loading="eager" fetchpriority="low"`, `ProductCard.astro`, `WikiCard.astro`
+- Test: `tests/lib/eager-after-load.test.ts`, `tests/config/eager-images.test.ts`,
+  `tests/e2e/pictures.e2e.ts`
+
+**Interfaces:**
+
+- Produces: `loadPicturesAfterLoad(doc: Document = document, win: Window = window): void` and
+  `eagerAllPictures(root: ParentNode): number` (returns how many it switched).
+
+- [ ] **Step 1: Failing tests.** Unit: `eagerAllPictures` switches every `img[loading="lazy"]`
+  to eager and leaves other images alone; `loadPicturesAfterLoad` waits for `load` when
+  `readyState` is not `complete` and runs at once when it is. Config: no literal
+  `loading="eager"` with `fetchpriority="low"`; every literal `loading="lazy"` has
+  `fetchpriority="low"`. E2e (all browsers): on `/ua/` at 1440x1000, after `load`, every
+  non-hidden `img` reaches `complete && naturalWidth > 0` without scrolling, and the served HTML
+  has lazy pictures.
+
+- [ ] **Step 2: Run them.** Expected: FAIL (module missing, eager+low tags, no lazy in HTML).
+
+- [ ] **Step 3: Implement.** Components back to `loading="lazy" fetchpriority="low"` for
+  non-first-screen pictures (cards: `loading={eager ? "eager" : "lazy"}`); call
+  `loadPicturesAfterLoad()` from the Layout bundle script.
+
+- [ ] **Step 4: Run unit and the touched e2e suites.** Expected: PASS in all browsers.
+
+- [ ] **Step 5: Lighthouse gate again** (home, category, product vs baseline `ee23866`).
+  Expected: home score and LCP within 0.2 s of baseline.
+
+- [ ] **Step 6: Commit** `perf(frontend): load pictures below the fold right after page load`,
+  then Task 4's docs.

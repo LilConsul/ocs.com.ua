@@ -39,11 +39,16 @@ the click.
 
 Pictures:
 
-- **Eager in the HTML, low priority (picked by the user).** Every `<Image>` gets
+- Eager in the HTML, low priority (picked first, then dropped). Every `<Image>` gets
   `loading="eager"`; the LCP picture keeps `fetchpriority="high"`, every other one gets
-  `fetchpriority="low"`. Starts downloads earliest; costs more data per page.
-- Lazy in the HTML, switched to eager after `load` (not picked): safest for the score, but
-  downloads start later.
+  `fetchpriority="low"`. Built and measured: home went from 84 to 77 in Lighthouse mobile and
+  LCP from 4.0 s to 5.3 s, because 73 low-priority pictures still share the connection with the
+  main one.
+- **Lazy in the HTML, switched to eager after `load` (picked by the user after that
+  measurement).** First-screen pictures stay eager; every other picture is
+  `loading="lazy" fetchpriority="low"` in the HTML, and a script sets them all to eager once
+  the page's `load` event has fired. The first screen loads as before; the rest download right
+  after, before the visitor scrolls.
 
 Pages:
 
@@ -53,9 +58,11 @@ Pages:
 
 ## Design
 
-1. Pictures: all `loading="lazy"` in components become `loading="eager"`; add
-   `fetchpriority="low"` to every picture that is not the page's LCP picture. Gallery photos
-   hidden with `hidden` stay as they are (eager is fine, they are low priority).
+1. Pictures: first-screen pictures (the main picture, the first row of cards) are
+   `loading="eager"`, the main one with `fetchpriority="high"`. Every other picture is
+   `loading="lazy" fetchpriority="low"`. After the window `load` event, a script in the
+   `Layout.astro` bundle sets every `img[loading="lazy"]` to `loading="eager"`, so they all
+   download without a scroll. Without JavaScript they stay natively lazy.
 1. Skeleton: stop hiding pictures with `opacity: 0`. While `.skeleton:not([data-loaded])`, the
    picture stays at full opacity but its alt text is invisible (`color: transparent`, and
    whatever each engine needs to drop the broken-image icon and alt box). The wrapper's gray
@@ -67,8 +74,9 @@ Pages:
    rule matching `/*/catalogue/equipment/*` and `/*/catalogue/industry/*`, eagerness
    `moderate`. Astro's `experimental.clientPrerender` is not used: it would turn every prefetch
    into a prerender.
-1. Update `AGENTS.md`, `docs/info/pagespeed.md` and the skeleton comments to the new rules (all
-   eager, low priority, skeleton hides alt text not the picture).
+1. Update `AGENTS.md`, `docs/info/pagespeed.md` and the skeleton comments to the new rules (first
+   screen eager, the rest lazy until `load` and then eager, skeleton hides alt text not the
+   picture).
 
 ## Constraints
 

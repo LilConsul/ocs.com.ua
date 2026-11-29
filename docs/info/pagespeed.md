@@ -77,12 +77,14 @@ flowchart LR
 
 - **Icons:** `<MaterialIcon>` or Lucide, never an icon font. After adding a name, run `uv run application/frontend/scripts/icon-shapes.py`.
 - **Fonts:** only `src/styles/fonts.css`. The core files are made by `uv run application/frontend/scripts/subset-fonts.py`; rarer characters come from "rest" files that download only where they are used.
-- **First screen:** nothing that can be the largest element starts at opacity 0. The main picture is `loading="eager"` with `fetchpriority="high"`.
+- **First screen:** nothing that can be the largest element starts at opacity 0. First-screen pictures are `loading="eager"`: the main picture (or the first card of a listing) with `fetchpriority="high"`, the rest of the first row with none. The loading skeleton hides only a picture's alt text, never the picture.
+- **Below the first screen:** pictures are `loading="lazy" fetchpriority="low"` in the HTML. `src/lib/eager-after-load.ts` switches them to eager after the `load` event, once the main picture has painted (its Largest Contentful Paint entry; 3 s fallback for a prerendered page or a browser without that API), so they are downloaded before the visitor scrolls. Making them eager in the HTML instead was measured: home dropped from 84 to 77 in local Lighthouse (LCP 4.0 to 5.3 s), because 73 low-priority downloads still share the connection with the main picture. Switching right at `load` was not enough either: locally `load` fires at about 0.2 s, the hero paints at about 0.7 s, and downloads started in between count against LCP.
+- **Catalogue pages:** catalogue and industry links are prerendered on hover in Chromium through `src/lib/speculation-rules.ts` (inlined in `<head>` by `Layout.astro`); other links keep Astro's hover prefetch.
 - **Pictures:** `sizes` is the painted box. `src/lib/contain-scale.ts` does the arithmetic for contained photos.
 - **Third parties:** Plerdy waits for a real input, the map for the visitor to come near. No timers: a timer can land inside a Lighthouse run. Visitors who never interact are not recorded by Plerdy.
 - **Contrast:** `text-industrial-gray` without an opacity suffix for text.
 
-`bun run test:e2e` checks these: `a11y.e2e.ts` (axe on every page type, two languages, two widths), `weight.e2e.ts` and `fonts.e2e.ts` (requests, fonts, picture sizes), `motion.e2e.ts` (first screen). There is no Lighthouse in CI, its score varies too much to gate on.
+`bun run test:e2e` checks these: `a11y.e2e.ts` (axe on every page type, two languages, two widths), `weight.e2e.ts` and `fonts.e2e.ts` (requests, fonts, picture sizes), `motion.e2e.ts` (first screen), `skeleton.e2e.ts` (loading skeletons), `prerender.e2e.ts` (catalogue prerender, Chromium); `pictures.e2e.ts` (pictures below the first screen load without a scroll); `tests/config/eager-images.test.ts` keeps eager for the first screen and lazy plus low priority for the rest. There is no Lighthouse in CI, its score varies too much to gate on.
 
 ## How it was measured
 
