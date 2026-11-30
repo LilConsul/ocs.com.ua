@@ -331,6 +331,18 @@
       "adres": [
         "Kyiv"
       ]
+    },
+    {
+      "equipment": {
+        "md": 4,
+        "cw": 0,
+        "tqs": 0
+      },
+      "name": {
+        "ua": "Вінницька птахофабрика",
+        "en": "Vinnytsia Poultry Farm"
+      },
+      "website": "https://mhp.com.ua"
     }
   ],
   "household": [
