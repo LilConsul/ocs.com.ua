@@ -343,6 +343,18 @@
         "en": "Vinnytsia Poultry Farm"
       },
       "website": "https://mhp.com.ua"
+    },
+    {
+      "equipment": {
+        "md": 1,
+        "cw": 0,
+        "tqs": 0
+      },
+      "name": {
+        "ua": "Глобинський м'ясокомбінат",
+        "en": "Globino Meat Processing Plant"
+      },
+      "website": "https://corp.globino.ua"
     }
   ],
   "household": [
