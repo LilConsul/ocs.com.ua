@@ -35,19 +35,6 @@
     },
     {
       "name": {
-        "en": "Zolote Zerno",
-        "ua": "Золоте Зерно"
-      },
-      "website": "https://zolote-zerno.com.ua",
-      "logo": "/assets/partners/zolote-zerno.webp",
-      "equipment": {
-        "md": 1,
-        "cw": 0,
-        "tqs": 0
-      }
-    },
-    {
-      "name": {
         "en": "Zveni Gora",
         "ua": "Звени Гора"
       },
@@ -257,15 +244,15 @@
     },
     {
       "name": {
-        "en": "DKPK",
-        "ua": "ДКПК"
+        "en": "Dnipro Food Concentrates Plant",
+        "ua": "Дніпровський комбінат харчових концентратів"
       },
       "equipment": {
-        "md": 2,
+        "md": 3,
         "cw": 0,
         "tqs": 0
       },
-      "website": "https://www.dkpk.dp.ua/",
+      "website": "https://zolote-zerno.com.ua",
       "logo": "/assets/partners/dkpk.webp",
       "adres": [
         "Dnipro"
@@ -355,6 +342,19 @@
         "en": "Globino Meat Processing Plant"
       },
       "website": "https://corp.globino.ua"
+    },
+    {
+      "equipment": {
+        "md": 0,
+        "cw": 1,
+        "tqs": 0
+      },
+      "name": {
+        "ua": "Звенигородський сироробний комбінат",
+        "en": "Zvenyhorodka Cheese Plant"
+      },
+      "website": "https://zvenigora.com",
+      "logo": "/assets/partners/2026-12-01-17.49.33.webp"
     }
   ],
   "household": [
