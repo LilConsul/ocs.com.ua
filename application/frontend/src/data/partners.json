@@ -355,6 +355,19 @@
       },
       "website": "https://zvenigora.com",
       "logo": "/assets/partners/2026-12-01-17.49.33.webp"
+    },
+    {
+      "equipment": {
+        "md": 1,
+        "cw": 1,
+        "tqs": 0
+      },
+      "name": {
+        "ua": "Надєжда",
+        "en": "Nadezhda L"
+      },
+      "website": "https://lesaffre.ua",
+      "logo": "/assets/partners/2026-12-01-18.26.52.webp"
     }
   ],
   "household": [
