@@ -65,13 +65,13 @@
     {
       "name": {
         "en": "Mondelez International",
-        "ua": "Mondelez International"
+        "ua": "Монделіс Україна"
       },
       "website": "https://www.mondelezinternational.com/ukraine/",
       "logo": "/assets/partners/mondelez.webp",
       "equipment": {
-        "md": 2,
-        "cw": 9,
+        "md": 4,
+        "cw": 11,
         "tqs": 0
       },
       "adres": [
