@@ -301,12 +301,13 @@
       },
       "adres": [
         "Kryvyi Rih"
-      ]
+      ],
+      "website": "https://lesaffre.ua"
     },
     {
       "name": {
-        "en": "Skvyryanka",
-        "ua": "Сквирянка"
+        "en": "Skvyrskyi Grain Processing Factory",
+        "ua": "Сквирський комбінат хлібопродуктів"
       },
       "equipment": {
         "md": 5,
