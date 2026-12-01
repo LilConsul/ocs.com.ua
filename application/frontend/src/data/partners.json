@@ -158,13 +158,13 @@
     {
       "name": {
         "en": "Lantmännen",
-        "ua": "Lantmännen"
+        "ua": "ЛАНТМАННЕН АКСА"
       },
       "website": "https://lantmannen.ua",
       "logo": "/assets/partners/lantmannen.webp",
       "equipment": {
         "md": 2,
-        "cw": 1,
+        "cw": 2,
         "tqs": 0
       },
       "adres": [
