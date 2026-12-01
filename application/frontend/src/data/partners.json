@@ -489,6 +489,19 @@
       "adres": [
         "Rivne"
       ]
+    },
+    {
+      "equipment": {
+        "md": 0,
+        "cw": 1,
+        "tqs": 0
+      },
+      "name": {
+        "en": "Amway",
+        "ua": "Amway"
+      },
+      "website": "https://www.amway.ua",
+      "logo": "/assets/partners/amway_-logo-.svg.webp"
     }
   ],
   "pharma": [
