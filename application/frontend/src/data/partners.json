@@ -368,6 +368,19 @@
       },
       "website": "https://lesaffre.ua",
       "logo": "/assets/partners/2026-12-01-18.26.52.webp"
+    },
+    {
+      "equipment": {
+        "md": 0,
+        "cw": 1,
+        "tqs": 0
+      },
+      "name": {
+        "en": "Dominik",
+        "ua": "Домінік"
+      },
+      "website": "https://dominik.ua",
+      "logo": "/assets/partners/2026-12-01-18.31.53.webp"
     }
   ],
   "household": [
