@@ -452,18 +452,6 @@
       "adres": [
         "Rivne"
       ]
-    },
-    {
-      "equipment": {
-        "md": 0,
-        "cw": 0,
-        "tqs": 0
-      },
-      "name": {
-        "ua": "Інтерфіл",
-        "en": "Interfill"
-      },
-      "logo": "/assets/partners/fareva_logo.webp"
     }
   ],
   "pharma": [
