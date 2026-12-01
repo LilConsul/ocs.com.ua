@@ -141,22 +141,6 @@
     },
     {
       "name": {
-        "en": "MacCoffee",
-        "ua": "MacCoffee"
-      },
-      "website": "https://maccoffee.ua",
-      "logo": "/assets/partners/maccoffee.webp",
-      "equipment": {
-        "md": 0,
-        "cw": 1,
-        "tqs": 0
-      },
-      "adres": [
-        "Cherkasy"
-      ]
-    },
-    {
-      "name": {
         "en": "Lantmännen",
         "ua": "ЛАНТМАННЕН АКСА"
       },
@@ -395,6 +379,19 @@
       },
       "website": "https://maccoffee.ua",
       "logo": "/assets/partners/2026-12-01-18.44.03.webp"
+    },
+    {
+      "equipment": {
+        "md": 3,
+        "cw": 4,
+        "tqs": 0
+      },
+      "name": {
+        "ua": "Якобз Дау Егбертс Україна",
+        "en": "Jacobs Douwe Egberts Ukraina"
+      },
+      "website": "https://www.jacobs.ua",
+      "logo": "/assets/partners/6ca05411-3a96-4c8b-b560-1e38564ff3b9.webp"
     }
   ],
   "household": [
