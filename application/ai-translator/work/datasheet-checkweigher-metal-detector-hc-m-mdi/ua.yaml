@@ -5,6 +5,10 @@ product:
   variant: ''
   category: Контрольно динамічні ваги з металодетектором
   url: https://ocs.com.ua/ua/catalogue/equipment/checkweigher/hc-m-mdi
+approved:
+- path: block[2].aside[1].items[0]
+  reason: Owner decision. The advantage names the two reject devices (metal and wrong weight)
+    instead of the optional stainless steel conveyor belt.
 cover:
   image: images/cover.svg
   clip:

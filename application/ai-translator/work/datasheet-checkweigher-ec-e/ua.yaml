@@ -5,6 +5,9 @@ product:
   variant: BASIS
   category: Контрольно динамічні ваги
   url: https://ocs.com.ua/ua/catalogue/equipment/checkweigher/ec-e
+approved:
+- path: block[3].rows[3].value
+  reason: Owner decision. IP54 is listed next to IP65, as on the website product page.
 cover:
   image: images/cover.svg
   clip:

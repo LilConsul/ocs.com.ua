@@ -109,7 +109,7 @@ The human reads the PDF and says what to change. The agent edits `ua.yaml`, rend
 
 - An existing `ua.yaml` may hold earlier corrections. The agent edits it and does not translate from scratch unless asked.
 - To drop a row, it is removed from both `en.yaml` and `ua.yaml`, since lint requires equal lists. Extracting again with `--force` brings it back.
-- A correction that changes a fact of the source is applied, and the agent says what the source states.
+- A correction that changes a fact of the source is applied, and the agent says what the source states. If it changes the numbers of a text, the path of that text goes into the `approved` list of `ua.yaml` with the reason, and lint reports it as a warning instead of an error.
 - A correction that other datasheets can repeat is proposed as a glossary row or style rule.
 
 ## The glossary
@@ -152,7 +152,7 @@ flowchart LR
 | Subject    | Error (exit code 1)                                                                                                                                                   | Warning only                                         |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Structure  | Different blocks or list lengths, a changed model, variant, image, drawing clip or page, row note, matrix mark or cover value, a cover or notes page in only one file | -                                                    |
-| Numbers    | A text whose numbers or footnote marks differ from its English counterpart; a decimal comma or thousands comma                                                        | -                                                    |
+| Numbers    | A text whose numbers or footnote marks differ from its English counterpart; a decimal comma or thousands comma                                                        | The same difference in a text listed in `approved`   |
 | Source PDF | A number in `en.yaml` that the source does not have                                                                                                                   | A source number missing from `en.yaml`               |
 | Wording    | An `Avoid` fragment                                                                                                                                                   | A glossary term not rendered with its `UA` wording   |
 | Branding   | A known WIPOTEC contact or rights line in `ua.yaml` or in the text of the output PDF                                                                                  | -                                                    |

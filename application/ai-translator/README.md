@@ -37,7 +37,7 @@ uv run playwright install chromium
 Lint errors: changed block structure or non-text values (`product.model`/`variant`, images,
 drawing clips and pages, row `note` numbers, matrix cells, the cover `image`/`clip`/`label`), a
 `cover` or `notes` present in only one of `en.yaml` and `ua.yaml`, numbers or footnote marks that differ
-from `en.yaml`, numbers in `en.yaml` that are not in the source PDF, decimal commas, `Avoid`
+from `en.yaml` (a warning for a path listed in `approved`), numbers in `en.yaml` that are not in the source PDF, decimal commas, `Avoid`
 fragments from the glossary, WIPOTEC branding, text overflowing its box, a stale render (the
 output PDF is missing or `ua.yaml` changed since `render`; the report stores its SHA-256),
 malformed YAML or glossary. Lint warnings: source PDF numbers missing from `en.yaml` (branding
@@ -95,6 +95,7 @@ pages:
       - {type: footnotes, items: [str]}
       - {type: note, text: str}            # with **bold** markup it renders as a heading
 notes: {title: ["PERSONAL", "NOTES"]}     # optional personal-notes page
+approved: [{path: str, reason: str}]      # ua.yaml only, optional: owner-approved number changes
 ```
 
 `cover` prints a first page like the source cover: the model, the letter-spaced `subtitle`

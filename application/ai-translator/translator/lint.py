@@ -225,6 +225,8 @@ def _text_rules(
 ) -> list[Issue]:
     issues: list[Issue] = []
     en_text = dict(iter_text(en))
+    approved = {str(item["path"]) for item in ua.get("approved", [])}
+    unused = set(approved)
     if len(en["pages"]) != len(ua["pages"]):
         # Repaginated: page[i] no longer pairs with en's page[i], so titles are not compared.
         en_text = {p: t for p, t in en_text.items() if not p.startswith("page[")}
@@ -254,13 +256,12 @@ def _text_rules(
                 n_en, n_ua = count(source), count(text)
                 if n_en != n_ua:
                     missing, extra = n_en - n_ua, n_ua - n_en
-                    issues.append(
-                        Issue(
-                            "error",
-                            path,
-                            f"{kind} differ: missing [{_diff(missing)}], extra [{_diff(extra)}]",
-                        )
-                    )
+                    message = f"{kind} differ: missing [{_diff(missing)}], extra [{_diff(extra)}]"
+                    if path in approved:
+                        unused.discard(path)
+                        issues.append(Issue("warning", path, f"approved change: {message}"))
+                    else:
+                        issues.append(Issue("error", path, message))
         for term in glossary.terms:
             if term.en.lower() in source.lower() and not all(
                 stem in low for stem in _stems(term.ua)
@@ -268,6 +269,10 @@ def _text_rules(
                 issues.append(
                     Issue("warning", path, f"glossary term {term.en!r} not rendered as {term.ua!r}")
                 )
+    issues.extend(
+        Issue("warning", path, "approved change: no number or footnote difference here")
+        for path in sorted(unused)
+    )
     return issues
 
 

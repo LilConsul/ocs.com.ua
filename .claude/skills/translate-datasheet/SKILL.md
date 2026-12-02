@@ -140,10 +140,21 @@ check every term against the glossary yourself.
 ## 7. Apply the human's corrections
 
 - Edit `ua.yaml`, run step 6 again and look at the changed pages.
+
 - To remove an item or row the human does not want, remove it from both `en.yaml` and `ua.yaml`
   (lint requires equal lists) and say so: extracting again with `--force` brings it back.
+
 - If a correction changes a fact of the source (a number, a limit such as `under 70dB(A)`, a
-  listed option), apply it and tell the human what the source says.
+  listed option), apply it and tell the human what the source says. When it adds or removes a
+  number, lint reports an error for that text: after the human confirms the change, add its path
+  to `approved` at the top of `ua.yaml` with the reason, and lint reports it as a warning instead.
+
+  ```yaml
+  approved:
+  - path: block[3].rows[3].value
+    reason: Owner decision. IP54 is listed next to IP65, as on the website product page.
+  ```
+
 - Propose a glossary row or style rule for every correction that other datasheets can repeat, and
   add it only after the human agrees.
 

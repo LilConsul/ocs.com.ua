@@ -34,7 +34,7 @@ def flat_blocks(doc: dict) -> list[dict]:
 
 
 def _validate_extras(doc: dict) -> list[str]:
-    """The optional cover and personal-notes pages."""
+    """The optional cover and personal-notes pages and the approved changes."""
     errors: list[str] = []
     if "cover" in doc:
         cover = doc["cover"]
@@ -48,6 +48,20 @@ def _validate_extras(doc: dict) -> list[str]:
             errors.append("notes: not a mapping")
         elif not isinstance(notes.get("title"), list):
             errors.append("notes.title: not a list")
+    if "approved" in doc:
+        approved = doc["approved"]
+        if not isinstance(approved, list):
+            errors.append("approved: not a list")
+        else:
+            for i, item in enumerate(approved):
+                if not isinstance(item, dict):
+                    errors.append(f"approved[{i}]: not a mapping")
+                    continue
+                errors.extend(
+                    f"approved[{i}].{key}: missing"
+                    for key in ("path", "reason")
+                    if not str(item.get(key) or "").strip()
+                )
     return errors
 
 

@@ -122,6 +122,40 @@ def test_legit_number_changes_pass(en, ua, glossary, cfg, ok_report):
     assert lint(en, ua, glossary, cfg, ok_report, "") == []
 
 
+def test_approved_number_change_is_warning(en, ua, glossary, cfg, ok_report):
+    ua["pages"][0]["blocks"][0]["rows"][0]["value"] = "750 г, 54"
+    ua["approved"] = [{"path": "block[0].rows[0].value", "reason": "owner: IP54 variant"}]
+    issues = lint(en, ua, glossary, cfg, ok_report, "")
+    assert errors(issues) == []
+    assert [(i.path, i.message) for i in issues] == [
+        ("block[0].rows[0].value", "approved change: numbers differ: missing [], extra [54 x1]")
+    ]
+
+
+def test_approval_covers_only_its_path(en, ua, glossary, cfg, ok_report):
+    ua["pages"][0]["blocks"][0]["rows"][0]["value"] = "75 г"
+    ua["approved"] = [{"path": "block[2].text", "reason": "owner"}]
+    issues = lint(en, ua, glossary, cfg, ok_report, "")
+    assert [i.path for i in errors(issues)] == ["block[0].rows[0].value"]
+    assert [(i.level, i.path) for i in issues if i.level == "warning"] == [
+        ("warning", "block[2].text")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("approved", "message"),
+    [
+        ("block[0]", "approved: not a list"),
+        (["block[0]"], "approved[0]: not a mapping"),
+        ([{"path": "block[0]"}], "approved[0].reason: missing"),
+    ],
+)
+def test_malformed_approved_is_error(en, ua, glossary, cfg, ok_report, approved, message):
+    ua["approved"] = approved
+    found = errors(lint(en, ua, glossary, cfg, ok_report, ""))
+    assert [i.message for i in found] == [f"invalid ua.yaml: {message}"]
+
+
 def test_avoid_fragment_matches_inflected_form(en, ua, glossary, cfg, ok_report):
     ua["pages"][0]["blocks"][1]["text"] = "Контрольні ваги Розитнуті з Profibus."
     found = errors(lint(en, ua, glossary, cfg, ok_report, ""))
