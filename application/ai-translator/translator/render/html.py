@@ -14,7 +14,7 @@ from translator.text import footnote_mark_spans
 
 TEMPLATES = ROOT / "templates"
 FONTS = ROOT / "fonts"
-LOGO = FRONTEND / "public" / "assets" / "icons" / "logo-ua.svg"
+LOGO = FRONTEND / "src" / "assets" / "icons" / "logo-ua.svg"
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _SUP_OPEN, _SUP_CLOSE = "\x01", "\x02"  # placeholders that survive HTML escaping
