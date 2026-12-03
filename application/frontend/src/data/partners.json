@@ -392,6 +392,22 @@
       },
       "website": "https://www.jacobs.ua",
       "logo": "/assets/partners/6ca05411-3a96-4c8b-b560-1e38564ff3b9.webp"
+    },
+    {
+      "equipment": {
+        "md": 1,
+        "cw": 0,
+        "tqs": 0
+      },
+      "name": {
+        "ua": "Фаворит Плюс",
+        "en": "Favorit Plus"
+      },
+      "website": "https://mffavorit.com.ua/uk",
+      "logo": "/assets/partners/2026-12-03-10.24.06.webp",
+      "adres": [
+        "Dnipro"
+      ]
     }
   ],
   "household": [
