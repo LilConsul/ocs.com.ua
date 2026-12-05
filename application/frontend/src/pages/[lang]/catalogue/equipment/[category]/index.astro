@@ -4,6 +4,7 @@ import type { ImageMetadata } from "astro";
 import CatalogueBand from "@/components/catalogue/CatalogueBand.astro";
 import CategoryHeader from "@/components/catalogue/CategoryHeader.astro";
 import ProductCard from "@/components/catalogue/ProductCard.astro";
+import SearchTerms from "@/components/catalogue/SearchTerms.astro";
 import companyData from "@/data/company.json";
 import { getInlineTranslations, type Lang } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
@@ -20,6 +21,7 @@ import {
 	type Locale,
 	sortByOrder,
 } from "@/lib/content-utils";
+import { flatTerms, getSearchTerms } from "@/lib/search-terms";
 import { collectionPageSchema, createPageGraph } from "@/lib/structured-data";
 
 export async function getStaticPaths() {
@@ -92,6 +94,8 @@ const pageDescription = categoryData?.description || "";
 const siteUrl = Astro.site || "https://ocs.com.ua";
 const currentUrl = new URL(Astro.url.pathname, siteUrl).href;
 
+const searchTerms = getSearchTerms(categoryData ?? {}, categoryData?.title);
+
 const { itemList } = collectionPageSchema({
 	lang: lang as Lang,
 	url: currentUrl,
@@ -110,7 +114,11 @@ const { itemList } = collectionPageSchema({
 				description: categoryData.description,
 			}
 		: undefined,
-	keywords: [categoryData?.title, ...sortedProducts.map((p) => p.data.title).filter(Boolean)]
+	keywords: [
+		categoryData?.title,
+		...flatTerms(searchTerms),
+		...sortedProducts.map((p) => p.data.title).filter(Boolean),
+	]
 		.filter(Boolean)
 		.join(", "),
 });
@@ -162,4 +170,5 @@ const structuredData = createPageGraph({
 			)}
 		</section>
 	</CatalogueBand>
+	<SearchTerms lang={lang as Lang} terms={searchTerms} />
 </Layout>

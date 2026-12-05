@@ -1,0 +1,48 @@
+import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const SRC = join(import.meta.dir, "../../src");
+const read = (path: string) => readFileSync(join(SRC, path), "utf8");
+
+const categoryPage = read("pages/[lang]/catalogue/equipment/[category]/index.astro");
+const productPage = read("pages/[lang]/catalogue/equipment/[category]/[slug].astro");
+const component = read("components/catalogue/SearchTerms.astro");
+
+describe("search terms line: wiring", () => {
+	for (const [name, source] of [
+		["category page", categoryPage],
+		["product page", productPage],
+	] as const) {
+		it(`${name} imports and renders SearchTerms`, () => {
+			expect(source).toContain(
+				'import SearchTerms from "@/components/catalogue/SearchTerms.astro"'
+			);
+			expect(source).toContain("<SearchTerms");
+		});
+	}
+
+	it("category page adds the terms to the collection keywords", () => {
+		expect(categoryPage).toContain("flatTerms(");
+		expect(categoryPage).toMatch(/keywords:\s*\[[\s\S]*flatTerms\(/);
+	});
+
+	it("product page passes alternateName to productSchema", () => {
+		expect(productPage).toContain("alternateName:");
+	});
+});
+
+describe("search terms line: component", () => {
+	it("is real visible text, marked as Russian and styled small and muted", () => {
+		expect(component).toContain('lang="ru"');
+		expect(component).toContain("text-xs");
+		expect(component).toContain("text-muted-foreground");
+		expect(component).toContain('_("Also searched as")');
+	});
+
+	it("never hides the text", () => {
+		expect(component).not.toMatch(/\bhidden\b/);
+		expect(component).not.toMatch(/\bsr-only\b/);
+		expect(component).not.toMatch(/display:\s*none/);
+	});
+});

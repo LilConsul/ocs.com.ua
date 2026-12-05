@@ -1,0 +1,28 @@
+---
+import { getInlineTranslations, type Lang } from "@/i18n";
+import { flatTerms, type SearchTerms } from "@/lib/search-terms";
+
+interface Props {
+	lang: Lang;
+	terms: SearchTerms;
+}
+
+const { lang, terms } = Astro.props;
+const _ = getInlineTranslations(lang);
+const hasTerms = flatTerms(terms).length > 0;
+---
+
+{hasTerms && (
+	<div class="px-edge-margin mx-auto max-w-[1600px] py-4">
+		<p class="text-muted-foreground text-xs">
+			{_("Also searched as")}: {terms.terms.join(", ")}
+			{terms.terms.length > 0 && terms.termsRu.length > 0 && ", "}
+			{terms.termsRu.map((term, i) => (
+				<>
+					{i > 0 && ", "}
+					<span lang="ru">{term}</span>
+				</>
+			))}
+		</p>
+	</div>
+)}
