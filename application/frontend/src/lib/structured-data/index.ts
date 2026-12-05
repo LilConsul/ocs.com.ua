@@ -27,6 +27,8 @@ export interface CreatePageGraphOptions {
 	mainEntities?: SchemaNode[];
 	includeOrganization?: boolean;
 	includeWebsite?: boolean;
+	/** Comma-separated keywords for the WebPage node. */
+	keywords?: string;
 }
 
 export function createPageGraph({
@@ -40,6 +42,7 @@ export function createPageGraph({
 	mainEntities = [],
 	includeOrganization = true,
 	includeWebsite = true,
+	keywords,
 }: CreatePageGraphOptions): SchemaGraph {
 	const nodes: SchemaNode[] = [];
 
@@ -69,6 +72,7 @@ export function createPageGraph({
 			pageType,
 			mainEntityId: primaryEntityId,
 			hasBreadcrumb: hasBreadcrumbs,
+			keywords,
 		})
 	);
 

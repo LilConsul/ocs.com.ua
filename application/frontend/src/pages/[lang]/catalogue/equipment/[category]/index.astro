@@ -135,6 +135,13 @@ const structuredData = createPageGraph({
 		{ name: categoryData?.title || categorySlug, url: currentUrl },
 	],
 	mainEntities: [itemList],
+	keywords: [
+		categoryData?.title,
+		...flatTerms(searchTerms),
+		...sortedProducts.map((p) => p.data.title).filter(Boolean),
+	]
+		.filter(Boolean)
+		.join(", "),
 });
 ---
 
