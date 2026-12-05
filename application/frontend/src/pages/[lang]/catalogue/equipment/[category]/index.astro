@@ -96,6 +96,14 @@ const currentUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 const searchTerms = getSearchTerms(categoryData ?? {}, categoryData?.title);
 
+const pageKeywords = [
+	categoryData?.title,
+	...flatTerms(searchTerms),
+	...sortedProducts.map((p) => p.data.title).filter(Boolean),
+]
+	.filter(Boolean)
+	.join(", ");
+
 const { itemList } = collectionPageSchema({
 	lang: lang as Lang,
 	url: currentUrl,
@@ -114,13 +122,6 @@ const { itemList } = collectionPageSchema({
 				description: categoryData.description,
 			}
 		: undefined,
-	keywords: [
-		categoryData?.title,
-		...flatTerms(searchTerms),
-		...sortedProducts.map((p) => p.data.title).filter(Boolean),
-	]
-		.filter(Boolean)
-		.join(", "),
 });
 
 const structuredData = createPageGraph({
@@ -135,13 +136,7 @@ const structuredData = createPageGraph({
 		{ name: categoryData?.title || categorySlug, url: currentUrl },
 	],
 	mainEntities: [itemList],
-	keywords: [
-		categoryData?.title,
-		...flatTerms(searchTerms),
-		...sortedProducts.map((p) => p.data.title).filter(Boolean),
-	]
-		.filter(Boolean)
-		.join(", "),
+	keywords: pageKeywords,
 });
 ---
 

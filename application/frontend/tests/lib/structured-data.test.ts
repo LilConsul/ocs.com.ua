@@ -483,6 +483,30 @@ describe("structured-data: createPageGraph", () => {
 	});
 });
 
+describe("structured-data: createPageGraph keywords", () => {
+	const base = {
+		lang: "en" as const,
+		url: "https://ocs.com.ua/en/catalogue/",
+		site: SITE,
+		title: "Catalogue",
+		description: "Desc",
+		breadcrumbs: [{ name: "Home", url: "https://ocs.com.ua/en/" }],
+		mainEntities: [],
+	};
+	const webPage = (graph: ReturnType<typeof createPageGraph>) =>
+		JSON.parse(JSON.stringify(graph))["@graph"].find(
+			(n: { "@type": string }) => n["@type"] === "WebPage"
+		);
+
+	it("emits keywords on the WebPage node", () => {
+		expect(webPage(createPageGraph({ ...base, keywords: "a, b" })).keywords).toBe("a, b");
+	});
+
+	it("omits keywords when none are given", () => {
+		expect(webPage(createPageGraph(base))).not.toHaveProperty("keywords");
+	});
+});
+
 describe("structured-data: integration — no null/undefined in JSON output", () => {
 	it("JSON.stringify produces no undefined keys for product graph", () => {
 		const pageUrl = "https://ocs.com.ua/en/catalogue/equipment/checkweigher/hc-a/";

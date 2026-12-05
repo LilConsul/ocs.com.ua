@@ -22,13 +22,14 @@ describe("search terms line: wiring", () => {
 		});
 	}
 
-	it("category page adds the terms to the collection keywords", () => {
-		expect(categoryPage).toContain("flatTerms(");
-		expect(categoryPage).toMatch(/keywords:\s*\[[\s\S]*flatTerms\(/);
+	it("category page passes the terms to createPageGraph keywords", () => {
+		expect(categoryPage).toMatch(/const pageKeywords = \[[\s\S]*?flatTerms\(/);
+		expect(categoryPage).toMatch(/createPageGraph\(\{[\s\S]*?keywords: pageKeywords/);
 	});
 
-	it("product page passes alternateName to productSchema", () => {
-		expect(productPage).toContain("alternateName:");
+	it("product page passes the terms to createPageGraph keywords, not alternateName", () => {
+		expect(productPage).toMatch(/createPageGraph\(\{[\s\S]*?keywords: flatTerms\(/);
+		expect(productPage).not.toContain("alternateName:");
 	});
 });
 
