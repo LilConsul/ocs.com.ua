@@ -34,6 +34,9 @@ specs:
       - label: Weigh Cell
         value: Electromagnetic Force Restoration (EMFR)
 type: product
+searchTerms:
+  - "WIPOTEC HC-SL"
+  - "HC-SL price Ukraine"
 ---
 
 ## High Weighing Accuracy and Parcel Throughput

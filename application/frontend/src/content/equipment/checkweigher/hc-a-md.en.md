@@ -53,6 +53,9 @@ specs:
         value: Electromagnetic Force Restoration (EMFR)
       - label: "Automatic rejection of products with incorrect weight and metal contamination"
         value: Directed air blast, pneumatic pusher, rotary arm, etc.
+searchTerms:
+  - "WIPOTEC HC-A-MD"
+  - "HC-A-MD price Ukraine"
 ---
 
 ## High-Speed Checkweighers with Metal Detector for Maximum Performance

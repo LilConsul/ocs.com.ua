@@ -39,6 +39,9 @@ specs:
         value: 5.7” / 10.4”
       - label: Weigh Cell
         value: Electromagnetic Force Restoration (EMFR)
+searchTerms:
+  - "WIPOTEC HC-ML"
+  - "HC-ML price Ukraine"
 ---
 
 ## High Weighing Accuracy and Parcel Throughput

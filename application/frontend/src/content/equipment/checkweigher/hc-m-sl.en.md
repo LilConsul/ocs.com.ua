@@ -36,4 +36,7 @@ specs:
         value: 10.4”
       - label: Weigh Cell
         value: Electromagnetic Force Restoration (EMFR)
+searchTerms:
+  - "WIPOTEC HC-M-SL"
+  - "HC-M-SL price Ukraine"
 ---

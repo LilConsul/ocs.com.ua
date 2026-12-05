@@ -36,6 +36,9 @@ specs:
       - label: Weigh Cell
         value: Strain gauge load cell
 type: product
+searchTerms:
+  - "WIPOTEC HC-Warehouse"
+  - "HC-Warehouse price Ukraine"
 ---
 
 ## Cost-Effective Catchweigher for the Warehouse and Intralogistics Sector

@@ -53,6 +53,10 @@ specs:
         value: 21”
       - label: Вагова комірка
         value: Електромагнітна компенсація ваги (EMFR)
+searchTerms:
+  - "WIPOTEC TQS-HC-A"
+  - "TQS-HC-A ціна"
+  - "TQS-HC-A купить"
 ---
 
 ## Серіалізація з перевіркою ваги

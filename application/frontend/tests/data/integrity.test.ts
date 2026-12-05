@@ -12,6 +12,7 @@ import industries from "@/data/industries.json";
 import partnersData from "@/data/partners.json";
 import { getInlineTranslations } from "@/i18n/inline";
 import { EQUIPMENT_SLUGS, SECTORS } from "@/lib/contact/options";
+import { termLang } from "@/lib/search-terms";
 
 const CONTENT_DIR = join(import.meta.dir, "../../src/content/equipment");
 const FRONTEND_DIR = join(import.meta.dir, "../..");
@@ -696,5 +697,40 @@ describe("decap cms partners and cities files", () => {
 
 	it("never allows deleting the data files", () => {
 		expect(siteData.delete).toBe(false);
+	});
+});
+
+describe("search terms", () => {
+	const withProducts = ["checkweigher", "catchweigher", "metal-detectors", "track-and-trace"];
+	type Terms = { slug: string; searchTerms?: string[] };
+	const bySlug = (lang: "ua" | "en", slug: string) =>
+		(equipmentTypes[lang].categories as Terms[]).find((c) => c.slug === slug);
+
+	it("gives every ua category with products Ukrainian and Russian terms", () => {
+		for (const slug of withProducts) {
+			const langs = (bySlug("ua", slug)?.searchTerms ?? []).map(termLang);
+			expect(langs).toContain("uk");
+			expect(langs).toContain("ru");
+		}
+	});
+
+	it("gives every en category with products search terms", () => {
+		for (const slug of withProducts) {
+			expect(bySlug("en", slug)?.searchTerms?.length ?? 0).toBeGreaterThan(0);
+		}
+	});
+
+	it("keeps every list at 8 entries or fewer", () => {
+		const tooLong: string[] = [];
+		for (const lang of ["ua", "en"] as const) {
+			for (const c of equipmentTypes[lang].categories as Terms[]) {
+				if ((c.searchTerms?.length ?? 0) > 8) tooLong.push(`${lang}/${c.slug}`);
+			}
+		}
+		for (const file of files) {
+			const fm = frontmatter(file);
+			if ((fm.searchTerms?.length ?? 0) > 8) tooLong.push(file);
+		}
+		expect(tooLong).toEqual([]);
 	});
 });

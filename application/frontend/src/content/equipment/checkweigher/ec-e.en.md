@@ -40,6 +40,9 @@ specs:
       - label: "Automatic rejection of products with incorrect weight"
         value: Directed air blast, pneumatic pusher, rotary arm, etc.
 type: product
+searchTerms:
+  - "WIPOTEC EC-E"
+  - "EC-E price Ukraine"
 ---
 
 ## Entry-Level Checkweighers

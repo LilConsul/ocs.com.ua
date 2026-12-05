@@ -1,0 +1,33 @@
+---
+import { getInlineTranslations, getIsoLang, type Lang } from "@/i18n";
+import { termLang } from "@/lib/search-terms";
+
+interface Props {
+	lang: Lang;
+	terms: string[];
+}
+
+const { lang, terms } = Astro.props;
+const _ = getInlineTranslations(lang);
+const pageLang = getIsoLang(lang);
+// A term in another language than the page (Russian on /ua, Ukrainian on /en) gets its own
+// lang, so screen readers pronounce it right
+const items = terms.map((term) => {
+	const detected = termLang(term);
+	return { term, lang: detected && detected !== pageLang ? detected : undefined };
+});
+---
+
+{items.length > 0 && (
+	<div class="px-edge-margin mx-auto max-w-[1600px] py-4">
+		<p class="text-muted-foreground text-xs">
+			{_("Also searched as")}:{" "}
+			{items.map((item, i) => (
+				<>
+					{i > 0 && ", "}
+					{item.lang ? <span lang={item.lang}>{item.term}</span> : item.term}
+				</>
+			))}
+		</p>
+	</div>
+)}

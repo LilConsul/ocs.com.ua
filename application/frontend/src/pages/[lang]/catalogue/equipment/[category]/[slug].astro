@@ -5,6 +5,7 @@ import DatasheetModal from "@/components/catalogue/DatasheetModal.astro";
 import ProductGallery from "@/components/catalogue/ProductGallery.astro";
 import ProductSpecsTable from "@/components/catalogue/ProductSpecsTable.astro";
 import RelatedEquipment from "@/components/catalogue/RelatedEquipment.astro";
+import SearchTerms from "@/components/catalogue/SearchTerms.astro";
 import MaterialIcon from "@/components/MaterialIcon.astro";
 import companyData from "@/data/company.json";
 import { getInlineTranslations, type Lang } from "@/i18n";
@@ -25,6 +26,7 @@ import {
 } from "@/lib/content-utils";
 import { hasDatasheet } from "@/lib/datasheet/files";
 import { renderMarkdown } from "@/lib/render-markdown";
+import { getSearchTerms } from "@/lib/search-terms";
 import { shareImageUrl } from "@/lib/share-image";
 import { createPageGraph, productSchema } from "@/lib/structured-data";
 
@@ -103,6 +105,8 @@ const shareImages = (
 	await Promise.all((gallery ?? []).map((img) => shareImageUrl(img, siteUrl)))
 ).filter((url): url is string => Boolean(url));
 
+const searchTerms = getSearchTerms(product.data, title);
+
 const productNode = productSchema({
 	name: title,
 	description,
@@ -127,6 +131,7 @@ const structuredData = createPageGraph({
 		{ name: title, url: currentUrl },
 	],
 	mainEntities: [productNode],
+	keywords: searchTerms.join(", ") || undefined,
 });
 
 // Share previews use the product photo when there is one, else the default brand image
@@ -308,4 +313,5 @@ const shareImage = shareImages[0];
 
 	{/* White band: related equipment */}
 	<RelatedEquipment products={relatedProducts} lang={lang as Lang} galleries={relatedGalleries} />
+	<SearchTerms lang={lang as Lang} terms={searchTerms} />
 </Layout>

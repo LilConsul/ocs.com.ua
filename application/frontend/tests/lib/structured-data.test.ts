@@ -307,6 +307,13 @@ describe("structured-data: productSchema", () => {
 		],
 	};
 
+	it("emits alternateName only when there are search terms", () => {
+		expect(productSchema({ ...productBase, alternateName: ["чеквейєр"] }).alternateName).toEqual([
+			"чеквейєр",
+		]);
+		expect(productSchema({ ...productBase, alternateName: [] }).alternateName).toBeUndefined();
+	});
+
 	it("keeps already absolute processed image urls and omits image for an empty gallery", () => {
 		const jpg = "https://ocs.com.ua/_astro/front.w1200.jpeg";
 		expect(productSchema({ ...productBase, images: [jpg] }).image).toEqual([jpg]);
@@ -473,6 +480,30 @@ describe("structured-data: createPageGraph", () => {
 		expect(types).toContain("BreadcrumbList");
 		expect(types).toContain("WebPage");
 		expect(types).toContain("Product");
+	});
+});
+
+describe("structured-data: createPageGraph keywords", () => {
+	const base = {
+		lang: "en" as const,
+		url: "https://ocs.com.ua/en/catalogue/",
+		site: SITE,
+		title: "Catalogue",
+		description: "Desc",
+		breadcrumbs: [{ name: "Home", url: "https://ocs.com.ua/en/" }],
+		mainEntities: [],
+	};
+	const webPage = (graph: ReturnType<typeof createPageGraph>) =>
+		JSON.parse(JSON.stringify(graph))["@graph"].find(
+			(n: { "@type": string }) => n["@type"] === "WebPage"
+		);
+
+	it("emits keywords on the WebPage node", () => {
+		expect(webPage(createPageGraph({ ...base, keywords: "a, b" })).keywords).toBe("a, b");
+	});
+
+	it("omits keywords when none are given", () => {
+		expect(webPage(createPageGraph(base))).not.toHaveProperty("keywords");
 	});
 });
 

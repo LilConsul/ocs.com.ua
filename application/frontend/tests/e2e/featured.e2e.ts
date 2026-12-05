@@ -140,7 +140,12 @@ for (const lang of ["ua", "en"]) {
 			await expect(visiblePanel(page)).not.toHaveAttribute("data-active", /.*/);
 		});
 
-		test("moving the mouse over the spotlight image steps through its photos", async ({ page }) => {
+		test("moving the mouse over the spotlight image steps through its photos", async ({
+			page,
+			browserName,
+		}) => {
+			// Each mouse step waits for a photo; on a cold WebKit worker in CI this runs past 30 s
+			test.slow(browserName === "webkit", "slow photo steps on a cold WebKit worker");
 			await page.setViewportSize({ width: 1440, height: 1000 });
 			await openHome(page, `/${lang}`);
 			const stage = visiblePanel(page).locator("article [data-gallery-stage]");

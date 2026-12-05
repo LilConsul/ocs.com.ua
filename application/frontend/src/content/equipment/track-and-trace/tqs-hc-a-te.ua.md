@@ -69,6 +69,10 @@ specs:
         value: 21”
       - label: Вагова комірка
         value: Електромагнітна компенсація ваги (EMFR)
+searchTerms:
+  - "WIPOTEC TQS-HC-A-TE"
+  - "TQS-HC-A-TE ціна"
+  - "TQS-HC-A-TE купить"
 ---
 
 ## Серіалізація із захистом першого розкриття

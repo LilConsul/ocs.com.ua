@@ -48,6 +48,9 @@ specs:
         value: 21”
       - label: Weigh Cell
         value: Electromagnetic Force Restoration (EMFR)
+searchTerms:
+  - "WIPOTEC TQS-HC-A"
+  - "TQS-HC-A price Ukraine"
 ---
 
 ## Serialisation with Weight Check

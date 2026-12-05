@@ -44,6 +44,10 @@ specs:
       - label: Вагова комірка
         value: Тензометричний датчик ваги
 type: product
+searchTerms:
+  - "WIPOTEC HC-Warehouse"
+  - "HC-Warehouse ціна"
+  - "HC-Warehouse купить"
 ---
 
 ## Вигідні за ціною динамічні ваги для складського та внутрішньологістичного сектору

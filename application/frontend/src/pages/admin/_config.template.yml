@@ -341,6 +341,7 @@ collections:
                 required: false
                 i18n: true
                 hint: "Brief category overview shown at the top of the catalogue page."
+              - { label: "Other names (search)", name: "searchTerms", widget: "list", required: false, i18n: true, hint: "Other names buyers type into Google: spellings, transliterations, Russian forms, phrases like 'купити ... в Україні'. Ukrainian and Russian can be mixed in one list; the site tells them apart. Shown in a small line at the bottom of the page. Keep it short: up to 8 entries." }
               - label: "Icon"
                 name: "icon"
                 widget: "icon-select"
@@ -478,6 +479,7 @@ collections:
         options: __INDUSTRY_OPTIONS__
       - { label: "Title", name: "title", widget: "string", i18n: true, required: true, hint: "The name that is displayed on the website catalogue page." }
       - { label: "Description", name: "description", widget: "text", required: false, i18n: true, hint: "Short summary shown on catalogue cards and in search-engine results." }
+      - { label: "Other names (search)", name: "searchTerms", widget: "list", required: false, i18n: true, hint: "Other names buyers type into Google: spellings, transliterations, Russian forms, phrases like 'купити ... в Україні'. Ukrainian and Russian can be mixed in one list; the site tells them apart. Shown in a small line at the bottom of the page. Keep it short: up to 8 entries." }
       - label: "Specifications"
         name: "specs"
         widget: "list"

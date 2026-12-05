@@ -51,6 +51,9 @@ specs:
         value: 10"
       - label: Weigh Cell
         value: Electromagnetic Force Restoration (EMFR)
+searchTerms:
+  - "WIPOTEC HC-M-MDi"
+  - "HC-M-MDi price Ukraine"
 ---
 
 ## High-Speed Checkweighers with Metal Detector
