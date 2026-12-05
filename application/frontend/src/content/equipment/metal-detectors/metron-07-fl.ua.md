@@ -34,6 +34,11 @@ specs:
         value: сигнал на пакувальний автомат, пакет склеюється з розміром 2 рази більше
       - label: Матеріал виготовлення
         value: Усі компоненти виготовлені з нержавіючої сталі V2A/AISI 304
+searchTerms:
+  - "Mesutronic METRON 07 FlatLine"
+  - "METRON 07 FlatLine ціна"
+searchTermsRu:
+  - "METRON 07 FlatLine купить"
 ---
 
 ## Надійне виявлення всіх видів металів
