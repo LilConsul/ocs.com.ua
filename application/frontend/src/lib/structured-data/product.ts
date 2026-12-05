@@ -17,6 +17,7 @@ export interface ProductSchemaInput {
 	category?: string;
 	images?: string[] | null;
 	specs?: ProductSpec[] | null;
+	alternateName?: string[] | null;
 }
 
 /** ISO-8601 date one year from now — used as a rolling priceValidUntil for inquiry-only products. */
@@ -36,6 +37,7 @@ export function productSchema({
 	category,
 	images,
 	specs,
+	alternateName,
 }: ProductSchemaInput): SchemaNode {
 	const _ = getInlineTranslations(lang);
 	const validImages = images?.filter(Boolean) ?? [];
@@ -45,6 +47,7 @@ export function productSchema({
 		"@type": "Product",
 		"@id": productId(url),
 		name,
+		alternateName: alternateName?.length ? alternateName : undefined,
 		description,
 		url,
 		sku,

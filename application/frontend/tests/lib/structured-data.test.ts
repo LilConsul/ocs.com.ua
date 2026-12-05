@@ -307,6 +307,13 @@ describe("structured-data: productSchema", () => {
 		],
 	};
 
+	it("emits alternateName only when there are search terms", () => {
+		expect(productSchema({ ...productBase, alternateName: ["чеквейєр"] }).alternateName).toEqual([
+			"чеквейєр",
+		]);
+		expect(productSchema({ ...productBase, alternateName: [] }).alternateName).toBeUndefined();
+	});
+
 	it("keeps already absolute processed image urls and omits image for an empty gallery", () => {
 		const jpg = "https://ocs.com.ua/_astro/front.w1200.jpeg";
 		expect(productSchema({ ...productBase, images: [jpg] }).image).toEqual([jpg]);

@@ -246,6 +246,30 @@ describe("Markdown copies of the remaining pages", () => {
 		expect(md).not.toContain("/en/");
 	});
 
+	it("category: lists other search names only when present", () => {
+		const base = { slug: "checkweigher", title: "Ваги", description: "Опис ваг", icon: "scale" };
+		const withTerms = categoryMarkdown(
+			{ ...base, searchTerms: ["чеквейєр"], searchTermsRu: ["чеквейер"] },
+			"en",
+			equipment,
+			SITE
+		);
+		expect(withTerms).toContain("- Also searched as: чеквейєр, чеквейер");
+		expect(categoryMarkdown(base, "en", equipment, SITE)).not.toContain("Also searched as");
+	});
+
+	it("product: lists other search names only when present", () => {
+		const withTerms = product("checkweigher/x-aen", {
+			title: "X",
+			searchTerms: ["чеквейєр"],
+			searchTermsRu: ["чеквейер"],
+		});
+		expect(productMarkdown(withTerms, equipment, SITE)).toContain(
+			"- Also searched as: чеквейєр, чеквейер"
+		);
+		expect(productMarkdown(equipment[1], equipment, SITE)).not.toContain("Also searched as");
+	});
+
 	it("wiki index: every article of the language", () => {
 		const md = wikiIndexMarkdown("en", wiki, SITE);
 		expect(md).toContain(`- [Load cell](${SITE}/en/wiki/load-cell.md): About load cells`);

@@ -34,6 +34,9 @@ const equipment = defineCollection({
 			.nullish()
 			.transform((v) => (v?.trim() ? v : "???")),
 		description: z.string().nullish(),
+		// Other names buyers search for this product, per language (see lib/search-terms.ts)
+		searchTerms: z.array(z.string().nullish()).nullish(),
+		searchTermsRu: z.array(z.string().nullish()).nullish(),
 		icon: z.string().nullish(),
 		order: z.number().nullish(),
 		// Optional: shown on the homepage featured band when set
