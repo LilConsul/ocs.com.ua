@@ -1,9 +1,11 @@
 ---
 file_name: ec-e
 order: 3
+manufacturer: Wipotec
 datasheet: /datasheets/ec-e.pdf
 title: EC-E Checkweigher
-description: "Entry-level checkweigher for automatic weight control and data acquisition, operated via an 8-inch touchscreen."
+description: Entry-level checkweigher for automatic weight control and data
+  acquisition, operated via an 8-inch touchscreen.
 specs:
   - title: Weighing
     items:
@@ -37,12 +39,12 @@ specs:
         value: 8”
       - label: Weigh Cell
         value: Electromagnetic Force Restoration (EMFR)
-      - label: "Automatic rejection of products with incorrect weight"
+      - label: Automatic rejection of products with incorrect weight
         value: Directed air blast, pneumatic pusher, rotary arm, etc.
 type: product
 searchTerms:
-  - "WIPOTEC EC-E"
-  - "EC-E price Ukraine"
+  - WIPOTEC EC-E
+  - EC-E price Ukraine
 ---
 
 ## Entry-Level Checkweighers
