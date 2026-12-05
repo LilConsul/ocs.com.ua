@@ -53,8 +53,8 @@ msgid "Active Factory Installations Across Regional Hubs"
 msgstr "Діючі заводські установки в регіональних хабах"
 
 #: src/lib/llms.ts:104
-#: src/components/contact/OfficeLocation.astro:45
 #: src/components/contact/ContactInfoCard.astro:77
+#: src/components/contact/OfficeLocation.astro:45
 msgid "Address"
 msgstr "Адреса"
 
@@ -82,11 +82,12 @@ msgstr "Усі права захищено"
 
 #: src/lib/llms.ts:232
 #: src/lib/llms.ts:393
+#: src/components/catalogue/SearchTerms.astro:18
 msgid "Also searched as"
 msgstr "Також шукають"
 
-#: src/components/contact/ContactForm.astro:58
 #: src/components/catalogue/DatasheetModal.astro:44
+#: src/components/contact/ContactForm.astro:58
 msgid "An unexpected error occurred. Please try again."
 msgstr "Сталася непередбачена помилка. Будь ласка, спробуйте ще раз."
 
@@ -110,8 +111,8 @@ msgstr "Авторизаційний лист — PDF"
 msgid "Authorized Documentation"
 msgstr "Авторизована документація"
 
-#: src/components/errors/ServerErrorContent.astro:33
 #: src/components/errors/NotFoundContent.astro:35
+#: src/components/errors/ServerErrorContent.astro:33
 msgid "Back to Home"
 msgstr "На головну"
 
@@ -123,14 +124,14 @@ msgstr "Каталог обладнання"
 msgid "Browse articles"
 msgstr "Переглянути статті"
 
-#: src/components/contact/ContactForm.astro:218
 #: src/components/catalogue/DatasheetModal.astro:166
+#: src/components/contact/ContactForm.astro:218
 msgid "By submitting this form you agree to the processing of your details as described in our"
 msgstr "Надсилаючи цю форму, ви погоджуєтеся на обробку ваших даних, як описано в нашій"
 
 #: src/components/Header.astro:30
-#: src/components/catalogue/RelatedEquipment.astro:44
 #: src/components/catalogue/CategoryHeader.astro:34
+#: src/components/catalogue/RelatedEquipment.astro:44
 msgid "Catalogue"
 msgstr "Каталог"
 
@@ -148,10 +149,10 @@ msgid "Category navigation"
 msgstr "Навігація за категоріями"
 
 #: src/lib/llms.ts:315
-#: src/components/contact/ContactForm.astro:24
-#: src/components/about/InteractiveUkraineMap.astro:22
-#: src/components/about/ClientDirectory.astro:45
 #: src/components/about/AboutHero.astro:39
+#: src/components/about/ClientDirectory.astro:45
+#: src/components/about/InteractiveUkraineMap.astro:22
+#: src/components/contact/ContactForm.astro:24
 msgid "Checkweighers"
 msgstr "Контрольно динамічні ваги"
 
@@ -212,8 +213,8 @@ msgstr "Закрити попередній перегляд"
 
 #: src/lib/llms.ts:152
 #: src/lib/llms.ts:440
-#: src/components/contact/ContactForm.astro:143
 #: src/components/catalogue/DatasheetModal.astro:132
+#: src/components/contact/ContactForm.astro:143
 msgid "Company"
 msgstr "Компанія"
 
@@ -234,12 +235,12 @@ msgstr "Контактна інформація"
 #: src/components/Header.astro:157
 #: src/components/Header.astro:246
 #: src/pages/[lang]/contact.astro:40
-#: src/components/errors/ServerErrorContent.astro:43
-#: src/components/errors/NotFoundContent.astro:49
 #: src/components/homepage/HeroSection.astro:95
-#: src/components/contact/ContactHero.astro:25
-#: src/components/about/AboutCta.astro:32
+#: src/components/errors/NotFoundContent.astro:49
+#: src/components/errors/ServerErrorContent.astro:43
 #: src/components/catalogue/CatalogueSidebar.astro:194
+#: src/components/about/AboutCta.astro:32
+#: src/components/contact/ContactHero.astro:25
 msgid "Contact Us"
 msgstr "Зв’язатися з нами"
 
@@ -260,24 +261,24 @@ msgstr "Зверніться до інженерної команди ОС-Те�
 msgid "Contact us"
 msgstr "Зв'язатися з нами"
 
-#: src/components/contact/ContactForm.astro:161
 #: src/components/catalogue/DatasheetModal.astro:149
+#: src/components/contact/ContactForm.astro:161
 msgid "Corporate Email"
 msgstr "Корпоративний email"
 
 #: src/components/homepage/IndustriesSection.astro:74
-#: src/components/contact/ContactForm.astro:33
 #: src/components/catalogue/DatasheetModal.astro:23
+#: src/components/contact/ContactForm.astro:33
 msgid "Cosmetics"
 msgstr "Косметична промисловість"
 
-#: src/components/contact/ContactForm.astro:54
 #: src/components/catalogue/DatasheetModal.astro:39
+#: src/components/contact/ContactForm.astro:54
 msgid "Could not complete security check. Please try again later."
 msgstr "Не вдалося завершити перевірку безпеки. Будь ласка, спробуйте пізніше."
 
-#: src/components/contact/ContactForm.astro:55
 #: src/components/catalogue/DatasheetModal.astro:40
+#: src/components/contact/ContactForm.astro:55
 msgid "Could not send your message. Please try again later or email us directly."
 msgstr "Не вдалося надіслати повідомлення. Спробуйте пізніше або напишіть нам на пошту."
 
@@ -293,7 +294,7 @@ msgstr "Опишіть свої потреби…"
 msgid "Direct Factory Partnership & Certified Distribution"
 msgstr "Пряме партнерство із заводами та сертифікована дистрибуція"
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:217
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:222
 msgid "Direct Technical Sales"
 msgstr "Прямі продажі технічного обладнання"
 
@@ -385,14 +386,14 @@ msgstr "Фільтр клієнтів за галуззю"
 msgid "Filters"
 msgstr "Фільтри"
 
-#: src/components/homepage/PartnersSection.astro:61
 #: src/components/homepage/IndustriesSection.astro:50
+#: src/components/homepage/PartnersSection.astro:61
 #: src/components/about/ClientDirectory.astro:33
 msgid "Food & Beverage"
 msgstr "Харчова промисловість і виробництво напоїв"
 
-#: src/components/contact/ContactForm.astro:31
 #: src/components/catalogue/DatasheetModal.astro:21
+#: src/components/contact/ContactForm.astro:31
 msgid "Food Industry"
 msgstr "Харчова промисловість"
 
@@ -400,8 +401,8 @@ msgstr "Харчова промисловість"
 msgid "Footer navigation"
 msgstr "Навігація у футері"
 
-#: src/components/contact/ContactForm.astro:125
 #: src/components/catalogue/DatasheetModal.astro:115
+#: src/components/contact/ContactForm.astro:125
 msgid "Full Name"
 msgstr "Повне ім'я"
 
@@ -429,13 +430,13 @@ msgstr "Прокласти маршрут"
 msgid "Get in Touch"
 msgstr "Зв'яжіться з нами"
 
-#: src/components/contact/ContactForm.astro:234
 #: src/components/catalogue/DatasheetModal.astro:183
+#: src/components/contact/ContactForm.astro:234
 msgid "Google Privacy Policy"
 msgstr "Політика конфіденційності Google"
 
-#: src/components/contact/ContactForm.astro:243
 #: src/components/catalogue/DatasheetModal.astro:192
+#: src/components/contact/ContactForm.astro:243
 msgid "Google Terms of Service"
 msgstr "Умови використання Google"
 
@@ -456,15 +457,15 @@ msgid "High-speed checkweighers for warehouses and fulfillment centers."
 msgstr "Високошвидкісні контрольно динамічні ваги для складів і центрів комплектації замовлень."
 
 #: src/lib/llms.ts:153
-#: src/pages/[lang]/terms.astro:35
-#: src/pages/[lang]/privacy.astro:35
-#: src/pages/[lang]/contact.astro:39
 #: src/pages/[lang]/about.astro:56
-#: src/pages/[lang]/wiki/[slug].astro:113
+#: src/pages/[lang]/contact.astro:39
+#: src/pages/[lang]/privacy.astro:35
+#: src/pages/[lang]/terms.astro:35
 #: src/pages/[lang]/wiki/index.astro:61
+#: src/pages/[lang]/wiki/[slug].astro:113
 #: src/pages/[lang]/catalogue/industry/[slug].astro:124
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:125
-#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:126
+#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:134
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:130
 msgid "Home"
 msgstr "Головна"
 
@@ -499,8 +500,8 @@ msgstr "Галузі"
 msgid "Industries We Serve"
 msgstr "Галузі, для яких ми працюємо"
 
-#: src/components/contact/ContactForm.astro:178
 #: src/components/catalogue/DatasheetModal.astro:156
+#: src/components/contact/ContactForm.astro:178
 msgid "Industry Sector"
 msgstr "Галузь"
 
@@ -530,21 +531,21 @@ msgid "Interactive Map of Ukraine Installations"
 msgstr "Інтерактивна карта установок в Україні"
 
 #: src/components/contact/ContactForm.astro:103
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:263
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:268
 msgid "JavaScript is required to send this form. Please call or email us instead:"
 msgstr "Для надсилання цієї форми потрібен JavaScript. Будь ласка, зателефонуйте або напишіть нам:"
 
-#: src/components/contact/ContactForm.astro:132
 #: src/components/catalogue/DatasheetModal.astro:122
+#: src/components/contact/ContactForm.astro:132
 msgid "Job Title"
 msgstr "Посада"
 
-#: src/pages/[lang]/wiki/[slug].astro:114
 #: src/pages/[lang]/wiki/index.astro:32
 #: src/pages/[lang]/wiki/index.astro:44
 #: src/pages/[lang]/wiki/index.astro:62
 #: src/pages/[lang]/wiki/index.astro:82
 #: src/pages/[lang]/wiki/index.astro:88
+#: src/pages/[lang]/wiki/[slug].astro:114
 msgid "Knowledge Base"
 msgstr "База знань"
 
@@ -574,8 +575,8 @@ msgid "Let's Talk About Your Production Line"
 msgstr "Обговоримо вашу виробничу лінію"
 
 #: src/components/homepage/IndustriesSection.astro:83
-#: src/components/contact/ContactForm.astro:34
 #: src/components/catalogue/DatasheetModal.astro:24
+#: src/components/contact/ContactForm.astro:34
 msgid "Logistics & Distribution"
 msgstr "Логістика та дистрибуція"
 
@@ -626,9 +627,9 @@ msgid "Mesutronic Authorization Letter"
 msgstr "Авторизаційний лист Mesutronic"
 
 #: src/lib/llms.ts:316
-#: src/components/about/InteractiveUkraineMap.astro:23
-#: src/components/about/ClientDirectory.astro:46
 #: src/components/about/AboutHero.astro:40
+#: src/components/about/ClientDirectory.astro:46
+#: src/components/about/InteractiveUkraineMap.astro:23
 msgid "Metal Detectors"
 msgstr "Метало­детектори"
 
@@ -670,7 +671,7 @@ msgstr "Наступна сторінка"
 msgid "No articles match your search."
 msgstr "За вашим запитом статей не знайдено."
 
-#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:160
+#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:175
 msgid "No products available in this category"
 msgstr "У цій категорії поки немає обладнання"
 
@@ -678,8 +679,8 @@ msgstr "У цій категорії поки немає обладнання"
 msgid "No products match your search. Try browsing another category."
 msgstr "За вашим запитом обладнання не знайдено. Спробуйте іншу категорію."
 
-#: src/pages/[lang]/wiki/[slug].astro:122
 #: src/pages/[lang]/wiki/index.astro:32
+#: src/pages/[lang]/wiki/[slug].astro:122
 msgid "OS-Technology Ukraine"
 msgstr "ОС-Технолоджи Україна"
 
@@ -733,15 +734,15 @@ msgstr "Один або кілька обраних типів обладнан�
 msgid "Open filters"
 msgstr "Відкрити фільтри"
 
-#: src/components/contact/OfficeLocation.astro:105
+#: src/components/about/ManufacturerCredentials.astro:55
 #: src/components/contact/ContactInfoCard.astro:71
 #: src/components/contact/ContactInfoCard.astro:72
-#: src/components/about/ManufacturerCredentials.astro:55
+#: src/components/contact/OfficeLocation.astro:105
 msgid "Open in Google Maps"
 msgstr "Відкрити в Google Maps"
 
-#: src/components/contact/ContactForm.astro:35
 #: src/components/catalogue/DatasheetModal.astro:25
+#: src/components/contact/ContactForm.astro:35
 msgid "Other"
 msgstr "Інше"
 
@@ -753,7 +754,7 @@ msgstr "Наші клієнти"
 msgid "Our clients"
 msgstr "Наші клієнти"
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:208
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:213
 msgid "Our engineering team is ready to configure this equipment for your specific production environment."
 msgstr "Наша інженерна команда готова підібрати конфігурацію обладнання відповідно до потреб вашого виробництва."
 
@@ -781,8 +782,8 @@ msgid "Page Not Found"
 msgstr "Сторінку не знайдено"
 
 #: src/components/homepage/IndustriesSection.astro:62
-#: src/components/contact/ContactForm.astro:32
 #: src/components/catalogue/DatasheetModal.astro:22
+#: src/components/contact/ContactForm.astro:32
 msgid "Pharmaceutical"
 msgstr "Фармацевтична промисловість"
 
@@ -792,33 +793,33 @@ msgid "Pharmaceuticals"
 msgstr "Фармацевтика"
 
 #: src/lib/llms.ts:102
-#: src/components/contact/ContactInfoCard.astro:33
-#: src/components/contact/ContactForm.astro:150
 #: src/components/catalogue/DatasheetModal.astro:139
+#: src/components/contact/ContactForm.astro:150
+#: src/components/contact/ContactInfoCard.astro:33
 msgid "Phone"
 msgstr "Телефон"
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:205
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:210
 msgid "Planning to upgrade your production line?"
 msgstr "Плануєте модернізувати виробничу лінію?"
 
-#: src/components/contact/ContactForm.astro:56
 #: src/components/catalogue/DatasheetModal.astro:41
+#: src/components/contact/ContactForm.astro:56
 msgid "Please correct the highlighted fields and try again."
 msgstr "Будь ласка, виправте виділені поля та спробуйте ще раз."
 
-#: src/components/contact/ContactForm.astro:47
 #: src/components/catalogue/DatasheetModal.astro:33
+#: src/components/contact/ContactForm.astro:47
 msgid "Please enter a valid email address."
 msgstr "Будь ласка, введіть коректну адресу електронної пошти."
 
-#: src/components/contact/ContactForm.astro:48
 #: src/components/catalogue/DatasheetModal.astro:34
+#: src/components/contact/ContactForm.astro:48
 msgid "Please enter a valid phone number, e.g. +380 50 123 45 67."
 msgstr "Будь ласка, введіть коректний номер телефону, напр. +380 50 123 45 67."
 
-#: src/components/contact/ContactForm.astro:49
 #: src/components/catalogue/DatasheetModal.astro:35
+#: src/components/contact/ContactForm.astro:49
 msgid "Please select a valid sector."
 msgstr "Будь ласка, оберіть коректну галузь."
 
@@ -852,8 +853,8 @@ msgstr "Ціна за запитом"
 #: src/components/Footer.astro:61
 #: src/pages/[lang]/privacy.astro:36
 #: src/pages/[lang]/privacy.astro:45
-#: src/components/contact/ContactForm.astro:220
 #: src/components/catalogue/DatasheetModal.astro:170
+#: src/components/contact/ContactForm.astro:220
 msgid "Privacy Policy"
 msgstr "Політика конфіденційності"
 
@@ -865,7 +866,7 @@ msgstr "Політика конфіденційності | ОС-Техноло�
 msgid "Privacy request"
 msgstr "Запит щодо конфіденційності"
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:184
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:189
 msgid "Product Overview"
 msgstr "Огляд обладнання"
 
@@ -875,7 +876,7 @@ msgid "Product image thumbnails"
 msgstr "Мініатюри зображень обладнання"
 
 #: src/pages/[lang]/catalogue/industry/[slug].astro:143
-#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:145
+#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:160
 msgid "Products"
 msgstr "Обладнання"
 
@@ -917,12 +918,12 @@ msgstr "Схоже обладнання"
 msgid "Related articles"
 msgstr "Схожі статті"
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:248
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:253
 msgid "Request Consultation"
 msgstr "Замовити консультацію"
 
-#: src/components/about/AboutHero.astro:104
 #: src/components/about/AboutCta.astro:53
+#: src/components/about/AboutHero.astro:104
 msgid "Request a quote"
 msgstr "Запросити пропозицію"
 
@@ -946,15 +947,15 @@ msgstr "Пошук обладнання…"
 msgid "Search the wiki…"
 msgstr "Пошук у базі знань…"
 
-#: src/components/contact/ContactForm.astro:52
-#: src/components/contact/ContactForm.astro:53
 #: src/components/catalogue/DatasheetModal.astro:37
 #: src/components/catalogue/DatasheetModal.astro:38
+#: src/components/contact/ContactForm.astro:52
+#: src/components/contact/ContactForm.astro:53
 msgid "Security check failed. Please refresh and try again."
 msgstr "Перевірку безпеки не пройдено. Оновіть сторінку та спробуйте ще раз."
 
-#: src/components/contact/ContactForm.astro:180
 #: src/components/catalogue/DatasheetModal.astro:158
+#: src/components/contact/ContactForm.astro:180
 msgid "Select sector…"
 msgstr "Оберіть галузь…"
 
@@ -1008,8 +1009,8 @@ msgstr "Технічні характеристики"
 msgid "Still having trouble?"
 msgstr "Проблема не зникає?"
 
-#: src/components/contact/ContactForm.astro:57
 #: src/components/catalogue/DatasheetModal.astro:42
+#: src/components/contact/ContactForm.astro:57
 msgid "Submission not allowed from this origin."
 msgstr "Відправлення з цього джерела заборонено."
 
@@ -1035,7 +1036,7 @@ msgstr "Встановлених систем"
 msgid "Systems operating across Ukrainian manufacturing facilities."
 msgstr "Наше обладнання працює на виробничих підприємствах по всій Україні."
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:259
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:264
 msgid "Technical Datasheet"
 msgstr "Технічна специфікація"
 
@@ -1098,13 +1099,13 @@ msgstr "Умови користування сайтом ОС-Технолодж
 msgid "This datasheet is not available right now. Please contact us."
 msgstr "Ця специфікація зараз недоступна. Будь ласка, зв'яжіться з нами."
 
-#: src/components/contact/ContactForm.astro:45
 #: src/components/catalogue/DatasheetModal.astro:31
+#: src/components/contact/ContactForm.astro:45
 msgid "This field is required."
 msgstr "Це поле обов'язкове."
 
-#: src/components/contact/ContactForm.astro:227
 #: src/components/catalogue/DatasheetModal.astro:176
+#: src/components/contact/ContactForm.astro:227
 msgid "This form is protected by reCAPTCHA."
 msgstr "Ця форма захищена reCAPTCHA."
 
@@ -1112,8 +1113,8 @@ msgstr "Ця форма захищена reCAPTCHA."
 msgid "This list is not exhaustive: not all of our clients are shown here."
 msgstr "Цей перелік не є вичерпним: тут показано не всіх наших клієнтів."
 
-#: src/components/contact/ContactForm.astro:46
 #: src/components/catalogue/DatasheetModal.astro:32
+#: src/components/contact/ContactForm.astro:46
 msgid "This value is too long."
 msgstr "Це значення занадто довге."
 
@@ -1121,13 +1122,13 @@ msgstr "Це значення занадто довге."
 msgid "Toggle menu"
 msgstr "Відкрити або закрити меню"
 
-#: src/components/contact/ContactForm.astro:51
 #: src/components/catalogue/DatasheetModal.astro:36
+#: src/components/contact/ContactForm.astro:51
 msgid "Too many submissions. Please try again in 10 minutes."
 msgstr "Забагато відправлень. Будь ласка, спробуйте ще раз через 10 хвилин."
 
-#: src/components/about/InteractiveUkraineMap.astro:24
 #: src/components/about/ClientDirectory.astro:47
+#: src/components/about/InteractiveUkraineMap.astro:24
 msgid "Track & Trace"
 msgstr "Track & Trace"
 
@@ -1160,10 +1161,10 @@ msgstr "Україна"
 msgid "Ukrainian Support."
 msgstr "Українська підтримка."
 
+#: src/components/about/ClientDirectory.astro:194
 #: src/components/about/InteractiveUkraineMap.astro:182
 #: src/components/about/InteractiveUkraineMap.astro:220
 #: src/components/about/InteractiveUkraineMap.astro:297
-#: src/components/about/ClientDirectory.astro:194
 msgid "Units"
 msgstr "од."
 
@@ -1225,8 +1226,8 @@ msgid "Wipotec Authorization Letter"
 msgstr "Авторизаційний лист Wipotec"
 
 #: src/lib/llms.ts:105
-#: src/components/contact/OfficeLocation.astro:70
 #: src/components/contact/ContactInfoCard.astro:103
+#: src/components/contact/OfficeLocation.astro:70
 msgid "Working Hours"
 msgstr "Режим роботи"
 
@@ -1254,18 +1255,18 @@ msgstr "Ваші дані збережено на цьому пристрої д
 msgid "Your inquiry has been sent. We will contact you shortly."
 msgstr "Ваш запит надіслано. Ми зв'яжемося з вами найближчим часом."
 
-#: src/components/contact/ContactForm.astro:135
 #: src/components/catalogue/DatasheetModal.astro:125
+#: src/components/contact/ContactForm.astro:135
 msgid "e.g. Chief Engineer"
 msgstr "напр., Головний інженер"
 
-#: src/components/contact/ContactForm.astro:146
 #: src/components/catalogue/DatasheetModal.astro:135
+#: src/components/contact/ContactForm.astro:146
 msgid "e.g. Farmak PJSC"
 msgstr "напр., ПАТ «Фармак»"
 
-#: src/components/contact/ContactForm.astro:128
 #: src/components/catalogue/DatasheetModal.astro:118
+#: src/components/contact/ContactForm.astro:128
 msgid "e.g. Oleksii Kovalenko"
 msgstr "напр., Олексій Коваленко"
 
