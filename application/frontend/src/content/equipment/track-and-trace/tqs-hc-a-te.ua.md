@@ -72,7 +72,6 @@ specs:
 searchTerms:
   - "WIPOTEC TQS-HC-A-TE"
   - "TQS-HC-A-TE ціна"
-searchTermsRu:
   - "TQS-HC-A-TE купить"
 ---
 

@@ -8,14 +8,12 @@
         "icon": "scale",
         "searchTerms": [
           "чеквейєр",
-          "контрольно-динамічні ваги",
+          "контрольні ваги для конвеєра",
           "купити контрольні ваги в Україні",
-          "контрольні ваги ціна"
-        ],
-        "searchTermsRu": [
+          "контрольні ваги ціна",
           "контрольно-динамические весы",
           "чеквейер",
-          "контрольные весы купить"
+          "весы для контроля веса упаковок"
         ]
       },
       {
@@ -25,11 +23,11 @@
         "icon": "inventory_2",
         "searchTerms": [
           "динамічне зважування посилок",
-          "ваги для посилок на конвеєрі"
-        ],
-        "searchTermsRu": [
+          "ваги для посилок на конвеєрі",
+          "ваги для логістики",
+          "кетчвейер",
           "динамические весы для посылок",
-          "кетчвейер"
+          "конвейерные весы для посылок"
         ]
       },
       {
@@ -40,11 +38,10 @@
         "searchTerms": [
           "серіалізація лікарських засобів",
           "агрегація",
-          "маркування лікарських засобів"
-        ],
-        "searchTermsRu": [
+          "маркування Data Matrix",
+          "track and trace",
           "сериализация лекарственных средств",
-          "агрегация"
+          "маркировка лекарств"
         ]
       },
       {
@@ -56,12 +53,10 @@
           "промисловий металодетектор",
           "металосепаратор",
           "горловий металодетектор",
-          "купити металодетектор"
-        ],
-        "searchTermsRu": [
+          "металодетектор для харчової промисловості",
           "металлодетектор промышленный",
           "металлосепаратор для сыпучих продуктов",
-          "горловой металлодетектор"
+          "металлодетектор для пищевой промышленности"
         ]
       },
       {
@@ -88,7 +83,9 @@
         "searchTerms": [
           "checkweigher Ukraine",
           "buy checkweigher",
-          "dynamic checkweigher"
+          "dynamic checkweigher",
+          "conveyor checkweigher",
+          "checkweigher price"
         ]
       },
       {
@@ -98,7 +95,8 @@
         "icon": "inventory_2",
         "searchTerms": [
           "catchweigher Ukraine",
-          "parcel weighing"
+          "parcel weighing",
+          "logistics weighing scale"
         ]
       },
       {
@@ -108,7 +106,9 @@
         "icon": "qr_code",
         "searchTerms": [
           "pharmaceutical serialization Ukraine",
-          "aggregation"
+          "aggregation",
+          "track and trace",
+          "Data Matrix marking"
         ]
       },
       {
@@ -119,7 +119,8 @@
         "searchTerms": [
           "industrial metal detector Ukraine",
           "metal separator for bulk products",
-          "free-fall metal detector"
+          "free-fall metal detector",
+          "food metal detector"
         ]
       },
       {

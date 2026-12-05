@@ -33,7 +33,6 @@ specs:
 searchTerms:
   - "WIPOTEC TQS-CP"
   - "TQS-CP ціна"
-searchTermsRu:
   - "TQS-CP купить"
 ---
 

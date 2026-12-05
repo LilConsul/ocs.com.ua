@@ -47,7 +47,6 @@ type: product
 searchTerms:
   - "WIPOTEC HC-Warehouse"
   - "HC-Warehouse ціна"
-searchTermsRu:
   - "HC-Warehouse купить"
 ---
 

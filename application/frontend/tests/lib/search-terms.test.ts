@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cleanTerms, flatTerms, getSearchTerms } from "@/lib/search-terms";
+import { cleanTerms, getSearchTerms, termLang } from "@/lib/search-terms";
 
 describe("cleanTerms", () => {
 	it("trims, drops empty entries and de-duplicates case-insensitively", () => {
@@ -17,25 +17,51 @@ describe("cleanTerms", () => {
 });
 
 describe("getSearchTerms", () => {
-	it("drops Russian terms already present in the main list", () => {
-		expect(
-			getSearchTerms({ searchTerms: ["чеквейєр"], searchTermsRu: ["чеквейєр", "чеквейер"] })
-		).toEqual({ terms: ["чеквейєр"], termsRu: ["чеквейер"] });
+	it("cleans the list and excludes the title", () => {
+		expect(getSearchTerms({ searchTerms: ["Ваги", "весы", " весы "] }, "Ваги")).toEqual(["весы"]);
 	});
 
-	it("returns empty lists for an empty source", () => {
-		expect(getSearchTerms({})).toEqual({ terms: [], termsRu: [] });
-	});
-
-	it("excludes the title from both lists", () => {
-		expect(
-			getSearchTerms({ searchTerms: ["Ваги"], searchTermsRu: ["ваги", "весы"] }, "Ваги")
-		).toEqual({ terms: [], termsRu: ["весы"] });
+	it("returns an empty list for an empty source", () => {
+		expect(getSearchTerms({})).toEqual([]);
+		expect(getSearchTerms({ searchTerms: null })).toEqual([]);
 	});
 });
 
-describe("flatTerms", () => {
-	it("joins both lists in order", () => {
-		expect(flatTerms({ terms: ["a"], termsRu: ["b"] })).toEqual(["a", "b"]);
+describe("termLang", () => {
+	it.each([
+		["контрольно-динамические весы", "ru"],
+		["чеквейер", "ru"],
+		["кетчвейер", "ru"],
+		["конвейерные весы для посылок", "ru"],
+		["металлосепаратор", "ru"],
+		["металлодетектор", "ru"],
+		["HC-A купить", "ru"],
+		["маркировка лекарств", "ru"],
+		["сериализация", "ru"],
+		["горловой металлодетектор", "ru"],
+	])("detects Russian: %s", (term, lang) => {
+		expect(termLang(term)).toBe(lang);
+	});
+
+	it.each([
+		["чеквейєр", "uk"],
+		["купити контрольні ваги в Україні", "uk"],
+		["промисловий металодетектор", "uk"],
+		["металосепаратор", "uk"],
+		["горловий металодетектор", "uk"],
+		["маркування Data Matrix", "uk"],
+		["HC-A ціна", "uk"],
+		["п'ять", "uk"],
+	])("detects Ukrainian: %s", (term, lang) => {
+		expect(termLang(term)).toBe(lang);
+	});
+
+	it("leaves Latin-only terms without a language", () => {
+		expect(termLang("WIPOTEC HC-A")).toBeNull();
+		expect(termLang("checkweigher Ukraine")).toBeNull();
+	});
+
+	it("prefers Ukrainian letters over Russian patterns in a mixed term", () => {
+		expect(termLang("металлодетектор для харчової промисловості")).toBe("uk");
 	});
 });

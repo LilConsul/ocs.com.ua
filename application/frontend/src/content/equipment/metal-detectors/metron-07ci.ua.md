@@ -33,7 +33,6 @@ specs:
 searchTerms:
   - "Mesutronic Metron 07CI"
   - "Metron 07CI ціна"
-searchTermsRu:
   - "Metron 07CI купить"
 ---
 

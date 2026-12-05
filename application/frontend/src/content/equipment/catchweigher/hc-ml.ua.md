@@ -47,7 +47,6 @@ specs:
 searchTerms:
   - "WIPOTEC HC-ML"
   - "HC-ML ціна"
-searchTermsRu:
   - "HC-ML купить"
 ---
 

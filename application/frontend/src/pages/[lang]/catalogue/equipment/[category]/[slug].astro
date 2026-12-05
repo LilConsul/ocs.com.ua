@@ -26,7 +26,7 @@ import {
 } from "@/lib/content-utils";
 import { hasDatasheet } from "@/lib/datasheet/files";
 import { renderMarkdown } from "@/lib/render-markdown";
-import { flatTerms, getSearchTerms } from "@/lib/search-terms";
+import { getSearchTerms } from "@/lib/search-terms";
 import { shareImageUrl } from "@/lib/share-image";
 import { createPageGraph, productSchema } from "@/lib/structured-data";
 
@@ -131,7 +131,7 @@ const structuredData = createPageGraph({
 		{ name: title, url: currentUrl },
 	],
 	mainEntities: [productNode],
-	keywords: flatTerms(searchTerms).join(", ") || undefined,
+	keywords: searchTerms.join(", ") || undefined,
 });
 
 // Share previews use the product photo when there is one, else the default brand image

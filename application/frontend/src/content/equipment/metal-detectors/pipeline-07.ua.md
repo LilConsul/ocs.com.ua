@@ -28,7 +28,6 @@ specs:
 searchTerms:
   - "Mesutronic Pipeline 07 O"
   - "Pipeline 07 O ціна"
-searchTermsRu:
   - "Pipeline 07 O купить"
 ---
 

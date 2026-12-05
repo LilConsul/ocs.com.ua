@@ -1,9 +1,3 @@
-/** Other names buyers search for a catalogue page, set in the CMS per language. */
-export interface SearchTerms {
-	terms: string[];
-	termsRu: string[];
-}
-
 type TermList = readonly (string | null | undefined)[] | null | undefined;
 
 /** Trim, drop empty entries and entries equal to `exclude`, de-duplicate case-insensitively. */
@@ -23,17 +17,29 @@ export function cleanTerms(list: TermList, exclude?: string): string[] {
 	return result;
 }
 
-/** Cleaned terms of a page; a Russian term already in the main list is dropped. */
-export function getSearchTerms(
-	source: { searchTerms?: TermList; searchTermsRu?: TermList },
-	title?: string
-): SearchTerms {
-	const terms = cleanTerms(source.searchTerms, title);
-	const termsRu = cleanTerms(source.searchTermsRu, title);
-	const known = new Set(terms.map((t) => t.toLowerCase()));
-	return { terms, termsRu: termsRu.filter((t) => !known.has(t.toLowerCase())) };
+/** Other names buyers search for a catalogue page (the CMS "Other names" list), cleaned. */
+export function getSearchTerms(source: { searchTerms?: TermList }, title?: string): string[] {
+	return cleanTerms(source.searchTerms, title);
 }
 
-export function flatTerms(t: SearchTerms): string[] {
-	return [...t.terms, ...t.termsRu];
+// Letters that exist only in Ukrainian, plus the apostrophe inside a word (п'ять, м'ясо)
+const UKRAINIAN_LETTERS = /[іїєґ]|[а-я]['’ʼ][а-я]/;
+// Letters that exist only in Russian
+const RUSSIAN_LETTERS = /[ыэъё]/;
+// Spellings that Ukrainian writes differently: конвейер (конвеєр), металл (метал),
+// маркировка (маркування), купить (купити), -ия (-ія), -ой (-ий), -ая/-ое/-ие endings
+// (a JS word boundary does not see Cyrillic letters, so word ends are a look-ahead for a non-letter)
+const RUSSIAN_PATTERNS = /йе|лл|ировк|ирован|(?:[иая]ть|ия|ой|ая|ое|ие)(?![а-яіїєґё])/;
+
+/**
+ * Language of a search term, guessed from its spelling: "uk", "ru", or null for a term with no
+ * Cyrillic (brand and model names, English). Ukrainian letters win over Russian patterns; a
+ * Cyrillic term with no marker of either language counts as Ukrainian.
+ */
+export function termLang(term: string): "uk" | "ru" | null {
+	const text = term.toLowerCase();
+	if (!/[а-яіїєґё]/.test(text)) return null;
+	if (UKRAINIAN_LETTERS.test(text)) return "uk";
+	if (RUSSIAN_LETTERS.test(text) || RUSSIAN_PATTERNS.test(text)) return "ru";
+	return "uk";
 }

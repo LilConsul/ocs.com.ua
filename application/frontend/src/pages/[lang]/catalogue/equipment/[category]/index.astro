@@ -21,7 +21,7 @@ import {
 	type Locale,
 	sortByOrder,
 } from "@/lib/content-utils";
-import { flatTerms, getSearchTerms } from "@/lib/search-terms";
+import { getSearchTerms } from "@/lib/search-terms";
 import { collectionPageSchema, createPageGraph } from "@/lib/structured-data";
 
 export async function getStaticPaths() {
@@ -98,7 +98,7 @@ const searchTerms = getSearchTerms(categoryData ?? {}, categoryData?.title);
 
 const pageKeywords = [
 	categoryData?.title,
-	...flatTerms(searchTerms),
+	...searchTerms,
 	...sortedProducts.map((p) => p.data.title).filter(Boolean),
 ]
 	.filter(Boolean)

@@ -58,7 +58,6 @@ specs:
 searchTerms:
   - "WIPOTEC HC-M-MDi"
   - "HC-M-MDi ціна"
-searchTermsRu:
   - "HC-M-MDi купить"
 ---
 

@@ -46,6 +46,5 @@ specs:
 searchTerms:
   - "WIPOTEC HC-M-SL"
   - "HC-M-SL ціна"
-searchTermsRu:
   - "HC-M-SL купить"
 ---

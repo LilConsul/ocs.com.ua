@@ -52,7 +52,6 @@ type: product
 searchTerms:
   - "WIPOTEC HC-M"
   - "HC-M ціна"
-searchTermsRu:
   - "HC-M купить"
 ---
 

@@ -22,7 +22,6 @@ export interface EquipmentType {
 	title: string;
 	description: string;
 	searchTerms?: string[] | null;
-	searchTermsRu?: string[] | null;
 	icon: string;
 }
 

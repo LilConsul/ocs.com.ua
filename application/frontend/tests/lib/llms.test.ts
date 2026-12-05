@@ -249,7 +249,7 @@ describe("Markdown copies of the remaining pages", () => {
 	it("category: lists other search names only when present", () => {
 		const base = { slug: "checkweigher", title: "Ваги", description: "Опис ваг", icon: "scale" };
 		const withTerms = categoryMarkdown(
-			{ ...base, searchTerms: ["чеквейєр"], searchTermsRu: ["чеквейер"] },
+			{ ...base, searchTerms: ["чеквейєр", "чеквейер"] },
 			"en",
 			equipment,
 			SITE
@@ -261,8 +261,7 @@ describe("Markdown copies of the remaining pages", () => {
 	it("product: lists other search names only when present", () => {
 		const withTerms = product("checkweigher/x-aen", {
 			title: "X",
-			searchTerms: ["чеквейєр"],
-			searchTermsRu: ["чеквейер"],
+			searchTerms: ["чеквейєр", "чеквейер"],
 		});
 		expect(productMarkdown(withTerms, equipment, SITE)).toContain(
 			"- Also searched as: чеквейєр, чеквейер"

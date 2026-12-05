@@ -37,7 +37,6 @@ specs:
 searchTerms:
   - "Mesutronic METRON 07 FlatLine"
   - "METRON 07 FlatLine ціна"
-searchTermsRu:
   - "METRON 07 FlatLine купить"
 ---
 

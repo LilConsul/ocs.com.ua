@@ -66,7 +66,6 @@ specs:
 searchTerms:
   - "WIPOTEC HC-A-MD"
   - "HC-A-MD ціна"
-searchTermsRu:
   - "HC-A-MD купить"
 ---
 

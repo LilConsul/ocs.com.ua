@@ -52,7 +52,6 @@ type: product
 searchTerms:
   - "WIPOTEC HC-A"
   - "HC-A ціна"
-searchTermsRu:
   - "HC-A купить"
 ---
 

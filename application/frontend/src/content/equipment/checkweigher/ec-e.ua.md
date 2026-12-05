@@ -50,7 +50,6 @@ type: product
 searchTerms:
   - "WIPOTEC EC-E"
   - "EC-E ціна"
-searchTermsRu:
   - "EC-E купить"
 ---
 

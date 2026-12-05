@@ -36,7 +36,6 @@ specs:
 searchTerms:
   - "Mesutronic QUICKTRON 07 RH"
   - "QUICKTRON 07 RH ціна"
-searchTermsRu:
   - "QUICKTRON 07 RH купить"
 ---
 

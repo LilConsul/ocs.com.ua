@@ -56,7 +56,6 @@ specs:
 searchTerms:
   - "WIPOTEC TQS-HC-A"
   - "TQS-HC-A ціна"
-searchTermsRu:
   - "TQS-HC-A купить"
 ---
 

@@ -23,19 +23,20 @@ describe("search terms line: wiring", () => {
 	}
 
 	it("category page passes the terms to createPageGraph keywords", () => {
-		expect(categoryPage).toMatch(/const pageKeywords = \[[\s\S]*?flatTerms\(/);
+		expect(categoryPage).toMatch(/const pageKeywords = \[[\s\S]*?\.\.\.searchTerms/);
 		expect(categoryPage).toMatch(/createPageGraph\(\{[\s\S]*?keywords: pageKeywords/);
 	});
 
 	it("product page passes the terms to createPageGraph keywords, not alternateName", () => {
-		expect(productPage).toMatch(/createPageGraph\(\{[\s\S]*?keywords: flatTerms\(/);
+		expect(productPage).toMatch(/createPageGraph\(\{[\s\S]*?keywords: searchTerms\.join/);
 		expect(productPage).not.toContain("alternateName:");
 	});
 });
 
 describe("search terms line: component", () => {
-	it("is real visible text, marked as Russian and styled small and muted", () => {
-		expect(component).toContain('lang="ru"');
+	it("is real visible text, tags each term's language and is styled small and muted", () => {
+		expect(component).toContain("termLang(term)");
+		expect(component).toContain("lang={item.lang}");
 		expect(component).toContain("text-xs");
 		expect(component).toContain("text-muted-foreground");
 		expect(component).toContain('_("Also searched as")');

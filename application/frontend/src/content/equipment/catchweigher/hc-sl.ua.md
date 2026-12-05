@@ -43,7 +43,6 @@ type: product
 searchTerms:
   - "WIPOTEC HC-SL"
   - "HC-SL ціна"
-searchTermsRu:
   - "HC-SL купить"
 ---
 

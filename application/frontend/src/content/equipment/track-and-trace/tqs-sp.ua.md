@@ -47,7 +47,6 @@ specs:
 searchTerms:
   - "WIPOTEC TQS-SP"
   - "TQS-SP ціна"
-searchTermsRu:
   - "TQS-SP купить"
 ---
 

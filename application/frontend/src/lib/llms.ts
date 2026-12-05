@@ -30,7 +30,7 @@ import {
 	sortByOrder,
 } from "./content-utils";
 import { getPrivacyPolicySource, getTermsOfUseSource, type LegalSource } from "./legal/document";
-import { flatTerms, getSearchTerms } from "./search-terms";
+import { getSearchTerms } from "./search-terms";
 import {
 	filterWikiByLocale,
 	getWikiLocale,
@@ -226,7 +226,7 @@ export function productMarkdown(
 		.map((slug) => getIndustriesForLocale(lang).find((i) => i.slug === slug))
 		.filter((i) => i !== undefined);
 
-	const names = flatTerms(getSearchTerms(entry.data, entry.data.title));
+	const names = getSearchTerms(entry.data, entry.data.title);
 	const facts = [
 		`- ${_("Page")}: ${abs(productUrl(lang, getCategory(entry), getSlug(entry)), site)}`,
 		names.length ? `- ${_("Also searched as")}: ${names.join(", ")}` : "",
@@ -384,7 +384,7 @@ export function categoryMarkdown(
 	).map((p) =>
 		link(p.data.title, mdUrl(productUrl(lang, category.slug, getSlug(p)), site), p.data.description)
 	);
-	const names = flatTerms(getSearchTerms(category, category.title));
+	const names = getSearchTerms(category, category.title);
 	return join([
 		`# ${category.title}`,
 		category.description ? `> ${oneLine(category.description)}` : "",
