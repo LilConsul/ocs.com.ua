@@ -1,6 +1,7 @@
 ---
 file_name: ec-e
 order: 3
+manufacturer: Wipotec
 gallery:
   - /assets/equipment/ec-e/csm_checkweigher-ec-e-left_b64a401e9a.webp
   - /assets/equipment/ec-e/csm_checkweigher-ec-e-front_03ef4b6a1d.webp
@@ -9,7 +10,8 @@ datasheet: /datasheets/ec-e.pdf
 industries:
   - food-beverage
 title: Контрольно динамічні ваги EC-E
-description: "Базовий рівень для автоматичного контролю маси та збору даних з керуванням через 8-дюймовий сенсорний екраном."
+description: Базовий рівень для автоматичного контролю маси та збору даних з
+  керуванням через 8-дюймовий сенсорний екраном.
 specs:
   - items:
       - label: Макс. швидкість
@@ -43,14 +45,14 @@ specs:
         value: 8”
       - label: Вагова комірка
         value: Електромагнітна компенсація ваги (EMFR)
-      - label: "Автоматичне відбраковування продукції з некоректною вагою"
+      - label: Автоматичне відбраковування продукції з некоректною вагою
         value: Направлений струмінь стисненого повітря, пневматичний штовхач, поворотна
           лапа і пр.
 type: product
 searchTerms:
-  - "WIPOTEC EC-E"
-  - "EC-E ціна"
-  - "EC-E купить"
+  - WIPOTEC EC-E
+  - EC-E ціна
+  - EC-E купить
 ---
 
 ## Контрольно динамічні ваги початкового рівня
