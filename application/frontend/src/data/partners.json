@@ -319,7 +319,7 @@
     {
       "equipment": {
         "md": 1,
-        "cw": 0,
+        "cw": 1,
         "tqs": 0
       },
       "name": {
