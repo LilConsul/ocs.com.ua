@@ -39,6 +39,9 @@ specs:
         value: IP54
       - label: Touchscreen Diagonal
         value: 21”
+searchTerms:
+  - "WIPOTEC TQS-SP"
+  - "TQS-SP price Ukraine"
 ---
 
 ## Serialisation of Individual Folding Cartons

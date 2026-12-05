@@ -3,27 +3,67 @@
     "categories": [
       {
         "slug": "checkweigher",
-        "title": "Контрольні динамічні ваги",
-        "description": "Контрольні динамічні ваги  — це високотехнологічні промислові системи для автоматичного контролю маси продукції під час її руху конвеєром у харчовій, фармацевтичній, косметичній та інших галузях. Вони забезпечують виявлення недоваги та перевищення допустимої маси, перевірку комплектності упаковок і автоматичне відбракування невідповідної продукції на високій швидкості.",
-        "icon": "scale"
+        "title": "Контрольні динамічні ваги (чеквейєри)",
+        "description": "Контрольні динамічні ваги (чеквейєри) — це високотехнологічні промислові системи для автоматичного контролю маси продукції під час її руху конвеєром у харчовій, фармацевтичній, косметичній та інших галузях. Вони забезпечують виявлення недоваги та перевищення допустимої маси, перевірку комплектності упаковок і автоматичне відбракування невідповідної продукції на високій швидкості.",
+        "icon": "scale",
+        "searchTerms": [
+          "чеквейєр",
+          "контрольно-динамічні ваги",
+          "купити контрольні ваги в Україні",
+          "контрольні ваги ціна"
+        ],
+        "searchTermsRu": [
+          "контрольно-динамические весы",
+          "чеквейер",
+          "контрольные весы купить"
+        ]
       },
       {
         "slug": "catchweigher",
         "title": "Кетчвейєри",
         "description": "Високошвидкісні динамічні ваги для логістичних складів і розподільчих центрів. Порівнюйте рішення за максимальною продуктивністю та значенням маси, що відображається, зокрема системи для динамічного зважування посилок і комбіновані системи.",
-        "icon": "inventory_2"
+        "icon": "inventory_2",
+        "searchTerms": [
+          "кетчвейер",
+          "динамічне зважування посилок",
+          "ваги для посилок на конвеєрі"
+        ],
+        "searchTermsRu": [
+          "динамические весы для посылок",
+          "кетчвейер"
+        ]
       },
       {
         "slug": "track-and-trace",
         "title": "Track & Trace — серіалізація та агрегація",
         "description": "Track & Trace - надійна ідентифікація та простежуваність фармацевтичної продукції\n\nДля захисту споживачів та запобігання потраплянню на ринок підроблених лікарських засобів фармацевтична продукція повинна мати унікальну ідентифікацію та відповідне маркування. Саме це завдання вирішують системи Track & Trace.\n\nОскільки вимоги до серіалізації та простежуваності лікарських засобів різняться залежно від країни, WIPOTEC пропонує адаптовані рішення до чинних нормативних вимог.\n\nКрім того, WIPOTEC забезпечує інтеграцію OEM-компонентів безпосередньо до пакувальних машин.\n",
-        "icon": "qr_code"
+        "icon": "qr_code",
+        "searchTerms": [
+          "серіалізація лікарських засобів",
+          "агрегація",
+          "маркування лікарських засобів"
+        ],
+        "searchTermsRu": [
+          "сериализация лекарственных средств",
+          "агрегация"
+        ]
       },
       {
         "slug": "metal-detectors",
         "title": "Металодетектори",
         "description": "Металодетектори Mesutronic — це сучасні системи промислового контролю якості, призначені для виявлення металевих сторонніх включень у продукції на різних етапах виробничого процесу.\nОбладнання дозволяє виявляти частинки чорних і кольорових металів, а також нержавіючої сталі, запобігаючи потраплянню забрудненої продукції до кінцевого споживача.\nМеталодетектори Mesutronic забезпечують надійний контроль безпечності продукції, допомагають захистити технологічне обладнання від пошкоджень і мінімізувати виробничі ризики.\nВони широко застосовуються у харчовій, фармацевтичній та інших галузях промисловості, де особливе значення мають якість і безпечність продукції.",
-        "icon": "detector"
+        "icon": "detector",
+        "searchTerms": [
+          "промисловий металодетектор",
+          "металосепаратор",
+          "горловий металодетектор",
+          "купити металодетектор"
+        ],
+        "searchTermsRu": [
+          "металлодетектор промышленный",
+          "металлосепаратор для сыпучих продуктов",
+          "горловой металлодетектор"
+        ]
       },
       {
         "slug": "x-ray-inspection",
@@ -45,25 +85,43 @@
         "slug": "checkweigher",
         "title": "Checkweighers",
         "description": "High-performance checkweighers for inline weight verification and quality control across food, pharmaceutical, cosmetics, and other industries. Compare systems by maximum throughput and displayed weight value to find the right solution for your production line.",
-        "icon": "scale"
+        "icon": "scale",
+        "searchTerms": [
+          "checkweigher Ukraine",
+          "buy checkweigher",
+          "dynamic checkweigher"
+        ]
       },
       {
         "slug": "catchweigher",
         "title": "Catchweighers",
         "description": "High-speed catchweighers for logistics warehouses and distribution centers. Compare solutions by maximum throughput and displayed weight value, with dedicated options for dynamic parcel weighing and Combi systems.",
-        "icon": "inventory_2"
+        "icon": "inventory_2",
+        "searchTerms": [
+          "catchweigher Ukraine",
+          "parcel weighing"
+        ]
       },
       {
         "slug": "track-and-trace",
         "title": "Track & Trace",
         "description": "Product serialization and aggregation solutions for reliable identification and traceability throughout the supply chain. Explore serialization systems with 2D code inspection, integrated weighing, and tamper-evident packaging verification, as well as semi-automatic aggregation and integration kits for case packers.",
-        "icon": "qr_code"
+        "icon": "qr_code",
+        "searchTerms": [
+          "pharmaceutical serialization Ukraine",
+          "aggregation"
+        ]
       },
       {
         "slug": "metal-detectors",
         "title": "Metal Detectors",
         "description": "Industrial metal detection systems for reliable contaminant inspection and product safety. Discover conveyor-type, gravity-fall, pipeline, and Meatline metal detectors for different products and production environments.",
-        "icon": "detector"
+        "icon": "detector",
+        "searchTerms": [
+          "industrial metal detector Ukraine",
+          "metal separator for bulk products",
+          "free-fall metal detector"
+        ]
       },
       {
         "slug": "x-ray-inspection",

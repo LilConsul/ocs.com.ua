@@ -30,6 +30,11 @@ specs:
         value: -5°С .... +40°С
       - label: Матеріал виготовлення
         value: Усі компоненти виготовлені з нержавіючої сталі V2A/AISI 304
+searchTerms:
+  - "Mesutronic Metron 07CI"
+  - "Metron 07CI ціна"
+searchTermsRu:
+  - "Metron 07CI купить"
 ---
 
 ### Надійне виявлення всіх видів металів

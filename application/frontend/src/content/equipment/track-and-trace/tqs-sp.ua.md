@@ -44,6 +44,11 @@ specs:
         value: IP54
       - label: Діагональ сенсорного дисплея
         value: 21”
+searchTerms:
+  - "WIPOTEC TQS-SP"
+  - "TQS-SP ціна"
+searchTermsRu:
+  - "TQS-SP купить"
 ---
 
 ## Серіалізація окремих картонних коробок

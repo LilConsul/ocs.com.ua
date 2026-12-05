@@ -55,6 +55,11 @@ specs:
         value: 10"
       - label: Вагова комірка
         value: Електромагнітна компенсація ваги (EMFR)
+searchTerms:
+  - "WIPOTEC HC-M-MDi"
+  - "HC-M-MDi ціна"
+searchTermsRu:
+  - "HC-M-MDi купить"
 ---
 
 ## Високошвидкісні контрольно динамічні ваги з металодетектором

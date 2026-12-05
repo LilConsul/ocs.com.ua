@@ -43,4 +43,9 @@ specs:
         value: 10,4”
       - label: Вагова комірка
         value: Електромагнітна компенсація ваги (EMFR)
+searchTerms:
+  - "WIPOTEC HC-M-SL"
+  - "HC-M-SL ціна"
+searchTermsRu:
+  - "HC-M-SL купить"
 ---

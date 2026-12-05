@@ -40,6 +40,9 @@ specs:
       - label: "Automatic rejection of products with incorrect weight"
         value: Directed air blast, pneumatic pusher, rotary arm, etc.
 type: product
+searchTerms:
+  - "WIPOTEC HC-M"
+  - "HC-M price Ukraine"
 ---
 
 ## Checkweighers for Medium Performance Ranges
