@@ -638,6 +638,11 @@ html.skeleton-on .skeleton:not([data-loaded]) > picture > img {
 	.wiki-content table {
 		width: 100%;
 	}
+	/* Legal pages: the table of contents jumps to whole section cards, which clear the header
+	   the same way. */
+	.legal-content > li > section {
+		scroll-margin-top: calc(7rem + var(--banner-h, 0px));
+	}
 
 	/* Markdown documentation prose styling */
 	.prose {
@@ -913,7 +918,7 @@ html.skeleton-on .skeleton:not([data-loaded]) > picture > img {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	html:has(.wiki-content) {
+	html:has(.wiki-content, .legal-content) {
 		scroll-behavior: smooth;
 	}
 }
