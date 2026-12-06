@@ -629,6 +629,21 @@ html.skeleton-on .skeleton:not([data-loaded]) > picture > img {
 		line-height: 1.4;
 	}
 
+	/* Wiki article: anchored headings clear the fixed header (plus the dev notice banner, when
+	   shown) and tables span the full column. */
+	.wiki-content h2,
+	.wiki-content h3 {
+		scroll-margin-top: calc(7rem + var(--banner-h, 0px));
+	}
+	.wiki-content table {
+		width: 100%;
+	}
+	/* Legal pages: the table of contents jumps to whole section cards, which clear the header
+	   the same way. */
+	.legal-content > li > section {
+		scroll-margin-top: calc(7rem + var(--banner-h, 0px));
+	}
+
 	/* Markdown documentation prose styling */
 	.prose {
 		color: var(--color-foreground);
@@ -900,20 +915,10 @@ html.skeleton-on .skeleton:not([data-loaded]) > picture > img {
 	.prose tbody tr:last-child td {
 		border-bottom: 0;
 	}
-
-	/* Wiki article: anchored headings clear the fixed header (plus the dev notice banner, when
-	   shown) and tables span the full column. */
-	.wiki-content h2,
-	.wiki-content h3 {
-		scroll-margin-top: calc(7rem + var(--banner-h, 0px));
-	}
-	.wiki-content table {
-		width: 100%;
-	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	html:has(.wiki-content) {
+	html:has(.wiki-content, .legal-content) {
 		scroll-behavior: smooth;
 	}
 }
