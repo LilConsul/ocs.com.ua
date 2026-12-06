@@ -1,11 +1,11 @@
 ---
-file_name: spares
+file_name: spare-parts
 order: 6
 manufacturer: Wipotec
 gallery:
   - /assets/equipment/cartridges.tiff
-  - /assets/equipment/ke.webp
-  - /assets/equipment/imot.webp
+  - /assets/equipment/board.webp
+  - /assets/equipment/camera.webp
 industries:
   - food-beverage
   - pharmaceutical
