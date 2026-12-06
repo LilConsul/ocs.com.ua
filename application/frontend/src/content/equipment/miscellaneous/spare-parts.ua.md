@@ -3,7 +3,7 @@ file_name: spare-parts
 order: 6
 manufacturer: Wipotec
 gallery:
-  - /assets/equipment/cartridges.tiff
+  - /assets/equipment/cartridges.webp
   - /assets/equipment/board.webp
   - /assets/equipment/camera.webp
 industries:
