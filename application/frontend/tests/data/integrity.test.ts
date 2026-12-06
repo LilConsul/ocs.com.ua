@@ -733,4 +733,14 @@ describe("search terms", () => {
 		}
 		expect(tooLong).toEqual([]);
 	});
+
+	it("caps every searchTerms list at 8 entries in the CMS", () => {
+		const templatePath = join(import.meta.dir, "../../src/pages/admin/_config.template.yml");
+		const raw = readFileSync(templatePath, "utf8");
+		const fields = [...raw.matchAll(/\{[^{}\n]*name: "searchTerms"[^{}\n]*\}/g)].map((m) =>
+			parse(m[0])
+		);
+		expect(fields.length).toBe(2);
+		for (const field of fields) expect(field.max).toBe(8);
+	});
 });
