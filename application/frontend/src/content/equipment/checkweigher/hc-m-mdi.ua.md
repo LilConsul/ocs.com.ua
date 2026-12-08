@@ -2,9 +2,9 @@
 file_name: hc-m-mdi
 order: 5
 gallery:
-  - /assets/equipment/image_b25be6f8.webp
-  - /assets/equipment/image_95cd7356.webp
-  - /assets/equipment/image_17e0bd32.webp
+  - /assets/equipment/hc-m-mdi/hc-m-mdi-left.webp
+  - /assets/equipment/hc-m-mdi/hc-m-mdi-front.webp
+  - /assets/equipment/hc-m-mdi/hc-m-mdi-right.webp
 datasheet: /datasheets/hc-m-mdi.pdf
 industries:
   - food-beverage

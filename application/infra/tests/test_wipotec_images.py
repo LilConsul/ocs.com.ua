@@ -23,15 +23,34 @@ gallery_paths = _mod.gallery_paths
 rewrite_gallery = _mod.rewrite_gallery
 
 
-def test_crop_keeps_faint_shadow_and_adds_margin():
+def render(faint_spread=False):
     img = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0))
+    if faint_spread:
+        img.paste((0, 0, 0, 4), (100, 720, 900, 730))  # near-invisible floor haze
+    img.paste((0, 0, 0, 30), (350, 700, 650, 740))  # visible shadow 300x40
     img.paste((50, 50, 50, 255), (400, 300, 600, 700))  # machine 200x400
-    img.paste((0, 0, 0, 4), (300, 700, 700, 760))  # faint shadow 400x60
-    out = crop_to_content(img)
-    # box 400x460, margin round(460 * 0.04) = 18 on each side
-    assert out.size == (436, 496)
+    return img
+
+
+def test_crop_keeps_visible_shadow_and_adds_margin():
+    out = crop_to_content(render())
+    # box (350, 300, 650, 740) = 300x440, margin round(440 * 0.04) = 18 on each side
+    assert out.size == (336, 476)
     assert out.getpixel((0, 0))[3] == 0
-    assert out.getpixel((18, 18 + 400))[3] == 4  # shadow corner kept
+    assert out.getpixel((18 + 150, 18 + 200))[3] == 255  # machine
+    assert out.getpixel((18 + 10, 18 + 430))[3] == 30  # shadow kept
+
+
+def test_crop_ignores_near_invisible_spread():
+    assert crop_to_content(render(faint_spread=True)).size == (336, 476)
+
+
+def test_crop_fades_out_at_the_edges():
+    out = crop_to_content(render(faint_spread=True))
+    row = 18 + 425  # inside the faint haze, outside the visible shadow box on the sides
+    assert out.getpixel((0, row))[3] == 0
+    assert out.getpixel((9, row))[3] == 2  # haze faded to half, halfway through the margin
+    assert out.getpixel((18 + 10, row))[3] == 30  # visible shadow untouched
 
 
 def test_crop_rejects_fully_transparent():
@@ -100,3 +119,67 @@ def test_products_cover_the_thirteen_wipotec_products():
     for category, pattern, numbers in PRODUCTS.values():
         assert "{n}" in pattern and "WithoutBackground" in pattern.replace(" ", "")
         assert len(numbers) == 3
+
+
+def test_main_writes_pictures_and_gallery(tmp_path, monkeypatch):
+    md = tmp_path / "application/frontend/src/content/equipment/checkweigher/hc-a.ua.md"
+    md.parent.mkdir(parents=True)
+    md.write_text("---\ngallery:\n  - /old.webp\ntitle: HC-A\n---\n", encoding="utf-8")
+    fetched = []
+
+    def fake_fetch(path):
+        fetched.append(path)
+        img = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+        img.paste((90, 90, 90, 255), (100, 50, 200, 250))
+        buf = io.BytesIO()
+        img.save(buf, "PNG")
+        return buf.getvalue()
+
+    monkeypatch.setattr(_mod, "ROOT", tmp_path)
+    monkeypatch.setattr(_mod, "fetch", fake_fetch)
+    assert _mod.main(["hc-a"]) == 0
+    assert [p.split("/")[-1][:7] for p in fetched] == ["HC-A_01", "HC-A_02", "HC-A_03"]
+    out = tmp_path / "application/frontend/src/assets/equipment/hc-a"
+    assert sorted(p.name for p in out.iterdir()) == [
+        "hc-a-front.webp",
+        "hc-a-left.webp",
+        "hc-a-right.webp",
+    ]
+    assert Image.open(out / "hc-a-left.webp").size == (116, 216)
+    assert md.read_text(encoding="utf-8") == (
+        "---\ngallery:\n  - /assets/equipment/hc-a/hc-a-left.webp\n"
+        "  - /assets/equipment/hc-a/hc-a-front.webp\n"
+        "  - /assets/equipment/hc-a/hc-a-right.webp\ntitle: HC-A\n---\n"
+    )
+
+
+def png_bytes(img):
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def setup_product(tmp_path, monkeypatch, fetch):
+    md = tmp_path / "application/frontend/src/content/equipment/catchweigher/hc-warehouse.ua.md"
+    md.parent.mkdir(parents=True)
+    md.write_text("---\ngallery:\n  - /old.webp\n---\n", encoding="utf-8")
+    monkeypatch.setattr(_mod, "ROOT", tmp_path)
+    monkeypatch.setattr(_mod, "fetch", fetch)
+
+
+def test_main_uses_local_override_instead_of_cloud(tmp_path, monkeypatch):
+    fetched = []
+    setup_product(tmp_path, monkeypatch, lambda p: fetched.append(p) or png_bytes(render()))
+    override = tmp_path / "left.webp"
+    render().save(override, "WEBP")
+    monkeypatch.setattr(_mod, "OVERRIDES", {("hc-warehouse", "left"): override})
+    assert _mod.main(["hc-warehouse"]) == 0
+    assert len(fetched) == 2 and "_01_" not in "".join(fetched)
+
+
+def test_main_rejects_opaque_render(tmp_path, monkeypatch):
+    opaque = Image.new("RGBA", (50, 50), (255, 255, 255, 255))
+    setup_product(tmp_path, monkeypatch, lambda p: png_bytes(opaque))
+    monkeypatch.setattr(_mod, "OVERRIDES", {})
+    with pytest.raises(ValueError, match="background"):
+        _mod.main(["hc-warehouse"])

@@ -3,9 +3,9 @@ file_name: hc-ml
 order: 2
 manufacturer: Wipotec
 gallery:
-  - /assets/equipment/image_7fa91702.webp
-  - /assets/equipment/image_11d227e8.webp
-  - /assets/equipment/image_59a8d54d.webp
+  - /assets/equipment/hc-ml/hc-ml-left.webp
+  - /assets/equipment/hc-ml/hc-ml-front.webp
+  - /assets/equipment/hc-ml/hc-ml-right.webp
 industries:
   - logistics
 title: Кетчвейєр HC-ML

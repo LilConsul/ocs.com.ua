@@ -2,9 +2,9 @@
 file_name: hc-a
 order: 1
 gallery:
-  - /assets/equipment/hc-a/csm_checkweigher-hc-a-right_a7ab8c2ea6.webp
-  - /assets/equipment/hc-a/csm_checkweigher-hc-a-front_d6527f5b5a.webp
-  - /assets/equipment/hc-a/csm_checkweigher-hc-a-left_777170ec62.webp
+  - /assets/equipment/hc-a/hc-a-left.webp
+  - /assets/equipment/hc-a/hc-a-front.webp
+  - /assets/equipment/hc-a/hc-a-right.webp
 datasheet: /datasheets/hc-a.pdf
 industries:
   - food-beverage

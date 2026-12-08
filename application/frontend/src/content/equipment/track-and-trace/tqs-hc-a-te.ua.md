@@ -3,9 +3,9 @@ file_name: tqs-hc-a-te
 order: 3
 manufacturer: Wipotec
 gallery:
-  - /assets/equipment/image_17375dc5.webp
-  - /assets/equipment/image_82453af9.webp
-  - /assets/equipment/image_d01deb78.webp
+  - /assets/equipment/tqs-hc-a-te/tqs-hc-a-te-left.webp
+  - /assets/equipment/tqs-hc-a-te/tqs-hc-a-te-front.webp
+  - /assets/equipment/tqs-hc-a-te/tqs-hc-a-te-right.webp
 industries:
   - pharmaceutical
 title: Система серіалізації із контрольними динамічними вагами, захистом від

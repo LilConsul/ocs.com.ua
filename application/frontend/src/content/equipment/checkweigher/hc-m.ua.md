@@ -2,9 +2,9 @@
 file_name: hc-m
 order: 2
 gallery:
-  - /assets/equipment/hc-m/csm_checkweigher-hc-m-left_51bfea9ea2.webp
-  - /assets/equipment/hc-m/csm_checkweigher-hc-m-front_aa34489ed7.webp
-  - /assets/equipment/hc-m/csm_checkweigher-hc-m-right_efe164ce5c.webp
+  - /assets/equipment/hc-m/hc-m-left.webp
+  - /assets/equipment/hc-m/hc-m-front.webp
+  - /assets/equipment/hc-m/hc-m-right.webp
 datasheet: /datasheets/hc-m.pdf
 industries:
   - food-beverage

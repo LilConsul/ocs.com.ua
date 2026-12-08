@@ -2,9 +2,9 @@
 file_name: hc-sl
 order: 3
 gallery:
-  - /assets/equipment/hc-sl/csm_catchweigher-hc-sl-left_b9e714b4cd.webp
-  - /assets/equipment/hc-sl/csm_catchweigher-hc-sl-front_0106966235.webp
-  - /assets/equipment/hc-sl/csm_catchweigher-hc-sl-right_f0a1215e7f.webp
+  - /assets/equipment/hc-sl/hc-sl-left.webp
+  - /assets/equipment/hc-sl/hc-sl-front.webp
+  - /assets/equipment/hc-sl/hc-sl-right.webp
 datasheet: null
 industries:
   - logistics

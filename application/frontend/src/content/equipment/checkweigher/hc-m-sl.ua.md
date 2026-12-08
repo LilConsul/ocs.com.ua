@@ -2,9 +2,9 @@
 file_name: hc-m-sl
 order: 6
 gallery:
-  - /assets/equipment/image_fbc5e3af.webp
-  - /assets/equipment/image_3faf47df.webp
-  - /assets/equipment/image_d487131.webp
+  - /assets/equipment/hc-m-sl/hc-m-sl-left.webp
+  - /assets/equipment/hc-m-sl/hc-m-sl-front.webp
+  - /assets/equipment/hc-m-sl/hc-m-sl-right.webp
 datasheet: /datasheets/hc-m-sl.pdf
 industries:
   - food-beverage
