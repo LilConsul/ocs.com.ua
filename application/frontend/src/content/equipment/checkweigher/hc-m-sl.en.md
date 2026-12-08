@@ -1,6 +1,7 @@
 ---
 file_name: hc-m-sl
 order: 6
+manufacturer: Wipotec
 datasheet: /datasheets/hc-m-sl.pdf
 title: HC-M-SL Checkweigher
 description: >-

@@ -1,6 +1,7 @@
 ---
 file_name: hc-m
 order: 2
+manufacturer: Wipotec
 datasheet: /datasheets/hc-m.pdf
 title: HC-M Checkweigher
 description: "Mid-range performance for 100% weight control on most production lines, with a 10.4-inch touchscreen."

@@ -3,9 +3,9 @@ file_name: tqs-hc-a
 order: 2
 manufacturer: Wipotec
 gallery:
-  - /assets/equipment/image_28f5b58f.webp
-  - /assets/equipment/image_70b79c13.webp
-  - /assets/equipment/image_633e2cec.webp
+  - /assets/equipment/tqs-hc-a/tqs-hc-a-left.webp
+  - /assets/equipment/tqs-hc-a/tqs-hc-a-front.webp
+  - /assets/equipment/tqs-hc-a/tqs-hc-a-right.webp
 industries:
   - pharmaceutical
 title: Система серіалізації із контрольними динамічними вагами модель TQS-HC-A

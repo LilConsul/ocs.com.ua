@@ -1,10 +1,11 @@
 ---
 file_name: hc-a-md
 order: 4
+manufacturer: Wipotec
 gallery:
-  - /assets/equipment/image_409a1f1c.webp
-  - /assets/equipment/image_63300955.webp
-  - /assets/equipment/image_98411ad6.webp
+  - /assets/equipment/hc-a-md/hc-a-md-left.webp
+  - /assets/equipment/hc-a-md/hc-a-md-front.webp
+  - /assets/equipment/hc-a-md/hc-a-md-right.webp
 datasheet: null
 industries:
   - food-beverage

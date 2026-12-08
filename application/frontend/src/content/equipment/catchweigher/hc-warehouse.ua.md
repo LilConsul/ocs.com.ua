@@ -1,10 +1,11 @@
 ---
 file_name: hc-warehouse
 order: 1
+manufacturer: Wipotec
 gallery:
-  - /assets/equipment/image_c2afd3b1.webp
-  - /assets/equipment/image_ccc86c14.webp
-  - /assets/equipment/image_343ad479.webp
+  - /assets/equipment/hc-warehouse/hc-warehouse-left.webp
+  - /assets/equipment/hc-warehouse/hc-warehouse-front.webp
+  - /assets/equipment/hc-warehouse/hc-warehouse-right.webp
 datasheet: /datasheets/hc-warehouse.pdf
 industries:
   - logistics

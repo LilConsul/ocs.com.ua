@@ -3,9 +3,9 @@ file_name: ec-e
 order: 3
 manufacturer: Wipotec
 gallery:
-  - /assets/equipment/ec-e/csm_checkweigher-ec-e-left_b64a401e9a.webp
-  - /assets/equipment/ec-e/csm_checkweigher-ec-e-front_03ef4b6a1d.webp
-  - /assets/equipment/ec-e/csm_checkweigher-ec-e-right_40e479f487.webp
+  - /assets/equipment/ec-e/ec-e-left.webp
+  - /assets/equipment/ec-e/ec-e-front.webp
+  - /assets/equipment/ec-e/ec-e-right.webp
 datasheet: /datasheets/ec-e.pdf
 industries:
   - food-beverage

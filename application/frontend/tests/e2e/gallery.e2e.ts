@@ -28,6 +28,9 @@ const nextShownUrl = async (img: Locator, before: string) => {
 	return shownUrl(img);
 };
 
+/** The photo behind a srcset candidate: Astro names each width `<name>.<hash>_<variant>.webp` */
+const photoOf = (pathname: string) => pathname.replace(/_[^_/]+\.webp$/, ".webp");
+
 test.describe("product gallery", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 1000 });
@@ -60,11 +63,13 @@ test.describe("product gallery", () => {
 		await page.locator("[data-main-card]").hover();
 		await page.locator("#gallery-card-prev").click();
 		await expect(badge).toHaveText(/^01 \//);
-		expect(await nextShownUrl(main, second)).toBe(first);
+		// Chrome may take another width of the same photo, e.g. one the lightbox already loaded
+		const back = await nextShownUrl(main, second);
+		expect(photoOf(back)).toBe(photoOf(first));
 
 		await page.locator("#gallery-card-next").click();
 		await expect(badge).toHaveText(/^02 \//);
-		expect(await nextShownUrl(main, first)).toBe(second);
+		expect(photoOf(await nextShownUrl(main, back))).toBe(photoOf(second));
 	});
 
 	test("the lightbox picture changes when stepping inside it", async ({ page }) => {

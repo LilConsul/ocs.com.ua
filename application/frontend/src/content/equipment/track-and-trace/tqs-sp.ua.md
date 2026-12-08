@@ -3,9 +3,9 @@ file_name: tqs-sp
 order: 1
 manufacturer: Wipotec
 gallery:
-  - /assets/equipment/image_486c4aab.webp
-  - /assets/equipment/image_e58535f8.webp
-  - /assets/equipment/image_869e96b4.webp
+  - /assets/equipment/tqs-sp/tqs-sp-left.webp
+  - /assets/equipment/tqs-sp/tqs-sp-front.webp
+  - /assets/equipment/tqs-sp/tqs-sp-right.webp
 industries:
   - pharmaceutical
 title: система серіалізації TQS-SP
