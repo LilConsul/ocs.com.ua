@@ -1,6 +1,7 @@
 ---
 file_name: hc-sl
 order: 3
+manufacturer: Wipotec
 datasheet: null
 title: HC-SL Catchweigher
 description: High-accuracy catchweigher for parcels up to 150 kg. Reaches speeds

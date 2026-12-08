@@ -1,6 +1,7 @@
 ---
 file_name: hc-a-md
 order: 4
+manufacturer: Wipotec
 gallery:
   - /assets/equipment/hc-a-md/hc-a-md-left.webp
   - /assets/equipment/hc-a-md/hc-a-md-front.webp

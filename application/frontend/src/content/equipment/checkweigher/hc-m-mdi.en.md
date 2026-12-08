@@ -1,6 +1,7 @@
 ---
 file_name: hc-m-mdi
 order: 5
+manufacturer: Wipotec
 datasheet: /datasheets/hc-m-mdi.pdf
 title: HC-M-MDi Checkweigher with Metal Detector
 description: >-

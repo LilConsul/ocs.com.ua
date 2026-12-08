@@ -1,6 +1,7 @@
 ---
 file_name: hc-sl
 order: 3
+manufacturer: Wipotec
 gallery:
   - /assets/equipment/hc-sl/hc-sl-left.webp
   - /assets/equipment/hc-sl/hc-sl-front.webp

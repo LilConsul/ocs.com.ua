@@ -1,6 +1,7 @@
 ---
 file_name: hc-a
 order: 1
+manufacturer: Wipotec
 gallery:
   - /assets/equipment/hc-a/hc-a-left.webp
   - /assets/equipment/hc-a/hc-a-front.webp

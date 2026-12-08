@@ -1,6 +1,7 @@
 ---
 file_name: hc-warehouse
 order: 1
+manufacturer: Wipotec
 gallery:
   - /assets/equipment/hc-warehouse/hc-warehouse-left.webp
   - /assets/equipment/hc-warehouse/hc-warehouse-front.webp

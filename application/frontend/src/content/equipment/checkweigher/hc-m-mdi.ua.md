@@ -1,6 +1,7 @@
 ---
 file_name: hc-m-mdi
 order: 5
+manufacturer: Wipotec
 gallery:
   - /assets/equipment/hc-m-mdi/hc-m-mdi-left.webp
   - /assets/equipment/hc-m-mdi/hc-m-mdi-front.webp

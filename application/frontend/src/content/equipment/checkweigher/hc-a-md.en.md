@@ -1,6 +1,7 @@
 ---
 file_name: hc-a-md
 order: 4
+manufacturer: Wipotec
 datasheet: null
 title: HC-A-MD Checkweigher with Metal Detector
 description: >-
