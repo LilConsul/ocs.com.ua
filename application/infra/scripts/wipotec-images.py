@@ -124,8 +124,23 @@ PRODUCTS: dict[str, tuple[str, str, tuple[str, str, str]]] = {
 }
 
 
+def remove_haze(img: Image.Image, low: int = 24, high: int = 64) -> Image.Image:
+    """Drops the renders' faint floor haze and keeps the contact shadow.
+
+    Alpha up to `low` becomes 0, alpha from `high` up is unchanged, and the range between is
+    stretched linearly so the shadow still fades out smoothly.
+    """
+    img = img.convert("RGBA")
+    lut = [
+        0 if a <= low else a if a >= high else round((a - low) * high / (high - low))
+        for a in range(256)
+    ]
+    img.putalpha(img.getchannel("A").point(lut))
+    return img
+
+
 def crop_to_content(
-    img: Image.Image, margin_ratio: float = 0.04, alpha_threshold: int = 24
+    img: Image.Image, margin_ratio: float = 0.14, alpha_threshold: int = 24
 ) -> Image.Image:
     """Crops to the visible machine and shadow (alpha above the threshold) plus an even margin.
 
@@ -234,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
                 src = Image.open(io.BytesIO(fetch(pattern.format(n=n)))).convert("RGBA")
                 if src.getchannel("A").getextrema()[0] == 255:
                     raise ValueError(f"{slug} {angle}: render has a background, add an override")
-            img = crop_to_content(src)
+            img = crop_to_content(remove_haze(src))
             data = encode_webp(img)
             (out_dir / f"{slug}-{angle}.webp").write_bytes(data)
             images.append(Image.open(io.BytesIO(data)).convert("RGBA"))

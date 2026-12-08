@@ -21,6 +21,7 @@ crop_to_content = _mod.crop_to_content
 encode_webp = _mod.encode_webp
 gallery_paths = _mod.gallery_paths
 rewrite_gallery = _mod.rewrite_gallery
+remove_haze = _mod.remove_haze
 
 
 def render(faint_spread=False):
@@ -33,7 +34,7 @@ def render(faint_spread=False):
 
 
 def test_crop_keeps_visible_shadow_and_adds_margin():
-    out = crop_to_content(render())
+    out = crop_to_content(render(), margin_ratio=0.04)
     # box (350, 300, 650, 740) = 300x440, margin round(440 * 0.04) = 18 on each side
     assert out.size == (336, 476)
     assert out.getpixel((0, 0))[3] == 0
@@ -42,11 +43,11 @@ def test_crop_keeps_visible_shadow_and_adds_margin():
 
 
 def test_crop_ignores_near_invisible_spread():
-    assert crop_to_content(render(faint_spread=True)).size == (336, 476)
+    assert crop_to_content(render(faint_spread=True), margin_ratio=0.04).size == (336, 476)
 
 
 def test_crop_fades_out_at_the_edges():
-    out = crop_to_content(render(faint_spread=True))
+    out = crop_to_content(render(faint_spread=True), margin_ratio=0.04)
     row = 18 + 425  # inside the faint haze, outside the visible shadow box on the sides
     assert out.getpixel((0, row))[3] == 0
     assert out.getpixel((9, row))[3] == 2  # haze faded to half, halfway through the margin
@@ -145,7 +146,10 @@ def test_main_writes_pictures_and_gallery(tmp_path, monkeypatch):
         "hc-a-left.webp",
         "hc-a-right.webp",
     ]
-    assert Image.open(out / "hc-a-left.webp").size == (116, 216)
+    assert Image.open(out / "hc-a-left.webp").size == (
+        156,
+        256,
+    )  # 100x200 + 14% of 200 = 28 each side
     assert md.read_text(encoding="utf-8") == (
         "---\ngallery:\n  - /assets/equipment/hc-a/hc-a-left.webp\n"
         "  - /assets/equipment/hc-a/hc-a-front.webp\n"
@@ -191,3 +195,16 @@ def test_main_writes_markdown_with_lf_line_endings(tmp_path, monkeypatch):
     assert _mod.main(["hc-warehouse"]) == 0
     md = tmp_path / "application/frontend/src/content/equipment/catchweigher/hc-warehouse.ua.md"
     assert b"\r\n" not in md.read_bytes()
+
+
+def test_crop_default_margin_matches_old_site_pictures():
+    # 300x440 box, round(440 * 0.14) = 62 on each side
+    assert crop_to_content(render()).size == (424, 564)
+
+
+def test_remove_haze_drops_faint_alpha_and_keeps_solid():
+    img = Image.new("RGBA", (5, 1))
+    img.putdata([(0, 0, 0, a) for a in (20, 24, 44, 64, 255)])
+    out = remove_haze(img)
+    alphas = [out.getpixel((x, 0))[3] for x in range(5)]
+    assert alphas == [0, 0, 32, 64, 255]
