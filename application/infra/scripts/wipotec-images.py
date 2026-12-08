@@ -243,7 +243,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         md = frontend / "content" / "equipment" / category / f"{slug}.ua.md"
         md.write_text(
-            rewrite_gallery(md.read_text(encoding="utf-8"), gallery_paths(slug)), encoding="utf-8"
+            rewrite_gallery(md.read_text(encoding="utf-8"), gallery_paths(slug)),
+            encoding="utf-8",
+            newline="\n",
         )
         rows.append((slug, images))
     if args.sheet:

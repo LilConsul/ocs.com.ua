@@ -183,3 +183,11 @@ def test_main_rejects_opaque_render(tmp_path, monkeypatch):
     monkeypatch.setattr(_mod, "OVERRIDES", {})
     with pytest.raises(ValueError, match="background"):
         _mod.main(["hc-warehouse"])
+
+
+def test_main_writes_markdown_with_lf_line_endings(tmp_path, monkeypatch):
+    setup_product(tmp_path, monkeypatch, lambda p: png_bytes(render()))
+    monkeypatch.setattr(_mod, "OVERRIDES", {})
+    assert _mod.main(["hc-warehouse"]) == 0
+    md = tmp_path / "application/frontend/src/content/equipment/catchweigher/hc-warehouse.ua.md"
+    assert b"\r\n" not in md.read_bytes()
