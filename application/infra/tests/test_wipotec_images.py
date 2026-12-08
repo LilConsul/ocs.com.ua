@@ -208,3 +208,27 @@ def test_remove_haze_drops_faint_alpha_and_keeps_solid():
     out = remove_haze(img)
     alphas = [out.getpixel((x, 0))[3] for x in range(5)]
     assert alphas == [0, 0, 32, 64, 255]
+
+
+def test_rewrite_gallery_replaces_unindented_items():
+    md = "---\ngallery:\n- /a.webp\n- /b.webp\ndatasheet: /d.pdf\n---\n"
+    assert (
+        rewrite_gallery(md, ["/x.webp"]) == "---\ngallery:\n  - /x.webp\ndatasheet: /d.pdf\n---\n"
+    )
+
+
+def test_main_leaves_product_untouched_when_an_angle_fails(tmp_path, monkeypatch):
+    def fetch(path):
+        if "_02_" in path:
+            return png_bytes(Image.new("RGBA", (50, 50), (255, 255, 255, 255)))
+        return png_bytes(render())
+
+    setup_product(tmp_path, monkeypatch, fetch)
+    monkeypatch.setattr(_mod, "OVERRIDES", {})
+    md = tmp_path / "application/frontend/src/content/equipment/catchweigher/hc-warehouse.ua.md"
+    before = md.read_text(encoding="utf-8")
+    with pytest.raises(ValueError):
+        _mod.main(["hc-warehouse"])
+    out = tmp_path / "application/frontend/src/assets/equipment/hc-warehouse"
+    assert not out.exists() or not any(out.iterdir())
+    assert md.read_text(encoding="utf-8") == before

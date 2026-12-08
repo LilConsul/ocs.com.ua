@@ -192,7 +192,8 @@ def gallery_paths(slug: str) -> list[str]:
     return [f"/assets/equipment/{slug}/{slug}-{angle}.webp" for angle in ANGLES]
 
 
-_GALLERY = re.compile(r"^gallery:\n(?:  - .*\n)*", re.MULTILINE)
+# List items may be indented (the CMS writes two spaces) or start at column 0
+_GALLERY = re.compile(r"^gallery:[ \t]*\n(?:[ \t]*- .*\n)*", re.MULTILINE)
 
 
 def rewrite_gallery(markdown: str, paths: list[str]) -> str:
@@ -239,8 +240,9 @@ def main(argv: list[str] | None = None) -> int:
     for slug in args.products or PRODUCTS:
         category, pattern, numbers = PRODUCTS[slug]
         out_dir = frontend / "assets" / "equipment" / slug
-        out_dir.mkdir(parents=True, exist_ok=True)
-        images = []
+        md = frontend / "content" / "equipment" / category / f"{slug}.ua.md"
+        # Build all three angles and the new Markdown first, so a failure leaves the product as it was
+        encoded = {}
         for angle, n in zip(ANGLES, numbers, strict=True):
             override = OVERRIDES.get((slug, angle))
             if override:
@@ -249,19 +251,18 @@ def main(argv: list[str] | None = None) -> int:
                 src = Image.open(io.BytesIO(fetch(pattern.format(n=n)))).convert("RGBA")
                 if src.getchannel("A").getextrema()[0] == 255:
                     raise ValueError(f"{slug} {angle}: render has a background, add an override")
-            img = crop_to_content(remove_haze(src))
-            data = encode_webp(img)
+            # The crop threshold applies after remove_haze: alpha 24 there is about 39 in the render
+            encoded[angle] = encode_webp(crop_to_content(remove_haze(src)))
+        markdown = rewrite_gallery(md.read_text(encoding="utf-8"), gallery_paths(slug))
+
+        out_dir.mkdir(parents=True, exist_ok=True)
+        images = []
+        for angle, data in encoded.items():
             (out_dir / f"{slug}-{angle}.webp").write_bytes(data)
             images.append(Image.open(io.BytesIO(data)).convert("RGBA"))
-            print(
-                f"{slug}-{angle}.webp  {images[-1].size[0]}x{images[-1].size[1]}  {len(data) // 1024} KB"
-            )
-        md = frontend / "content" / "equipment" / category / f"{slug}.ua.md"
-        md.write_text(
-            rewrite_gallery(md.read_text(encoding="utf-8"), gallery_paths(slug)),
-            encoding="utf-8",
-            newline="\n",
-        )
+            w, h = images[-1].size
+            print(f"{slug}-{angle}.webp  {w}x{h}  {len(data) // 1024} KB")
+        md.write_text(markdown, encoding="utf-8", newline="\n")
         rows.append((slug, images))
     if args.sheet:
         save_sheet(rows, args.sheet)
