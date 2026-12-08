@@ -1,6 +1,6 @@
 ---
 file_name: spare-parts
-order: 6
+order: 1
 manufacturer: Wipotec
 gallery:
   - /assets/equipment/cartridges.webp
