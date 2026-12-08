@@ -64,8 +64,8 @@ Each product keeps the variant it shows today (checked against the current pictu
 
 ## How it is built
 
-- A repeatable script, `application/frontend/scripts/wipotec-images.py` (run with `uv run`, like
-  `icon-shapes.py`), holds the mapping above. It downloads the PNGs from the public share over
+- A repeatable script, `application/infra/scripts/wipotec-images.py` (run with `uv run`, next to
+  `check-images.py`; tests in `application/infra/tests`), holds the mapping above. It downloads the PNGs from the public share over
   WebDAV (`https://cloud.wipotec.com/public.php/webdav/`, user = share token, no password), crops
   each to its alpha bounds (shadow included), adds the same margin on every side, and writes WebP
   with alpha. Output stays at most 1600 px and 300 KB, never upscaled.
