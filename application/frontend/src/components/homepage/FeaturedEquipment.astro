@@ -14,6 +14,7 @@ import {
 	getSlug,
 } from "@/lib/content-utils";
 import { getFeaturedGroups, summarize } from "@/lib/featured-equipment";
+import { galleryAlts } from "@/lib/gallery-alt";
 import { PLACEHOLDER_IMAGE } from "@/lib/placeholder";
 
 interface Props {
@@ -29,6 +30,12 @@ const groups = getFeaturedGroups(allEntries, lang, getCategoriesForLocale(lang))
 const image = (entry: EquipmentEntry) => getGallery(entry, allEntries)?.[0] ?? PLACEHOLDER_IMAGE;
 const photos = (entry: EquipmentEntry) =>
 	(getGallery(entry, allEntries) ?? [PLACEHOLDER_IMAGE]).slice(0, 3);
+const photoAlts = (entry: EquipmentEntry) =>
+	galleryAlts(
+		entry.data.title,
+		photos(entry).map((p) => p.src),
+		lang
+	);
 type Photo = { width: number; height: number };
 /** Sizes of an object-contain picture limited by its aspect (height times aspect, dropped for an
  * unknown size) and by the width of its slot */
@@ -136,7 +143,7 @@ const titleParts = (entry: EquipmentEntry) => {
 										{photos(spotlight).map((src, i) => (
 											<Image
 												src={src}
-												alt={i === 0 ? spotlight.data.title : `${spotlight.data.title} - ${i + 1}`}
+												alt={photoAlts(spotlight)[i]}
 												widths={[280, 440, 640, 800]}
 												sizes={spotlightSizes(src)}
 												format="webp"
@@ -224,7 +231,7 @@ const titleParts = (entry: EquipmentEntry) => {
 											{photos(entry).map((src, i) => (
 												<Image
 													src={src}
-													alt={i === 0 ? entry.data.title : `${entry.data.title} - ${i + 1}`}
+													alt={photoAlts(entry)[i]}
 													widths={[112, 160, 224]}
 													sizes={rowSizes(src)}
 													format="webp"

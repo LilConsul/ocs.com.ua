@@ -207,7 +207,7 @@ msgstr "Закрити фільтри"
 msgid "Close notification"
 msgstr "Закрити сповіщення"
 
-#: src/components/catalogue/ProductGallery.astro:250
+#: src/components/catalogue/ProductGallery.astro:251
 msgid "Close preview"
 msgstr "Закрити попередній перегляд"
 
@@ -298,7 +298,7 @@ msgstr "Пряме партнерство із заводами та серти�
 msgid "Direct Technical Sales"
 msgstr "Прямі продажі технічного обладнання"
 
-#: src/components/catalogue/ProductGallery.astro:242
+#: src/components/catalogue/ProductGallery.astro:243
 msgid "Double-click to toggle"
 msgstr "Подвійний клік — масштаб"
 
@@ -345,20 +345,24 @@ msgstr "Обладнання"
 msgid "Equipment Categories"
 msgstr "Категорії обладнання"
 
-#: src/components/homepage/FeaturedEquipment.astro:86
+#: src/components/homepage/FeaturedEquipment.astro:93
 msgid "Equipment We Supply in Ukraine"
 msgstr "Обладнання, яке ми постачаємо в Україну"
 
-#: src/components/homepage/FeaturedEquipment.astro:93
+#: src/components/homepage/FeaturedEquipment.astro:100
 msgid "Equipment categories"
 msgstr "Категорії обладнання"
+
+#: src/components/wiki/WikiEquipment.astro:27
+msgid "Equipment in the catalogue"
+msgstr "Обладнання в каталозі"
 
 #: src/components/contact/ContactForm.astro:190
 msgid "Equipment of Interest"
 msgstr "Обладнання, що цікавить"
 
-#: src/components/catalogue/ProductGallery.astro:131
 #: src/components/catalogue/ProductGallery.astro:132
+#: src/components/catalogue/ProductGallery.astro:133
 msgid "Expand image"
 msgstr "Збільшити зображення"
 
@@ -370,7 +374,7 @@ msgstr "Ознайомтеся з рішеннями для вашої галу�
 msgid "Explore verified German inspection equipment installations across leading food, pharmaceutical, and consumer goods manufacturers in Ukraine."
 msgstr "Перегляньте підтверджені установки німецького інспекційного обладнання на провідних харчових, фармацевтичних та споживчих підприємствах України."
 
-#: src/components/homepage/FeaturedEquipment.astro:80
+#: src/components/homepage/FeaturedEquipment.astro:87
 msgid "Featured Equipment"
 msgstr "Популярне обладнання"
 
@@ -462,7 +466,7 @@ msgstr "Високошвидкісні контрольно динамічні �
 #: src/pages/[lang]/privacy.astro:35
 #: src/pages/[lang]/terms.astro:35
 #: src/pages/[lang]/wiki/index.astro:61
-#: src/pages/[lang]/wiki/[slug].astro:113
+#: src/pages/[lang]/wiki/[slug].astro:114
 #: src/pages/[lang]/catalogue/industry/[slug].astro:124
 #: src/pages/[lang]/catalogue/equipment/[category]/index.astro:135
 #: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:130
@@ -477,11 +481,11 @@ msgstr "Як ОС-Технолоджи Україна збирає, викори
 msgid "Hygienic checkweighers meeting food safety standards (FDA, IFS, BRC). Built for production lines."
 msgstr "Гігієнічні контрольно динамічні ваги, що відповідають вимогам харчової безпеки (FDA, IFS, BRC) та призначені для виробничих ліній."
 
-#: src/components/catalogue/ProductGallery.astro:119
+#: src/components/catalogue/ProductGallery.astro:120
 msgid "Image"
 msgstr "Зображення"
 
-#: src/components/catalogue/ProductGallery.astro:217
+#: src/components/catalogue/ProductGallery.astro:218
 msgid "Image lightbox"
 msgstr "Перегляд зображення у збільшеному форматі"
 
@@ -545,7 +549,7 @@ msgstr "Посада"
 #: src/pages/[lang]/wiki/index.astro:62
 #: src/pages/[lang]/wiki/index.astro:82
 #: src/pages/[lang]/wiki/index.astro:88
-#: src/pages/[lang]/wiki/[slug].astro:114
+#: src/pages/[lang]/wiki/[slug].astro:115
 msgid "Knowledge Base"
 msgstr "База знань"
 
@@ -584,7 +588,7 @@ msgstr "Логістика та дистрибуція"
 msgid "Long-term partnerships built on reliable support."
 msgstr "Довгострокове партнерство, засноване на надійній підтримці."
 
-#: src/lib/structured-data/organization.ts:56
+#: src/lib/structured-data/organization.ts:43
 msgid "MESUTRONIC Authorized Distributor Certificate"
 msgstr "Сертифікат авторизованого дистриб'ютора MESUTRONIC"
 
@@ -657,8 +661,8 @@ msgstr "Потрібна консультація щодо обладнання?
 msgid "Next article"
 msgstr "Наступна стаття"
 
-#: src/components/catalogue/ProductGallery.astro:171
-#: src/components/catalogue/ProductGallery.astro:290
+#: src/components/catalogue/ProductGallery.astro:172
+#: src/components/catalogue/ProductGallery.astro:291
 msgid "Next image"
 msgstr "Наступне зображення"
 
@@ -680,7 +684,7 @@ msgid "No products match your search. Try browsing another category."
 msgstr "За вашим запитом обладнання не знайдено. Спробуйте іншу категорію."
 
 #: src/pages/[lang]/wiki/index.astro:32
-#: src/pages/[lang]/wiki/[slug].astro:122
+#: src/pages/[lang]/wiki/[slug].astro:123
 msgid "OS-Technology Ukraine"
 msgstr "ОС-Технолоджи Україна"
 
@@ -835,8 +839,8 @@ msgstr "Високоточні контрольно динамічні ваги 
 msgid "Previous article"
 msgstr "Попередня стаття"
 
-#: src/components/catalogue/ProductGallery.astro:163
-#: src/components/catalogue/ProductGallery.astro:282
+#: src/components/catalogue/ProductGallery.astro:164
+#: src/components/catalogue/ProductGallery.astro:283
 msgid "Previous image"
 msgstr "Попереднє зображення"
 
@@ -866,8 +870,8 @@ msgstr "Запит щодо конфіденційності"
 msgid "Product Overview"
 msgstr "Огляд обладнання"
 
-#: src/components/catalogue/ProductGallery.astro:181
-#: src/components/catalogue/ProductGallery.astro:301
+#: src/components/catalogue/ProductGallery.astro:182
+#: src/components/catalogue/ProductGallery.astro:302
 msgid "Product image thumbnails"
 msgstr "Мініатюри зображень обладнання"
 
@@ -876,7 +880,7 @@ msgstr "Мініатюри зображень обладнання"
 msgid "Products"
 msgstr "Обладнання"
 
-#: src/pages/[lang]/wiki/[slug].astro:165
+#: src/pages/[lang]/wiki/[slug].astro:166
 msgid "Published"
 msgstr "Опубліковано"
 
@@ -910,7 +914,7 @@ msgstr "Читати статтю"
 msgid "Related Equipment"
 msgstr "Схоже обладнання"
 
-#: src/pages/[lang]/wiki/[slug].astro:217
+#: src/pages/[lang]/wiki/[slug].astro:220
 msgid "Related articles"
 msgstr "Схожі статті"
 
@@ -927,7 +931,7 @@ msgstr "Запросити пропозицію"
 msgid "Requested path"
 msgstr "Запитана адреса"
 
-#: src/components/catalogue/ProductGallery.astro:238
+#: src/components/catalogue/ProductGallery.astro:239
 msgid "Scroll to zoom"
 msgstr "Прокрутка — масштаб"
 
@@ -1036,7 +1040,7 @@ msgstr "Наше обладнання працює на виробничих п�
 msgid "Technical Datasheet"
 msgstr "Технічна специфікація"
 
-#: src/components/homepage/FeaturedEquipment.astro:185
+#: src/components/homepage/FeaturedEquipment.astro:192
 #: src/components/catalogue/ProductCard.astro:105
 msgid "Technical Details"
 msgstr "Технічні деталі"
@@ -1165,7 +1169,7 @@ msgid "Units"
 msgstr "од."
 
 #: src/components/wiki/WikiCard.astro:97
-#: src/pages/[lang]/wiki/[slug].astro:170
+#: src/pages/[lang]/wiki/[slug].astro:171
 msgid "Updated"
 msgstr "Оновлено"
 
@@ -1177,7 +1181,7 @@ msgstr "Підтверджена присутність на промислов�
 msgid "View Products"
 msgstr "Переглянути обладнання"
 
-#: src/components/homepage/FeaturedEquipment.astro:266
+#: src/components/homepage/FeaturedEquipment.astro:273
 msgid "View all {category}"
 msgstr "Переглянути все: {category}"
 
@@ -1185,8 +1189,8 @@ msgstr "Переглянути все: {category}"
 msgid "View equipment"
 msgstr "Переглянути обладнання"
 
-#: src/components/catalogue/ProductGallery.astro:192
-#: src/components/catalogue/ProductGallery.astro:308
+#: src/components/catalogue/ProductGallery.astro:193
+#: src/components/catalogue/ProductGallery.astro:309
 msgid "View image"
 msgstr "Переглянути зображення"
 
@@ -1194,7 +1198,7 @@ msgstr "Переглянути зображення"
 msgid "Visit website"
 msgstr "Перейти на сайт"
 
-#: src/lib/structured-data/organization.ts:49
+#: src/lib/structured-data/organization.ts:36
 msgid "WIPOTEC Official Distributor Authorization"
 msgstr "Офіційна авторизація дистриб'ютора WIPOTEC"
 
@@ -1266,11 +1270,23 @@ msgstr "напр., ПАТ «Фармак»"
 msgid "e.g. Oleksii Kovalenko"
 msgstr "напр., Олексій Коваленко"
 
+#: src/lib/gallery-alt.ts:18
+msgid "front view"
+msgstr "вигляд спереду"
+
+#: src/lib/gallery-alt.ts:19
+msgid "left view"
+msgstr "вигляд зліва"
+
 #: src/components/wiki/WikiCard.astro:91
-#: src/pages/[lang]/wiki/[slug].astro:161
+#: src/pages/[lang]/wiki/[slug].astro:162
 msgid "min read"
 msgstr "хв читання"
 
 #: src/components/contact/ContactForm.astro:191
 msgid "optional"
 msgstr "необов'язково"
+
+#: src/lib/gallery-alt.ts:20
+msgid "right view"
+msgstr "вигляд справа"

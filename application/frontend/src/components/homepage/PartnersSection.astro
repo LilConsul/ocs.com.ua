@@ -149,7 +149,7 @@ const stats = [
 													<span class="skeleton flex h-12 w-full items-center justify-center">
 														<Image
 															src={partner.logo as ImageMetadata}
-															alt={partner.name[lang]}
+															alt={hidden ? "" : partner.name[lang]}
 															width={dims.width}
 															height={dims.height}
 															widths={[176, 352]}

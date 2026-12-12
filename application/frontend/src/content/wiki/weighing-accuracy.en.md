@@ -10,6 +10,9 @@ dateModified: 2026-11-13
 related:
   - what-is-scale-division
   - load-cell
+equipmentCategories:
+  - checkweigher
+  - catchweigher
 ---
 
 The accuracy of in-motion weighing depends not only on the characteristics of the weighing system, but also on how it is installed, how the product is transported and how the production line operates. In dynamic weighing, the measurement result can be affected by mechanical vibration, external interference, air movement, conveyor speed and other factors.

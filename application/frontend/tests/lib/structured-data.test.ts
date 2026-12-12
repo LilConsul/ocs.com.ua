@@ -79,9 +79,11 @@ describe("structured-data: organizationSchema", () => {
 		expect(org["@type"]).toEqual(["Organization", "LocalBusiness"]);
 		expect(org["@id"]).toBe("https://ocs.com.ua/#organization");
 		expect(org.name).toBe(companyData.name.en);
-		expect(org.url).toBe("https://ocs.com.ua/en/");
+		expect(org.alternateName).toEqual([companyData.name.ua]);
+		expect(org.url).toBe("https://ocs.com.ua/");
 		expect(org.email).toBe(companyData.email);
-		expect(org.telephone).toBe(companyData.phone);
+		expect(org.telephone).toBe(companyData.phone.replace(/[^\d+]/g, ""));
+		expect(org.telephone).toMatch(/^\+\d+$/);
 		expect(org.address).toEqual({
 			"@type": "PostalAddress",
 			streetAddress: "67 Beresteiskyi Ave, Office 9",
@@ -104,7 +106,7 @@ describe("structured-data: organizationSchema", () => {
 			"@type": "ContactPoint",
 			contactType: "sales",
 			name: companyData.contactPerson.en.name,
-			telephone: companyData.phone,
+			telephone: companyData.phone.replace(/[^\d+]/g, ""),
 			email: companyData.email,
 			areaServed: "UA",
 			availableLanguage: ["uk", "en"],
@@ -125,7 +127,8 @@ describe("structured-data: organizationSchema", () => {
 		);
 		expect(org.knowsAbout).toContain("EU Regulation No 10/2011 (Plastic Food Contact Materials)");
 		expect(org.knowsAbout).not.toContain("");
-		expect(org.openingHours).toBe("Mo Tu We Th Fr 09:00-18:00");
+		// Hours are given once, as openingHoursSpecification
+		expect(org.openingHours).toBeUndefined();
 		expect(org.priceRange).toBe(companyData.priceRange);
 		expect(org.sameAs).toEqual(companyData.sameAs);
 	});
@@ -133,7 +136,9 @@ describe("structured-data: organizationSchema", () => {
 	it("translates address and company name for Ukrainian locale", () => {
 		const org = organizationSchema("ua", SITE);
 		expect(org.name).toBe(companyData.name.ua);
-		expect(org.url).toBe("https://ocs.com.ua/ua/");
+		expect(org.alternateName).toEqual([companyData.name.en]);
+		// Same @id in both languages, so the same url
+		expect(org.url).toBe("https://ocs.com.ua/");
 		expect((org.address as Record<string, unknown>)?.addressLocality).toBe("Київ");
 	});
 });

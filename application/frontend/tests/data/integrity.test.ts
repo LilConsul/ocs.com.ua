@@ -62,6 +62,13 @@ describe("equipment content", () => {
 		expect(unknown).toEqual([]);
 	});
 
+	it("gives every product a description (page intro and search-result snippet)", () => {
+		const missing = files
+			.filter((f) => !f.split("/")[1].startsWith("_"))
+			.filter((f) => !String(frontmatter(f).description ?? "").trim());
+		expect(missing).toEqual([]);
+	});
+
 	it("matches the content schema", () => {
 		const schema = (collections.equipment as any).schema;
 		const failures = files
@@ -497,6 +504,23 @@ describe("wiki content", () => {
 			.map((f) => ({ f, cover: parseWikiFrontmatter(f).coverImage as string | undefined }))
 			.filter(({ cover }) => cover && missingFromSrcAssets(cover))
 			.map(({ f, cover }) => `${f}: ${cover}`);
+		expect(missing).toEqual([]);
+	});
+
+	it("links articles only to equipment categories that exist", () => {
+		const slugs = new Set(equipmentTypes.en.categories.map((c) => c.slug));
+		const unknown = wikiFiles.flatMap((f) =>
+			((parseWikiFrontmatter(f).equipmentCategories ?? []) as string[])
+				.filter((slug) => !slugs.has(slug))
+				.map((slug) => `${f}: ${slug}`)
+		);
+		expect(unknown).toEqual([]);
+	});
+
+	it("gives every article a description (card summary and search-result snippet)", () => {
+		const missing = wikiFiles.filter(
+			(f) => !String(parseWikiFrontmatter(f).description ?? "").trim()
+		);
 		expect(missing).toEqual([]);
 	});
 

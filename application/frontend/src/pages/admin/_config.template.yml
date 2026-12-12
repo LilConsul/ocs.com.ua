@@ -478,7 +478,7 @@ collections:
         hint: "The industries this product is listed under. Shared by both languages. Add a missing industry in Categories & Industries first."
         options: __INDUSTRY_OPTIONS__
       - { label: "Title", name: "title", widget: "string", i18n: true, required: true, hint: "The name that is displayed on the website catalogue page." }
-      - { label: "Description", name: "description", widget: "text", required: false, i18n: true, hint: "Short summary shown on catalogue cards and in search-engine results." }
+      - { label: "Description", name: "description", widget: "text", required: true, i18n: true, hint: "Short summary shown on catalogue cards, at the top of the product page and in search-engine results. Search engines show about 160 characters; longer text is cut at a sentence for them." }
       - { label: "Other names (search)", name: "searchTerms", widget: "list", max: 15, required: false, i18n: true, hint: "Other names buyers type into Google: spellings, transliterations, Russian forms, phrases like 'купити ... в Україні'. Ukrainian and Russian can be mixed in one list; the site tells them apart. Shown in a small line at the bottom of the page. Keep it short: up to 15 entries." }
       - label: "Specifications"
         name: "specs"
@@ -537,7 +537,7 @@ collections:
 
           CHANGE IT ONLY WHEN YOU REALLY HAVE TO.
       - { label: "Title", name: "title", widget: "string", i18n: true, hint: "The article name shown on the wiki page, index cards and sidebar." }
-      - { label: "Description / Summary", name: "description", widget: "text", required: false, i18n: true, hint: "Brief summary shown on index cards and in SEO meta tags" }
+      - { label: "Description / Summary", name: "description", widget: "text", required: true, i18n: true, hint: "Brief summary shown on index cards and in search-engine results. Search engines show about 160 characters." }
       - label: "Cover Image"
         name: "coverImage"
         widget: "image"
@@ -560,4 +560,5 @@ collections:
       - { label: "Published Date", name: "datePublished", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, i18n: duplicate, hint: "Shown under the article title and sent to search engines. Set it once, when the article is first published." }
       - { label: "Updated Date", name: "dateModified", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, i18n: duplicate, hint: "Optional. Set it whenever the article text is meaningfully revised. Leave empty if never revised." }
       - { label: "Related Articles", name: "related", widget: "relation", collection: "wiki", search_fields: ["title"], value_field: "{{slug}}", display_fields: ["title"], multiple: true, required: false, i18n: duplicate, hint: "Other articles to suggest alongside this one. The link breaks if a listed article's File name is changed." }
+      - { label: "Related equipment", name: "equipmentCategories", widget: "select", multiple: true, options: __CATEGORY_OPTIONS__, required: false, i18n: duplicate, hint: "Catalogue categories this article is about. They are linked under the article so readers can go on to the equipment." }
       - { label: "Body", name: "body", widget: "markdown", required: true, i18n: true, hint: "The article text, written in Markdown." }

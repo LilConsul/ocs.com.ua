@@ -14,6 +14,7 @@ import TechnicalField from "@/components/TechnicalField.astro";
 import companyData from "@/data/company.json";
 import { defaultLang, getIsoLang, getLangFromUrl } from "@/i18n";
 import { markdownPath } from "@/lib/llms";
+import { toMetaDescription } from "@/lib/meta-description";
 import { speculationRulesJson } from "@/lib/speculation-rules";
 import type { SchemaGraph } from "@/lib/structured-data";
 import motionOn from "../lib/anims/motion-on.js?raw";
@@ -39,6 +40,8 @@ interface Props {
 	image?: string;
 	article?: boolean;
 	structuredData?: SchemaGraph;
+	/** Keeps the page out of search results, e.g. error pages */
+	noindex?: boolean;
 }
 
 const {
@@ -48,6 +51,7 @@ const {
 	image,
 	article = false,
 	structuredData,
+	noindex = false,
 } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const isoLang = getIsoLang(lang);
@@ -78,6 +82,8 @@ const defaultDescription =
 	lang === "en"
 		? "OS-Technology Ukraine - B2B industrial equipment for precision weighing, inspection, and quality control systems"
 		: "ОС-Технолоджи Україна - промислове обладнання для точного зважування, інспекції та систем контролю якості";
+// The page keeps the full description; the meta tags get a version short enough for search results
+const metaDescription = toMetaDescription(description || defaultDescription);
 ---
 
 <!doctype html>
@@ -102,9 +108,9 @@ const defaultDescription =
 
 		<SEO
 			title={title}
-			description={description || defaultDescription}
+			description={metaDescription}
 			canonical={canonicalUrl}
-			noindex={!LLMS_INDEXING}
+			noindex={!LLMS_INDEXING || noindex}
 			nofollow={!LLMS_INDEXING}
 			openGraph={{
 				basic: {
@@ -114,7 +120,7 @@ const defaultDescription =
 					url: canonicalUrl,
 				},
 				optional: {
-					description: description || defaultDescription,
+					description: metaDescription,
 					locale: lang === "en" ? "en_US" : "uk_UA",
 					siteName: companyName,
 				},
@@ -126,7 +132,7 @@ const defaultDescription =
 			twitter={{
 				card: "summary_large_image",
 				title: title,
-				description: description || defaultDescription,
+				description: metaDescription,
 				image: ogImage,
 				imageAlt: title,
 			}}
@@ -171,9 +177,7 @@ const defaultDescription =
 		<main class="relative z-10 pt-[calc(5rem+var(--banner-h,0px))]">
 			<slot />
 		</main>
-		<Footer
-			share={isLocalized ? { title, description: description || defaultDescription } : undefined}
-		/>
+		<Footer share={isLocalized ? { title, description: metaDescription } : undefined} />
 		<script>
 			import "@/lib/anims/runtime";
 			import { loadPicturesAfterLoad } from "@/lib/eager-after-load";
