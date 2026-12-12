@@ -10,6 +10,9 @@ dateModified: 2026-11-19
 related:
   - what-is-scale-division
   - weighing-accuracy
+equipmentCategories:
+  - checkweigher
+  - catchweigher
 ---
 
 WIPOTEC GmbH вже понад 30 років має власне виробництво вагових комірок, які використовуються для точного статичного та динамічного зважування.

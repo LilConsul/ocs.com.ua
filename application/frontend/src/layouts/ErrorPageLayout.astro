@@ -14,7 +14,7 @@ const { title, description } = Astro.props;
 	failing URL, so both languages are rendered and the visible one is picked on the client
 	from the URL prefix.
 */}
-<Layout title={title} description={description}>
+<Layout title={title} description={description} noindex>
 	<script is:inline>
 		if (/^\/en(\/|$)/.test(window.location.pathname)) {
 			document.documentElement.dataset.locale = "en";

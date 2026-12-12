@@ -10,6 +10,9 @@ dateModified: 2026-11-13
 related:
   - weighing-accuracy
   - load-cell
+equipmentCategories:
+  - checkweigher
+  - catchweigher
 ---
 
 In the specifications of any scale you will see a small letter `d`. It is called the **scale interval** or **resolution**. It sounds complicated, but the idea is very simple.

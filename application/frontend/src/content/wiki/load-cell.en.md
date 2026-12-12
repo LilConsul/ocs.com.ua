@@ -10,6 +10,9 @@ dateModified: 2026-11-19
 related:
   - what-is-scale-division
   - weighing-accuracy
+equipmentCategories:
+  - checkweigher
+  - catchweigher
 ---
 
 WIPOTEC GmbH has been manufacturing its own weigh cells for more than 30 years. They are used for precise static and dynamic weighing.
