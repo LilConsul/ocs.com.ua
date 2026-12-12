@@ -78,12 +78,12 @@ msgstr ""
 
 #: src/lib/llms.ts:232
 #: src/lib/llms.ts:393
-#: src/components/catalogue/SearchTerms.astro:18
+#: src/components/catalogue/SearchTerms.astro:24
 msgid "Also searched as"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:44
 #: src/components/contact/ContactForm.astro:58
+#: src/components/catalogue/DatasheetModal.astro:44
 msgid "An unexpected error occurred. Please try again."
 msgstr ""
 
@@ -120,8 +120,8 @@ msgstr ""
 msgid "Browse articles"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:166
 #: src/components/contact/ContactForm.astro:218
+#: src/components/catalogue/DatasheetModal.astro:166
 msgid "By submitting this form you agree to the processing of your details as described in our"
 msgstr ""
 
@@ -145,10 +145,10 @@ msgid "Category navigation"
 msgstr ""
 
 #: src/lib/llms.ts:315
+#: src/components/contact/ContactForm.astro:24
 #: src/components/about/AboutHero.astro:39
 #: src/components/about/ClientDirectory.astro:45
 #: src/components/about/InteractiveUkraineMap.astro:22
-#: src/components/contact/ContactForm.astro:24
 msgid "Checkweighers"
 msgstr ""
 
@@ -209,8 +209,8 @@ msgstr ""
 
 #: src/lib/llms.ts:152
 #: src/lib/llms.ts:440
-#: src/components/catalogue/DatasheetModal.astro:132
 #: src/components/contact/ContactForm.astro:143
+#: src/components/catalogue/DatasheetModal.astro:132
 msgid "Company"
 msgstr ""
 
@@ -234,9 +234,9 @@ msgstr ""
 #: src/components/homepage/HeroSection.astro:95
 #: src/components/errors/NotFoundContent.astro:49
 #: src/components/errors/ServerErrorContent.astro:43
+#: src/components/contact/ContactHero.astro:25
 #: src/components/catalogue/CatalogueSidebar.astro:194
 #: src/components/about/AboutCta.astro:32
-#: src/components/contact/ContactHero.astro:25
 msgid "Contact Us"
 msgstr ""
 
@@ -257,24 +257,24 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:149
 #: src/components/contact/ContactForm.astro:161
+#: src/components/catalogue/DatasheetModal.astro:149
 msgid "Corporate Email"
 msgstr ""
 
 #: src/components/homepage/IndustriesSection.astro:74
-#: src/components/catalogue/DatasheetModal.astro:23
 #: src/components/contact/ContactForm.astro:33
+#: src/components/catalogue/DatasheetModal.astro:23
 msgid "Cosmetics"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:39
 #: src/components/contact/ContactForm.astro:54
+#: src/components/catalogue/DatasheetModal.astro:39
 msgid "Could not complete security check. Please try again later."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:40
 #: src/components/contact/ContactForm.astro:55
+#: src/components/catalogue/DatasheetModal.astro:40
 msgid "Could not send your message. Please try again later or email us directly."
 msgstr ""
 
@@ -290,7 +290,7 @@ msgstr ""
 msgid "Direct Factory Partnership & Certified Distribution"
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:222
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:223
 msgid "Direct Technical Sales"
 msgstr ""
 
@@ -388,8 +388,8 @@ msgstr ""
 msgid "Food & Beverage"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:21
 #: src/components/contact/ContactForm.astro:31
+#: src/components/catalogue/DatasheetModal.astro:21
 msgid "Food Industry"
 msgstr ""
 
@@ -397,8 +397,8 @@ msgstr ""
 msgid "Footer navigation"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:115
 #: src/components/contact/ContactForm.astro:125
+#: src/components/catalogue/DatasheetModal.astro:115
 msgid "Full Name"
 msgstr ""
 
@@ -426,13 +426,13 @@ msgstr ""
 msgid "Get in Touch"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:183
 #: src/components/contact/ContactForm.astro:234
+#: src/components/catalogue/DatasheetModal.astro:183
 msgid "Google Privacy Policy"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:192
 #: src/components/contact/ContactForm.astro:243
+#: src/components/catalogue/DatasheetModal.astro:192
 msgid "Google Terms of Service"
 msgstr ""
 
@@ -460,7 +460,7 @@ msgstr ""
 #: src/pages/[lang]/wiki/index.astro:61
 #: src/pages/[lang]/wiki/[slug].astro:113
 #: src/pages/[lang]/catalogue/industry/[slug].astro:124
-#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:134
+#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:135
 #: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:130
 msgid "Home"
 msgstr ""
@@ -496,8 +496,8 @@ msgstr ""
 msgid "Industries We Serve"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:156
 #: src/components/contact/ContactForm.astro:178
+#: src/components/catalogue/DatasheetModal.astro:156
 msgid "Industry Sector"
 msgstr ""
 
@@ -527,12 +527,12 @@ msgid "Interactive Map of Ukraine Installations"
 msgstr ""
 
 #: src/components/contact/ContactForm.astro:103
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:268
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:269
 msgid "JavaScript is required to send this form. Please call or email us instead:"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:122
 #: src/components/contact/ContactForm.astro:132
+#: src/components/catalogue/DatasheetModal.astro:122
 msgid "Job Title"
 msgstr ""
 
@@ -571,8 +571,8 @@ msgid "Let's Talk About Your Production Line"
 msgstr ""
 
 #: src/components/homepage/IndustriesSection.astro:83
-#: src/components/catalogue/DatasheetModal.astro:24
 #: src/components/contact/ContactForm.astro:34
+#: src/components/catalogue/DatasheetModal.astro:24
 msgid "Logistics & Distribution"
 msgstr ""
 
@@ -667,7 +667,7 @@ msgstr ""
 msgid "No articles match your search."
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:175
+#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:170
 msgid "No products available in this category"
 msgstr ""
 
@@ -730,15 +730,15 @@ msgstr ""
 msgid "Open filters"
 msgstr ""
 
-#: src/components/about/ManufacturerCredentials.astro:55
 #: src/components/contact/ContactInfoCard.astro:71
 #: src/components/contact/ContactInfoCard.astro:72
 #: src/components/contact/OfficeLocation.astro:105
+#: src/components/about/ManufacturerCredentials.astro:55
 msgid "Open in Google Maps"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:25
 #: src/components/contact/ContactForm.astro:35
+#: src/components/catalogue/DatasheetModal.astro:25
 msgid "Other"
 msgstr ""
 
@@ -750,7 +750,7 @@ msgstr ""
 msgid "Our clients"
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:213
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:214
 msgid "Our engineering team is ready to configure this equipment for your specific production environment."
 msgstr ""
 
@@ -778,8 +778,8 @@ msgid "Page Not Found"
 msgstr ""
 
 #: src/components/homepage/IndustriesSection.astro:62
-#: src/components/catalogue/DatasheetModal.astro:22
 #: src/components/contact/ContactForm.astro:32
+#: src/components/catalogue/DatasheetModal.astro:22
 msgid "Pharmaceutical"
 msgstr ""
 
@@ -789,33 +789,33 @@ msgid "Pharmaceuticals"
 msgstr ""
 
 #: src/lib/llms.ts:102
-#: src/components/catalogue/DatasheetModal.astro:139
 #: src/components/contact/ContactForm.astro:150
 #: src/components/contact/ContactInfoCard.astro:33
+#: src/components/catalogue/DatasheetModal.astro:139
 msgid "Phone"
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:210
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:211
 msgid "Planning to upgrade your production line?"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:41
 #: src/components/contact/ContactForm.astro:56
+#: src/components/catalogue/DatasheetModal.astro:41
 msgid "Please correct the highlighted fields and try again."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:33
 #: src/components/contact/ContactForm.astro:47
+#: src/components/catalogue/DatasheetModal.astro:33
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:34
 #: src/components/contact/ContactForm.astro:48
+#: src/components/catalogue/DatasheetModal.astro:34
 msgid "Please enter a valid phone number, e.g. +380 50 123 45 67."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:35
 #: src/components/contact/ContactForm.astro:49
+#: src/components/catalogue/DatasheetModal.astro:35
 msgid "Please select a valid sector."
 msgstr ""
 
@@ -840,17 +840,13 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: src/lib/structured-data/product.ts:79
-msgid "Price on request"
-msgstr ""
-
 #: src/lib/llms.ts:156
 #: src/lib/llms.ts:470
 #: src/components/Footer.astro:61
 #: src/pages/[lang]/privacy.astro:36
 #: src/pages/[lang]/privacy.astro:45
-#: src/components/catalogue/DatasheetModal.astro:170
 #: src/components/contact/ContactForm.astro:220
+#: src/components/catalogue/DatasheetModal.astro:170
 msgid "Privacy Policy"
 msgstr ""
 
@@ -862,7 +858,7 @@ msgstr ""
 msgid "Privacy request"
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:189
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:190
 msgid "Product Overview"
 msgstr ""
 
@@ -872,7 +868,7 @@ msgid "Product image thumbnails"
 msgstr ""
 
 #: src/pages/[lang]/catalogue/industry/[slug].astro:143
-#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:160
+#: src/pages/[lang]/catalogue/equipment/[category]/index.astro:155
 msgid "Products"
 msgstr ""
 
@@ -914,7 +910,7 @@ msgstr ""
 msgid "Related articles"
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:253
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:254
 msgid "Request Consultation"
 msgstr ""
 
@@ -943,15 +939,15 @@ msgstr ""
 msgid "Search the wiki…"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:37
-#: src/components/catalogue/DatasheetModal.astro:38
 #: src/components/contact/ContactForm.astro:52
 #: src/components/contact/ContactForm.astro:53
+#: src/components/catalogue/DatasheetModal.astro:37
+#: src/components/catalogue/DatasheetModal.astro:38
 msgid "Security check failed. Please refresh and try again."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:158
 #: src/components/contact/ContactForm.astro:180
+#: src/components/catalogue/DatasheetModal.astro:158
 msgid "Select sector…"
 msgstr ""
 
@@ -1005,8 +1001,8 @@ msgstr ""
 msgid "Still having trouble?"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:42
 #: src/components/contact/ContactForm.astro:57
+#: src/components/catalogue/DatasheetModal.astro:42
 msgid "Submission not allowed from this origin."
 msgstr ""
 
@@ -1032,11 +1028,11 @@ msgstr ""
 msgid "Systems operating across Ukrainian manufacturing facilities."
 msgstr ""
 
-#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:264
+#: src/pages/[lang]/catalogue/equipment/[category]/[slug].astro:265
 msgid "Technical Datasheet"
 msgstr ""
 
-#: src/components/homepage/FeaturedEquipment.astro:183
+#: src/components/homepage/FeaturedEquipment.astro:185
 #: src/components/catalogue/ProductCard.astro:105
 msgid "Technical Details"
 msgstr ""
@@ -1095,13 +1091,13 @@ msgstr ""
 msgid "This datasheet is not available right now. Please contact us."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:31
 #: src/components/contact/ContactForm.astro:45
+#: src/components/catalogue/DatasheetModal.astro:31
 msgid "This field is required."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:176
 #: src/components/contact/ContactForm.astro:227
+#: src/components/catalogue/DatasheetModal.astro:176
 msgid "This form is protected by reCAPTCHA."
 msgstr ""
 
@@ -1109,8 +1105,8 @@ msgstr ""
 msgid "This list is not exhaustive: not all of our clients are shown here."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:32
 #: src/components/contact/ContactForm.astro:46
+#: src/components/catalogue/DatasheetModal.astro:32
 msgid "This value is too long."
 msgstr ""
 
@@ -1118,8 +1114,8 @@ msgstr ""
 msgid "Toggle menu"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:36
 #: src/components/contact/ContactForm.astro:51
+#: src/components/catalogue/DatasheetModal.astro:36
 msgid "Too many submissions. Please try again in 10 minutes."
 msgstr ""
 
@@ -1177,7 +1173,7 @@ msgstr ""
 msgid "View Products"
 msgstr ""
 
-#: src/components/homepage/FeaturedEquipment.astro:264
+#: src/components/homepage/FeaturedEquipment.astro:266
 msgid "View all {category}"
 msgstr ""
 
@@ -1251,18 +1247,18 @@ msgstr ""
 msgid "Your inquiry has been sent. We will contact you shortly."
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:125
 #: src/components/contact/ContactForm.astro:135
+#: src/components/catalogue/DatasheetModal.astro:125
 msgid "e.g. Chief Engineer"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:135
 #: src/components/contact/ContactForm.astro:146
+#: src/components/catalogue/DatasheetModal.astro:135
 msgid "e.g. Farmak PJSC"
 msgstr ""
 
-#: src/components/catalogue/DatasheetModal.astro:118
 #: src/components/contact/ContactForm.astro:128
+#: src/components/catalogue/DatasheetModal.astro:118
 msgid "e.g. Oleksii Kovalenko"
 msgstr ""
 

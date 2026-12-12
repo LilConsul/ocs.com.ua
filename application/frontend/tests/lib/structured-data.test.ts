@@ -146,19 +146,10 @@ describe("structured-data: websiteSchema", () => {
 		expect(ws.name).toBe(companyData.name.en);
 		expect(ws.inLanguage).toBe("en");
 		expect(ws.publisher).toEqual({ "@id": "https://ocs.com.ua/#organization" });
-		expect(Array.isArray(ws.potentialAction)).toBe(true);
 	});
 
-	it("emits two SearchAction nodes — one for wiki and one for catalogue", () => {
-		const ws = websiteSchema("en", SITE);
-		const actions = ws.potentialAction as unknown[];
-		expect(Array.isArray(actions)).toBe(true);
-		expect(actions).toHaveLength(2);
-		const templates = (actions as Array<Record<string, unknown>>).map(
-			(a) => ((a.target as Record<string, unknown>)?.urlTemplate as string) ?? ""
-		);
-		expect(templates.some((t) => t.includes("/wiki/"))).toBe(true);
-		expect(templates.some((t) => t.includes("/catalogue/equipment/checkweighers/"))).toBe(true);
+	it("emits no SearchAction: the site has no search results page", () => {
+		expect(websiteSchema("en", SITE).potentialAction).toBeUndefined();
 	});
 });
 
@@ -320,8 +311,8 @@ describe("structured-data: productSchema", () => {
 		expect(productSchema({ ...productBase, images: [] }).image).toBeUndefined();
 	});
 
-	it("builds a full product schema with specs, gallery, and presentation-only inquiry offer via i18n", () => {
-		const product = productSchema(productBase);
+	it("builds a full product schema with specs, gallery, and the real manufacturer", () => {
+		const product = productSchema({ ...productBase, manufacturer: "Wipotec" });
 		expect(product["@type"]).toBe("Product");
 		expect(product["@id"]).toBe(
 			"https://ocs.com.ua/en/catalogue/equipment/checkweigher/hc-a/#product"
@@ -332,39 +323,42 @@ describe("structured-data: productSchema", () => {
 			"https://ocs.com.ua/assets/equipment/hc-a/front.webp",
 			"https://ocs.com.ua/assets/equipment/hc-a/left.webp",
 		]);
-		expect(product.brand).toEqual({ "@id": "https://ocs.com.ua/#organization" });
-		expect(product.manufacturer).toEqual({ "@id": "https://ocs.com.ua/#organization" });
+		expect(product.brand).toEqual({ "@type": "Brand", name: "WIPOTEC" });
+		expect(product.manufacturer).toEqual({
+			"@type": "Organization",
+			name: "WIPOTEC GmbH",
+			url: "https://www.wipotec.com",
+		});
 		expect(product.additionalProperty).toEqual([
 			{ "@type": "PropertyValue", name: "Weighing Range", value: "up to 750g" },
 			{ "@type": "PropertyValue", name: "Throughput", value: "up to 600 pcs/min" },
 		]);
 		expect(product.subjectOf).toBeUndefined();
-		const offers = product.offers as Record<string, unknown>;
-		expect(offers["@type"]).toBe("Offer");
-		expect(offers.url).toBe(productBase.url);
-		expect(offers.availability).toBe("https://schema.org/InStock");
-		expect(offers.priceCurrency).toBe("UAH");
-		expect(offers.price).toBe("0");
-		expect(typeof offers.priceValidUntil).toBe("string");
-		expect(offers.priceValidUntil as string).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-		expect((offers.priceSpecification as Record<string, unknown>).description).toBe(
-			"Price on request"
-		);
-		expect(offers.seller).toEqual({ "@id": "https://ocs.com.ua/#organization" });
 	});
 
-	it("translates the offer in Ukrainian locale", () => {
-		const uaProduct = productSchema({
-			name: "Чеквеєр HC-A",
-			description: "Опис",
-			url: "https://ocs.com.ua/ua/catalogue/equipment/checkweigher/hc-a/",
-			lang: "ua",
-			site: SITE,
-		});
-		expect(
-			((uaProduct.offers as Record<string, unknown>)?.priceSpecification as Record<string, unknown>)
-				?.description
-		).toBe("Ціна за запитом");
+	it("names Mesutronic for its metal detectors", () => {
+		const product = productSchema({ ...productBase, manufacturer: "Mesutronic" });
+		expect(product.brand).toEqual({ "@type": "Brand", name: "MESUTRONIC" });
+		expect((product.manufacturer as Record<string, unknown>).name).toBe(
+			"MESUTRONIC Gerätebau GmbH"
+		);
+	});
+
+	it("never names the distributor as brand or manufacturer", () => {
+		const product = productSchema(productBase);
+		expect(product.brand).toBeUndefined();
+		expect(product.manufacturer).toBeUndefined();
+		expect(JSON.stringify(product)).not.toContain("#organization");
+	});
+
+	it("emits no Offer, so no zero price reaches search engines", () => {
+		const product = productSchema({ ...productBase, manufacturer: "Wipotec" });
+		expect(product.offers).toBeUndefined();
+		expect(JSON.stringify(product)).not.toContain('"price"');
+	});
+
+	it("omits an empty description", () => {
+		expect(productSchema({ ...productBase, description: "" }).description).toBeUndefined();
 	});
 
 	it("omits empty gallery, specs, or datasheet when not present", () => {
@@ -599,31 +593,5 @@ describe("structured-data: integration — no null/undefined in JSON output", ()
 		expect((org.openingHoursSpecification as Record<string, unknown>)?.closes).toBe(
 			companyData.openingHours.closes
 		);
-	});
-
-	it("_('Price on request') translates correctly", () => {
-		const enProduct = productSchema({
-			name: "Test",
-			description: "Desc",
-			url: "https://ocs.com.ua/en/catalogue/equipment/checkweigher/test/",
-			lang: "en",
-			site: SITE,
-		});
-		expect(
-			((enProduct.offers as Record<string, unknown>)?.priceSpecification as Record<string, unknown>)
-				?.description
-		).toBe("Price on request");
-
-		const uaProduct = productSchema({
-			name: "Test",
-			description: "Desc",
-			url: "https://ocs.com.ua/ua/catalogue/equipment/checkweigher/test/",
-			lang: "ua",
-			site: SITE,
-		});
-		expect(
-			((uaProduct.offers as Record<string, unknown>)?.priceSpecification as Record<string, unknown>)
-				?.description
-		).toBe("Ціна за запитом");
 	});
 });
