@@ -20,7 +20,7 @@ index 03ab875e32f264258284d837f1e143e13ba23986..99fb779674511f92fadba7e318c98db1
      } catch (error) {
        dispatch(addNotification({
 diff --git a/dist/esm/backend.js b/dist/esm/backend.js
-index c6f6dcefb73e3c662af3f4b5b540a1c19ab45dea..1a02ae61ab180d7546ef39bbcc1c826acad8e490 100644
+index 6b3763b8f0de8d925c1b682b9dca2b12a73c10a9..ddc03678f515d792a06a62200f396789bdce0e96 100644
 --- a/dist/esm/backend.js
 +++ b/dist/esm/backend.js
 @@ -23,7 +23,7 @@ import { commitMessageFormatter, getSlugFormatter, previewUrlFormatter, slugByte
@@ -32,7 +32,7 @@ index c6f6dcefb73e3c662af3f4b5b540a1c19ab45dea..1a02ae61ab180d7546ef39bbcc1c826a
  const {
    extractTemplateVars,
    dateParsers,
-@@ -896,12 +896,28 @@ export class Backend {
+@@ -940,12 +940,28 @@ export class Backend {
        return formatData(loadedEntry.data, loadedEntry.file.path, false);
      } else if (hasI18n(collection)) {
        // we need to read all locales files and not just the changes
@@ -63,7 +63,7 @@ index c6f6dcefb73e3c662af3f4b5b540a1c19ab45dea..1a02ae61ab180d7546ef39bbcc1c826a
      } else {
        const entryWithFormat = await readAndFormatDataFile(dataFiles[0]);
        return entryWithFormat;
-@@ -1067,6 +1083,17 @@ export class Backend {
+@@ -1123,6 +1139,17 @@ export class Backend {
      } else {
        const slug = entryDraft.getIn(['entry', 'slug']);
        const path = entryDraft.getIn(['entry', 'path']);
