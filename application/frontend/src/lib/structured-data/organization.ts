@@ -7,24 +7,9 @@ import { existingFile } from "../public-assets";
 import { absUrl, organizationId } from "./graph";
 import type { SchemaNode, SiteOrigin } from "./types";
 
-/** Maps Schema.org full day names to their two-letter RFC 5545 abbreviations. */
-const DAY_ABBR: Record<string, string> = {
-	Monday: "Mo",
-	Tuesday: "Tu",
-	Wednesday: "We",
-	Thursday: "Th",
-	Friday: "Fr",
-	Saturday: "Sa",
-	Sunday: "Su",
-};
-
-/**
- * Converts structured openingHours to the Schema.org LocalBusiness string format.
- * e.g. ["Monday","Friday"] + "09:00" + "18:00" → "Mo Fr 09:00-18:00"
- */
-function toOpeningHoursString(days: string[], opens: string, closes: string): string {
-	const abbrs = days.map((d) => DAY_ABBR[d] ?? d.slice(0, 2));
-	return `${abbrs.join(" ")} ${opens}-${closes}`;
+/** Schema.org wants the phone in international form without spaces: "+38 067 ..." -> "+38067..." */
+function toE164(phone: string): string {
+	return phone.replace(/[^\d+]/g, "");
 }
 
 export function organizationSchema(lang: Lang, site: SiteOrigin): SchemaNode {
@@ -33,6 +18,8 @@ export function organizationSchema(lang: Lang, site: SiteOrigin): SchemaNode {
 	const contactPerson =
 		companyData.contactPerson[lang as "en" | "ua"] ?? companyData.contactPerson.en;
 	const companyName = companyData.name[lang as "en" | "ua"] ?? companyData.name.en;
+	const otherNames = Object.values(companyData.name).filter((n) => n !== companyName);
+	const telephone = toE164(companyData.phone);
 	const geo = companyData.geo ?? { latitude: 50.4578, longitude: 30.4024 };
 	const hours = companyData.openingHours ?? {
 		days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -63,10 +50,12 @@ export function organizationSchema(lang: Lang, site: SiteOrigin): SchemaNode {
 		"@type": ["Organization", "LocalBusiness"],
 		"@id": organizationId(site),
 		name: companyName,
-		url: absUrl(`/${lang}/`, site),
+		// One entity for both languages: the other language's name and the site root, not /{lang}/
+		alternateName: otherNames.length > 0 ? otherNames : undefined,
+		url: absUrl("/", site),
 		logo: absUrl("/apple-touch-icon.png", site),
 		email: companyData.email,
-		telephone: companyData.phone,
+		telephone,
 		address: {
 			"@type": "PostalAddress",
 			streetAddress: address.office ? `${address.street}, ${address.office}` : address.street,
@@ -89,7 +78,7 @@ export function organizationSchema(lang: Lang, site: SiteOrigin): SchemaNode {
 			"@type": "ContactPoint",
 			contactType: "sales",
 			name: contactPerson.name,
-			telephone: companyData.phone,
+			telephone,
 			email: companyData.email,
 			areaServed: "UA",
 			availableLanguage: ["uk", "en"],
@@ -125,7 +114,6 @@ export function organizationSchema(lang: Lang, site: SiteOrigin): SchemaNode {
 			"@type": "Country",
 			name: "Ukraine",
 		},
-		openingHours: toOpeningHoursString(hours.days, hours.opens, hours.closes),
 		priceRange: companyData.priceRange || undefined,
 		sameAs: companyData.sameAs.length > 0 ? companyData.sameAs : undefined,
 	};

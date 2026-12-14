@@ -5,6 +5,9 @@ description: Динамічне зважування з високою проп�
   Що має найбільше значення. І що вам потрібно знати.
 coverImage: /assets/wiki/2026-11-23-19.00.29.webp
 order: 4
+equipmentCategories:
+  - checkweigher
+  - catchweigher
 ---
 
 **Як це працює. Що має найбільше значення. І що вам потрібно знати.**

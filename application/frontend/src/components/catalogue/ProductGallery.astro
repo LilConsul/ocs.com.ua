@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from "@lucide/astro";
 import type { ImageMetadata } from "astro";
 import { getInlineTranslations, type Lang } from "@/i18n";
 import { containScale } from "@/lib/contain-scale";
+import { galleryAlts } from "@/lib/gallery-alt";
 import { PLACEHOLDER_IMAGE } from "@/lib/placeholder";
 
 interface Props {
@@ -67,7 +68,7 @@ const [mainSources, lightboxSources] = await Promise.all([
 	toSources(mainProps),
 	toSources(lightboxProps),
 ]);
-const imageAlts = galleryImages.map((_img, idx) => (hasMultiple ? `${title} - ${idx + 1}` : title));
+const imageAlts = galleryAlts(title, imageUrls, lang);
 const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
 const counterText = `01 / ${pad(galleryImages.length)}`;
 
@@ -98,7 +99,7 @@ const thumbBase =
 	{galleryImages.map((img, idx) => (
 		<span hidden itemprop="associatedMedia" itemscope itemtype="https://schema.org/ImageObject">
 			<meta itemprop="contentUrl" content={imageUrls[idx]} />
-			<meta itemprop="name" content={`${title} - ${idx + 1}`} />
+			<meta itemprop="name" content={imageAlts[idx]} />
 			<meta itemprop="representativeOfPage" content={idx === 0 ? "true" : "false"} />
 		</span>
 	))}

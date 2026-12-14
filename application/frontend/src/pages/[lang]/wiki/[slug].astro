@@ -5,6 +5,7 @@ import { Clock } from "@lucide/astro";
 import InlineCodeText from "@/components/wiki/InlineCodeText.astro";
 import WikiCard from "@/components/wiki/WikiCard.astro";
 import WikiCta from "@/components/wiki/WikiCta.astro";
+import WikiEquipment from "@/components/wiki/WikiEquipment.astro";
 import WikiPagination from "@/components/wiki/WikiPagination.astro";
 import WikiProgressBar from "@/components/wiki/WikiProgressBar.astro";
 import WikiSidebar from "@/components/wiki/WikiSidebar.astro";
@@ -205,6 +206,8 @@ const structuredData = createPageGraph({
 
 				{/* Previous / Next Article Navigation */}
 				<WikiPagination prev={prev} next={next} lang={lang} />
+
+				<WikiEquipment lang={lang} slugs={article.data.equipmentCategories ?? []} />
 
 				{/* Related Articles */}
 				{relatedArticles.length > 0 && (

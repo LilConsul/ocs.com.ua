@@ -10,6 +10,9 @@ dateModified: 2026-11-13
 related:
   - weighing-accuracy
   - load-cell
+equipmentCategories:
+  - checkweigher
+  - catchweigher
 ---
 
 У характеристиках будь-яких ваг ви побачите маленьку літеру `d`. Її називають **дискретність** або **ціна поділки**. Звучить складно, але ідея дуже проста.

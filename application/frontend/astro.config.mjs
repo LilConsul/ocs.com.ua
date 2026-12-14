@@ -58,10 +58,13 @@ export default defineConfig({
 			},
 			// Emits <xhtml:link hreflang> alternates, matching the <link rel="alternate"> tags
 			i18n: { defaultLocale: "ua", locales: { ua: "uk", en: "en" } },
-			// <lastmod> from the git history of the page's content and data files
+			// <lastmod> from the git history of the page's content and data files, and an x-default
+			// alternate pointing at the Ukrainian page, as the <link rel="alternate"> tags do
 			serialize: (item) => {
 				const date = lastmod(item.url);
-				return date ? { ...item, lastmod: date } : item;
+				const ua = item.links?.find((link) => link.lang === "uk");
+				const links = ua ? [...item.links, { lang: "x-default", url: ua.url }] : item.links;
+				return { ...item, links, ...(date && { lastmod: date }) };
 			},
 		}),
 		copyDatasheets,
