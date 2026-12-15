@@ -1,8 +1,8 @@
-import CMS from "decap-cms-app";
+﻿import CMS from "decap-cms-app";
 import { categorySlugsListener } from "./category-slugs";
+import { contentRulesListener, contentRulesPublishListener } from "./content-rules-listener";
 import { patchGithubRecursiveMedia } from "./github-media";
 import { IconControl, IconPreview } from "./icon-select";
-import { requiredTitlesListener, requiredTitlesPublishListener } from "./required-titles";
 
 // Material Symbols font for the icon-select widget (also injected into the preview iframe)
 const MATERIAL_SYMBOLS_URL =
@@ -17,8 +17,8 @@ CMS.registerWidget("icon-select", IconControl, IconPreview);
 
 CMS.registerEventListener(categorySlugsListener);
 
-CMS.registerEventListener(requiredTitlesListener);
-CMS.registerEventListener(requiredTitlesPublishListener);
+CMS.registerEventListener(contentRulesListener);
+CMS.registerEventListener(contentRulesPublishListener);
 
 patchGithubRecursiveMedia(CMS);
 
