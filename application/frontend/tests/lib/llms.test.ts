@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import companyData from "@/data/company.json";
+import partnersData from "@/data/partners.json";
 import type { EquipmentEntry } from "@/lib/content-utils";
 import { getCategoriesForLocale, getIndustriesForLocale } from "@/lib/content-utils";
 import { getPrivacyPolicySource, getTermsOfUseSource } from "@/lib/legal/document";
@@ -21,6 +23,12 @@ import type { WikiEntry } from "@/lib/wiki-utils";
 
 const SITE = "https://ocs.com.ua";
 
+// Real editable content is read, never pinned: the CMS may rename or remove any of it.
+const INDUSTRY = getIndustriesForLocale("ua")[0];
+const CLIENT = [...partnersData.food, ...partnersData.pharma, ...partnersData.household].find(
+	(p) => p.website
+);
+
 const product = (id: string, data: Record<string, unknown>, body = "") =>
 	({ id, data, body }) as unknown as EquipmentEntry;
 const article = (id: string, data: Record<string, unknown>, body = "") =>
@@ -33,7 +41,7 @@ const equipment = [
 			title: "Ваги HC-A",
 			description: "Опис\n  HC-A",
 			manufacturer: "Wipotec",
-			industries: ["food-beverage"],
+			industries: [INDUSTRY.slug],
 			specs: [{ title: "Зважування", items: [{ label: "Швидкість", value: "150 | 200" }] }],
 		},
 		"Див. [точність](/ua/wiki/weighing-accuracy)."
@@ -58,7 +66,7 @@ describe("llms.txt", () => {
 
 	it("starts with the Ukrainian company name as the H1 and a summary blockquote", () => {
 		const lines = txt.split("\n");
-		expect(lines[0]).toBe("# ОС-Технолоджи Україна (OS-Technology Ukraine)");
+		expect(lines[0]).toBe(`# ${companyData.name.ua} (${companyData.name.en})`);
 		expect(lines[2].startsWith("> ")).toBe(true);
 	});
 
@@ -82,7 +90,7 @@ describe("llms.txt", () => {
 		for (const path of [
 			"/ua/index.md",
 			"/ua/catalogue/equipment/checkweigher.md",
-			"/ua/catalogue/industry/food-beverage.md",
+			`/ua/catalogue/industry/${INDUSTRY.slug}.md`,
 			"/ua/wiki.md",
 			"/ua/about.md",
 			"/ua/contact.md",
@@ -121,7 +129,7 @@ describe("product Markdown copy", () => {
 		expect(md.startsWith("# Ваги HC-A\n")).toBe(true);
 		expect(md).toContain(`${SITE}/ua/catalogue/equipment/checkweigher/hc-a`);
 		expect(md).toContain("Wipotec");
-		expect(md).toContain(`${SITE}/ua/catalogue/industry/food-beverage`);
+		expect(md).toContain(`${SITE}/ua/catalogue/industry/${INDUSTRY.slug}`);
 	});
 
 	it("renders specs as a table per group with pipes escaped", () => {
@@ -135,7 +143,7 @@ describe("product Markdown copy", () => {
 
 	it("takes industries from the Ukrainian file for an English product", () => {
 		expect(productMarkdown(equipment[1], equipment, SITE)).toContain(
-			`${SITE}/en/catalogue/industry/food-beverage`
+			`${SITE}/en/catalogue/industry/${INDUSTRY.slug}`
 		);
 	});
 });
@@ -159,26 +167,24 @@ describe("wiki Markdown copy and llms-full.txt", () => {
 });
 
 describe("industry Markdown copy", () => {
-	const food = getIndustriesForLocale("ua").find((i) => i.slug === "food-beverage");
-	if (!food) throw new Error("food-beverage industry missing from industries.json");
-	const pharma = getIndustriesForLocale("ua").find((i) => i.slug === "pharmaceutical");
-	if (!pharma) throw new Error("pharmaceutical industry missing from industries.json");
+	const food = INDUSTRY;
+	const untagged = { ...INDUSTRY, slug: "no-product-has-this-industry" };
 
 	it("lists the products tagged with the industry, linked to their Markdown copies", () => {
 		const md = industryMarkdown(food, "ua", equipment, SITE);
 		expect(md.startsWith(`# ${food.title}\n`)).toBe(true);
-		expect(md).toContain(`${SITE}/ua/catalogue/industry/food-beverage`);
+		expect(md).toContain(`${SITE}/ua/catalogue/industry/${INDUSTRY.slug}`);
 		expect(md).toContain(`- [Ваги HC-A](${SITE}/ua/catalogue/equipment/checkweigher/hc-a.md)`);
-		expect(md).toContain("info@ocs.com.ua");
+		expect(md).toContain(companyData.email);
 	});
 
 	it("leaves out the equipment section when no product is tagged", () => {
-		expect(industryMarkdown(pharma, "ua", equipment, SITE)).not.toContain("hc-a.md");
+		expect(industryMarkdown(untagged, "ua", equipment, SITE)).not.toContain("hc-a.md");
 	});
 
 	it("takes the tags from the Ukrainian file for English products", () => {
-		const en = getIndustriesForLocale("en").find((i) => i.slug === "food-beverage");
-		if (!en) throw new Error("food-beverage industry missing from industries.json");
+		const en = getIndustriesForLocale("en").find((i) => i.slug === INDUSTRY.slug);
+		if (!en) throw new Error("industry missing from the English list");
 		expect(industryMarkdown(en, "en", equipment, SITE)).toContain(
 			`${SITE}/en/catalogue/equipment/checkweigher/hc-a.md`
 		);
@@ -190,8 +196,8 @@ describe("About Markdown copy", () => {
 	const en = aboutMarkdown("en", SITE);
 
 	it("names the company and both manufacturers", () => {
-		expect(ua.startsWith("# ОС-Технолоджи Україна\n")).toBe(true);
-		expect(en.startsWith("# OS-Technology Ukraine\n")).toBe(true);
+		expect(ua.startsWith(`# ${companyData.name.ua}\n`)).toBe(true);
+		expect(en.startsWith(`# ${companyData.name.en}\n`)).toBe(true);
 		for (const md of [ua, en]) {
 			expect(md).toContain("### WIPOTEC GmbH");
 			expect(md).toContain("### MESUTRONIC Gerätebau GmbH");
@@ -199,12 +205,15 @@ describe("About Markdown copy", () => {
 	});
 
 	it("lists clients by name with their websites", () => {
-		expect(ua).toContain("- [Рошен](https://roshen.com)");
-		expect(en).toContain("- [Roshen](https://roshen.com)");
+		if (!CLIENT) return;
+		expect(ua).toContain(`- [${CLIENT.name.ua}](${CLIENT.website})`);
+		expect(en).toContain(`- [${CLIENT.name.en}](${CLIENT.website})`);
 	});
 
 	it("keeps per-client equipment counts out", () => {
-		expect(en).not.toMatch(/Roshen\]\([^)]*\)\s*[:(\d]/);
+		if (!CLIENT) return;
+		const name = CLIENT.name.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		expect(en).not.toMatch(new RegExp(`${name}\\]\\([^)]*\\)\\s*[:(\\d]`));
 	});
 
 	it("contains no soft hyphens", () => {
@@ -227,8 +236,8 @@ describe("Markdown copies of the remaining pages", () => {
 
 	it("home: company, contacts and links to every section", () => {
 		const md = homeMarkdown("ua", content);
-		expect(md.startsWith("# ОС-Технолоджи Україна")).toBe(true);
-		expect(md).toContain("info@ocs.com.ua");
+		expect(md.startsWith(`# ${companyData.name.ua}`)).toBe(true);
+		expect(md).toContain(companyData.email);
 		expect(md).toContain(`${SITE}/ua/catalogue/equipment/checkweigher/hc-a.md`);
 		expect(md).toContain(`${SITE}/ua/wiki/load-cell.md`);
 	});
@@ -277,10 +286,15 @@ describe("Markdown copies of the remaining pages", () => {
 
 	it("contact: person, phone, email, address and profiles", () => {
 		const md = contactMarkdown("ua", SITE);
-		for (const t of ["Георгій Шевченко", "+38 067 35 33 853", "info@ocs.com.ua", "Київ"]) {
+		for (const t of [
+			companyData.contactPerson.ua.name,
+			companyData.phone,
+			companyData.email,
+			companyData.address.ua.city,
+		]) {
 			expect(md).toContain(t);
 		}
-		expect(md).toContain("https://www.facebook.com/ocs.com.ua");
+		expect(md).toContain(companyData.sameAs[0]);
 	});
 
 	it("privacy and terms: every section of the document, in order", () => {
@@ -304,7 +318,7 @@ describe("Markdown copies of the remaining pages", () => {
 		const full = buildLlmsFullTxt(content);
 		const _ = getPrivacyPolicySource("ua").sections[0].title;
 		expect(full).toContain(`## 1. ${_}`);
-		expect(full).toContain("Георгій Шевченко");
+		expect(full).toContain(companyData.contactPerson.ua.name);
 	});
 });
 

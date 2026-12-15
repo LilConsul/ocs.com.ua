@@ -1,8 +1,10 @@
 import { describe, expect, it, spyOn } from "bun:test";
+import cityData from "@/data/city-coordinates.json";
 import partnersRaw from "@/data/partners.json";
 import {
 	aggregateCityHubs,
 	calculateGlobalStats,
+	FOUNDING_YEAR,
 	getAllPartnersList,
 	getSectorBreakdowns,
 	getSiteStats,
@@ -15,27 +17,38 @@ describe("partners data processing", () => {
 
 	it("calculates global equipment totals accurately", () => {
 		const stats = calculateGlobalStats(data);
-		expect(stats.md).toBeGreaterThan(0);
-		expect(stats.cw).toBeGreaterThan(0);
 		expect(stats.total).toBe(stats.md + stats.cw + stats.tqs);
-		expect(stats.total).toBeGreaterThan(100);
 	});
 
-	it("aggregates Ukrainian city hubs with accurate coordinates and clients", () => {
-		const hubs = aggregateCityHubs(data);
-		expect(hubs.length).toBeGreaterThanOrEqual(4);
+	it("aggregates city hubs with the coordinates, equipment and clients of their partners", () => {
+		const city = cityData.cities[0];
+		const name = { en: "Fixture client", ua: "Клієнт" };
+		const hubs = aggregateCityHubs({
+			food: [
+				{ name, adres: [city.name.en], equipment: { md: 2, cw: 1 } },
+				{ name: { en: "Other", ua: "Інший" }, adres: [city.name.en], equipment: { tqs: 4 } },
+			],
+			household: [],
+			pharma: [],
+		});
 
-		const kyivHub = hubs.find((h) => h.id === "Kyiv");
-		expect(kyivHub).toBeDefined();
-		expect(kyivHub?.coords[0]).toBeCloseTo(50.45, 1);
-		expect(kyivHub?.stats.total).toBeGreaterThan(0);
-		expect(kyivHub?.clients.some((c) => c.en === "Roshen")).toBe(true);
-
-		const vinnytsiaHub = hubs.find((h) => h.id === "Vinnytsia");
-		expect(vinnytsiaHub).toBeDefined();
-		expect(vinnytsiaHub?.clients.some((c) => c.en === "Roshen")).toBe(true);
+		expect(hubs).toHaveLength(1);
+		expect(hubs[0].id).toBe(city.name.en);
+		expect(hubs[0].coords).toEqual([city.lat, city.lng]);
+		expect(hubs[0].stats).toEqual({ md: 2, cw: 1, tqs: 4, total: 7 });
+		expect(hubs[0].clients.map((c) => c.en)).toEqual(["Fixture client", "Other"]);
 	});
 
+	it("skips a hub for a city without coordinates", () => {
+		const warn = spyOn(console, "warn").mockImplementation(() => undefined);
+		const hubs = aggregateCityHubs({
+			food: [{ name: { en: "A", ua: "А" }, adres: ["NonExistentCity123"] }],
+			household: [],
+			pharma: [],
+		});
+		warn.mockRestore();
+		expect(hubs).toEqual([]);
+	});
 	it("groups sector breakdowns for food, pharma, and household", () => {
 		const sectors = getSectorBreakdowns(data);
 		expect(sectors).toHaveLength(3);
@@ -57,7 +70,7 @@ describe("partners data processing", () => {
 		const site = getSiteStats(data, new Date("2026-06-01"));
 		expect(site.clients).toBe(getAllPartnersList(data).length);
 		expect(site.systems).toBe(calculateGlobalStats(data).total);
-		expect(site.years).toBe(13);
+		expect(site.years).toBe(2026 - FOUNDING_YEAR);
 	});
 
 	it("counts years from the founding year, so they grow on later builds", () => {

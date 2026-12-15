@@ -1,54 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
-import equipmentTypes from "@/data/equipment-types.json";
-import industries from "@/data/industries.json";
 import legacy from "@/data/legacy-redirects.json";
-import { categoryUrl, industryUrl, productUrl } from "@/lib/catalogue-urls";
 import { legacyRedirectRules } from "../../scripts/seo-build.mjs";
 
-const CONTENT = join(import.meta.dir, "../../src/content");
-
-/** Every Ukrainian page the site builds, as the redirect targets must name them. */
-function ukrainianPages(): Set<string> {
-	const pages = new Set([
-		"/ua/",
-		"/ua/about/",
-		"/ua/contact/",
-		"/ua/privacy/",
-		"/ua/terms/",
-		"/ua/wiki/",
-	]);
-	for (const { slug } of equipmentTypes.ua.categories) {
-		pages.add(categoryUrl("ua", slug));
-		let files: string[] = [];
-		try {
-			files = readdirSync(join(CONTENT, "equipment", slug));
-		} catch {
-			files = [];
-		}
-		for (const f of files) {
-			const m = /^([^_].*)\.ua\.md$/.exec(f);
-			if (m) pages.add(productUrl("ua", slug, m[1]));
-		}
-	}
-	for (const { slug } of industries.ua.industries) pages.add(industryUrl("ua", slug));
-	for (const f of readdirSync(join(CONTENT, "wiki"))) {
-		const m = /^(.+)\.ua\.md$/.exec(f);
-		if (m) pages.add(`/ua/wiki/${m[1]}/`);
-	}
-	return pages;
-}
-
+// Whether each target page still exists is reported by `bun run check:content`: an editor can
+// delete a product or article in the CMS, and that must not fail the tests.
 const { redirects } = legacy as { redirects: { from: string; to: string; review?: string }[] };
 
 describe("old WordPress redirects", () => {
-	it("send every old address to a page that exists", () => {
-		const pages = ukrainianPages();
-		const missing = redirects.filter((r) => !pages.has(r.to)).map((r) => `${r.from} -> ${r.to}`);
-		expect(missing).toEqual([]);
-	});
-
 	it("list each old address once", () => {
 		const froms = redirects.map((r) => r.from);
 		expect(new Set(froms).size).toBe(froms.length);
