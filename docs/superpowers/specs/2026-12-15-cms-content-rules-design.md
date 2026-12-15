@@ -49,28 +49,40 @@ The same functions are imported by `tests/data/integrity.test.ts`, which runs th
 
 - Category and industry `description`: `required: true`.
 - Latitude and longitude of the cities and of the company geo: `min` and `max` with the bounds the tests use (lat 44-53, lng 22-41).
+- Company `priceRange` becomes required (a test asserts it is non-empty), and each `sameAs` link gets the `http(s)://` pattern the test asserts.
 
 ### 3. Guard test
 
 A test parses the CMS template and lists every field that is `required` (the default) and `i18n: true` in the `equipment` and `wiki` collections. It fails if one is not named in the shared rules. A new required localized field then cannot silently reopen the gap.
 
-### 4. Relaxed tests
+### 4. Tests must tolerate any edit the CMS allows
 
-Remove the tests that fail on a legitimate editorial change:
+There is no branch protection (it would also block deleting images), so the only defence is that a test never fails because of a legitimate CMS edit. Every test that reads live content falls into one of three groups.
 
-- `has at least one product for every listed industry (read from ua files)`.
-- `covers every category except catchweigher`.
-- `offers only equipment slugs that exist, plus the form-only spare parts` stays, because it guards a dangling reference in code, not in the CMS.
+**Pinned to a value an editor can change.** These compare against today's content. They are rewritten to check the shape of the data, or to compare against the data file itself:
 
-Keep the tests that guard real breakage: unknown industry, category, city or image references, file naming and `file_name` matching.
+- `integrity.test.ts`: exact company names (`OS-Technology Ukraine`, `ОС-Технолоджи Україна`, and the short names).
+- `llms.test.ts`: contact person, phone, Facebook URL and city in the contact page copy.
+- `about.test.ts` and `partners-data.test.ts`: Kyiv, Lviv, Odesa and Vinnytsia hubs, the Roshen client, and totals above fixed numbers.
+- `geocoding.test.ts`: Kyiv and Vinnytsia coordinates.
+
+**Editorial or reference hygiene.** The code already copes when these are violated (a missing image or city logs a warning and is skipped; an unknown industry or category is filtered out), so a failing test would not be catching a break. They are removed from `bun test` and reported by a new non-failing script, `bun run check:content`, which prints `::warning::` lines in CI and always exits 0:
+
+- an industry with no product, and a category missing from the contact form constant;
+- an unknown industry, category or city reference, and a gallery, cover or logo image that does not exist;
+- a legacy redirect that points to a page that no longer exists.
+
+**Real breakage.** These stay as tests because the CMS enforces them (file naming, `file_name` equal to the base name, a UA and EN pair for each file, the content schema, and the shared rules above).
+
+The Playwright e2e tests also pin `hc-a`, `load-cell`, `food-beverage` and a wiki card count of 3. They run on pull requests and after a deploy. Making them content-independent needs fixture content and is a separate piece of work, so it is not part of this change.
 
 ### 5. Content fix
 
-`faster-than-the-eye.en.md` has no body. It needs a real English translation of the Ukrainian article. It is a content change that needs the owner; until it exists the new wiki body check fails on purpose, so the plan lands the check only together with that text.
+`faster-than-the-eye.en.md` has no body. It needs a real English translation of the Ukrainian article. Until it exists the wiki body rule fails on purpose, so the plan lands that rule last, together with the text.
 
-## Remaining gap (outside the code)
+## Cross-file edits the CMS cannot stop
 
-The CMS cannot see other files, so an editor can still delete or rename an item that another file references (a product behind a legacy redirect, an industry used by a product). The CMS uses editorial workflow, so each publish is a pull request and `ci.yml` already runs on it. The content from PR #215 reached `main` with a failing unit test, so a failing CI run did not stop the merge. Marking the CI jobs as required checks in GitHub branch protection blocks such a merge. That is a repository setting and is not part of this change.
+An editor can still delete or rename an item that another file references. With section 4 this no longer fails any test: the build skips or filters the dangling reference and `check:content` reports it.
 
 ## Testing
 
