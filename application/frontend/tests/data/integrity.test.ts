@@ -2,7 +2,12 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "yaml";
-import { REQUIRED_FIELDS } from "@/cms/content-rules";
+import {
+	cityProblems,
+	entryProblems,
+	REQUIRED_FIELDS,
+	taxonomyProblems,
+} from "@/cms/content-rules";
 import { collections } from "@/content.config";
 import cityData from "@/data/city-coordinates.json";
 import companyData from "@/data/company.json";
@@ -63,11 +68,17 @@ describe("equipment content", () => {
 		expect(unknown).toEqual([]);
 	});
 
-	it("gives every product a description (page intro and search-result snippet)", () => {
-		const missing = files
-			.filter((f) => !f.split("/")[1].startsWith("_"))
-			.filter((f) => !String(frontmatter(f).description ?? "").trim());
-		expect(missing).toEqual([]);
+	it("passes the shared CMS rules in both languages (title and description)", () => {
+		const problems = files
+			.filter((f) => f.endsWith(".ua.md") && !f.split("/")[1].startsWith("_"))
+			.flatMap((f) => {
+				const en = f.replace(".ua.md", ".en.md");
+				return entryProblems("equipment", {
+					ua: frontmatter(f),
+					en: files.includes(en) ? frontmatter(en) : undefined,
+				}).map((p) => `${f}: ${p}`);
+			});
+		expect(problems).toEqual([]);
 	});
 
 	it("matches the content schema", () => {
@@ -192,6 +203,30 @@ describe("decap cms equipment collection", () => {
 
 	it("does not rely on a slug template (ignored when meta.path is set)", () => {
 		expect(collection.slug).toBeUndefined();
+	});
+});
+
+describe("shared CMS rules on the data files", () => {
+	it("keeps the category lists consistent in both languages", () => {
+		expect(
+			taxonomyProblems("Category", {
+				ua: equipmentTypes.ua.categories,
+				en: equipmentTypes.en.categories,
+			})
+		).toEqual([]);
+	});
+
+	it("keeps the industry lists consistent in both languages", () => {
+		expect(
+			taxonomyProblems("Industry", {
+				ua: industries.ua.industries,
+				en: industries.en.industries,
+			})
+		).toEqual([]);
+	});
+
+	it("keeps city names unique", () => {
+		expect(cityProblems(cityData.cities)).toEqual([]);
 	});
 });
 
@@ -518,11 +553,22 @@ describe("wiki content", () => {
 		expect(unknown).toEqual([]);
 	});
 
-	it("gives every article a description (card summary and search-result snippet)", () => {
-		const missing = wikiFiles.filter(
-			(f) => !String(parseWikiFrontmatter(f).description ?? "").trim()
-		);
-		expect(missing).toEqual([]);
+	it("passes the shared CMS rules in both languages (title, description and body)", () => {
+		const read = (file: string) => {
+			const raw = readFileSync(join(WIKI_DIR, file), "utf8");
+			const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---/, "");
+			return { ...parseWikiFrontmatter(file), body };
+		};
+		const problems = wikiFiles
+			.filter((f) => f.endsWith(".ua.md"))
+			.flatMap((f) => {
+				const en = f.replace(".ua.md", ".en.md");
+				return entryProblems("wiki", {
+					ua: read(f),
+					en: wikiFiles.includes(en) ? read(en) : undefined,
+				}).map((p) => `${f}: ${p}`);
+			});
+		expect(problems).toEqual([]);
 	});
 
 	it("matches the wiki content schema", () => {
