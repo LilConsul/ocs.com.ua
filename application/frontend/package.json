@@ -11,6 +11,7 @@
 		"preview": "astro preview",
 		"test:e2e": "playwright test",
 		"check:links": "node scripts/check-links.mjs",
+		"check:content": "node scripts/check-content.mjs",
 		"check": "biome check .",
 		"check:fix": "biome check --write . && prettier --write \"**/*.{astro,tsx,jsx}\"",
 		"ci": "biome ci .",

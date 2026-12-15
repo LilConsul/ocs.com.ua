@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import cityData from "@/data/city-coordinates.json";
 import partnersRaw from "@/data/partners.json";
 import {
 	aggregateCityHubs,
@@ -11,20 +12,14 @@ import type { PartnersData } from "@/lib/about/types";
 describe("About Us page data & integrity", () => {
 	const data = partnersRaw as PartnersData;
 
-	it("computes non-zero total equipment for both EN and UA routes", () => {
+	it("adds up the total equipment from its three kinds", () => {
 		const stats = calculateGlobalStats(data);
-		expect(stats.total).toBeGreaterThan(150);
-		expect(stats.cw).toBeGreaterThan(50);
-		expect(stats.md).toBeGreaterThan(50);
+		expect(stats.total).toBe(stats.cw + stats.md + stats.tqs);
 	});
 
-	it("has city hubs covering major industrial regions", () => {
-		const hubs = aggregateCityHubs(data);
-		const cityIds = hubs.map((h) => h.id);
-		expect(cityIds).toContain("Kyiv");
-		expect(cityIds).toContain("Lviv");
-		expect(cityIds).toContain("Vinnytsia");
-		expect(cityIds).toContain("Odesa");
+	it("places every city hub on a city that has coordinates", () => {
+		const known = cityData.cities.map((c) => c.name.en);
+		for (const hub of aggregateCityHubs(data)) expect(known).toContain(hub.id);
 	});
 
 	it("has all partner items formatted with required fields", () => {

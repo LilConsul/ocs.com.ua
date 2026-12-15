@@ -46,6 +46,9 @@ jobs:
       - name: "[FE] Unit Tests"
         run: bun test
 
+      - name: "[FE] Content report (warnings only)"
+        run: bun run check:content
+
   # One job per browser, WebKit in three parts: WebKit on Linux runners is several times slower
   # than the other engines, so a single job spent most of its time waiting on it.
   fe-e2e-test:

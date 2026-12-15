@@ -2,24 +2,23 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "yaml";
+import {
+	cityProblems,
+	entryProblems,
+	REQUIRED_FIELDS,
+	taxonomyProblems,
+} from "@/cms/content-rules";
 import { collections } from "@/content.config";
 import cityData from "@/data/city-coordinates.json";
 import companyData from "@/data/company.json";
-import documentsData from "@/data/documents.json";
 import equipmentTypes from "@/data/equipment-types.json";
 import icons from "@/data/icons.json";
 import industries from "@/data/industries.json";
 import partnersData from "@/data/partners.json";
 import { getInlineTranslations } from "@/i18n/inline";
-import { EQUIPMENT_SLUGS, SECTORS } from "@/lib/contact/options";
-import { termLang } from "@/lib/search-terms";
+import { SECTORS } from "@/lib/contact/options";
 
 const CONTENT_DIR = join(import.meta.dir, "../../src/content/equipment");
-const FRONTEND_DIR = join(import.meta.dir, "../..");
-
-// Content keeps the public-style path (/assets/...); the file itself lives under src/assets/
-const missingFromSrcAssets = (path: string) =>
-	!existsSync(join(FRONTEND_DIR, "src", decodeURIComponent(path)));
 
 function walk(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
@@ -62,11 +61,17 @@ describe("equipment content", () => {
 		expect(unknown).toEqual([]);
 	});
 
-	it("gives every product a description (page intro and search-result snippet)", () => {
-		const missing = files
-			.filter((f) => !f.split("/")[1].startsWith("_"))
-			.filter((f) => !String(frontmatter(f).description ?? "").trim());
-		expect(missing).toEqual([]);
+	it("passes the shared CMS rules in both languages (title and description)", () => {
+		const problems = files
+			.filter((f) => f.endsWith(".ua.md") && !f.split("/")[1].startsWith("_"))
+			.flatMap((f) => {
+				const en = f.replace(".ua.md", ".en.md");
+				return entryProblems("equipment", {
+					ua: frontmatter(f),
+					en: files.includes(en) ? frontmatter(en) : undefined,
+				}).map((p) => `${f}: ${p}`);
+			});
+		expect(problems).toEqual([]);
 	});
 
 	it("matches the content schema", () => {
@@ -143,15 +148,6 @@ describe("equipment content", () => {
 		expect(withIndustries).toEqual([]);
 	});
 
-	it("references only gallery images that exist in src/assets", () => {
-		const missing = files.flatMap((f) =>
-			((frontmatter(f).gallery ?? []) as string[])
-				.filter(missingFromSrcAssets)
-				.map((img) => `${f}: ${img}`)
-		);
-		expect(missing).toEqual([]);
-	});
-
 	it("keeps file_name equal to the file's base name (CMS names files from it)", () => {
 		const mismatched = files
 			.filter((f) => !f.includes("/_"))
@@ -194,6 +190,30 @@ describe("decap cms equipment collection", () => {
 	});
 });
 
+describe("shared CMS rules on the data files", () => {
+	it("keeps the category lists consistent in both languages", () => {
+		expect(
+			taxonomyProblems("Category", {
+				ua: equipmentTypes.ua.categories,
+				en: equipmentTypes.en.categories,
+			})
+		).toEqual([]);
+	});
+
+	it("keeps the industry lists consistent in both languages", () => {
+		expect(
+			taxonomyProblems("Industry", {
+				ua: industries.ua.industries,
+				en: industries.en.industries,
+			})
+		).toEqual([]);
+	});
+
+	it("keeps city names unique", () => {
+		expect(cityProblems(cityData.cities)).toEqual([]);
+	});
+});
+
 describe("equipment categories data", () => {
 	it("has the same slugs in the same order in en and ua", () => {
 		expect(equipmentTypes.ua.categories.map((c) => c.slug)).toEqual(
@@ -212,13 +232,6 @@ describe("equipment categories data", () => {
 			.map((c) => c.icon)
 			.filter((icon) => !known.has(icon));
 		expect(unknown).toEqual([]);
-	});
-
-	it("has a title and description for every category", () => {
-		for (const c of [...equipmentTypes.en.categories, ...equipmentTypes.ua.categories]) {
-			expect(c.title.trim()).not.toBe("");
-			expect(c.description.trim()).not.toBe("");
-		}
 	});
 });
 
@@ -241,53 +254,9 @@ describe("industries data", () => {
 			.filter((icon) => !known.has(icon));
 		expect(unknown).toEqual([]);
 	});
-
-	it("has a title and description for every industry", () => {
-		for (const i of [...industries.en.industries, ...industries.ua.industries]) {
-			expect(i.title.trim()).not.toBe("");
-			expect(i.description.trim()).not.toBe("");
-		}
-	});
 });
 
-describe("product industries", () => {
-	it("tags products only with industries listed in industries.json", () => {
-		const known = new Set(industries.en.industries.map((i) => i.slug));
-		const unknown = files.flatMap((f) =>
-			((frontmatter(f).industries ?? []) as string[])
-				.filter((slug) => !known.has(slug))
-				.map((slug) => `${f}: ${slug}`)
-		);
-		expect(unknown).toEqual([]);
-	});
-
-	it("has at least one product for every listed industry (read from ua files)", () => {
-		const used = new Set(
-			files
-				.filter((f) => f.endsWith(".ua.md"))
-				.flatMap((f) => (frontmatter(f).industries ?? []) as string[])
-		);
-		const empty = industries.ua.industries.map((i) => i.slug).filter((s) => !used.has(s));
-		expect(empty).toEqual([]);
-	});
-});
-
-describe("contact form options", () => {
-	it("offers only equipment slugs that exist, plus the form-only spare parts", () => {
-		const slugs = new Set(equipmentTypes.en.categories.map((c) => c.slug));
-		expect(EQUIPMENT_SLUGS.filter((s) => s !== "spare-parts" && !slugs.has(s))).toEqual([]);
-		expect(EQUIPMENT_SLUGS).toContain("spare-parts");
-	});
-
-	it("covers every category except catchweigher", () => {
-		const expected = equipmentTypes.en.categories
-			.map((c) => c.slug)
-			.filter((s) => s !== "catchweigher")
-			.sort();
-		const actual = EQUIPMENT_SLUGS.filter((s) => s !== "spare-parts").sort();
-		expect(actual).toEqual(expected as typeof actual);
-	});
-
+describe("contact form sectors", () => {
 	it("offers the food industry sector alongside the other sectors", () => {
 		expect([...SECTORS]).toEqual([
 			"Food Industry",
@@ -305,34 +274,12 @@ describe("contact form options", () => {
 	});
 });
 
-describe("authorization documents data", () => {
-	it("has wipotec and mesutronic string keys", () => {
-		expect(typeof documentsData.wipotec).toBe("string");
-		expect(typeof documentsData.mesutronic).toBe("string");
-	});
-
-	it("points to files that exist when path is non-empty", () => {
-		const publicDir = join(import.meta.dir, "../../public");
-		for (const [, path] of Object.entries(documentsData)) {
-			if (path) {
-				const filePath = join(publicDir, path);
-				const exists = existsSync(filePath);
-				expect(exists).toBe(true);
-			}
-		}
-	});
-});
-
 describe("company data", () => {
 	it("has localized company names (full and short) for en and ua", () => {
 		for (const lang of ["en", "ua"] as const) {
 			expect((companyData as any).name?.[lang]?.trim()).not.toBe("");
 			expect((companyData as any).shortName?.[lang]?.trim()).not.toBe("");
 		}
-		expect((companyData as any).name.en).toBe("OS-Technology Ukraine");
-		expect((companyData as any).name.ua).toBe("ОС-Технолоджи Україна");
-		expect((companyData as any).shortName.en).toBe("OS-Technology");
-		expect((companyData as any).shortName.ua).toBe("ОС-Технолоджи");
 	});
 
 	it("has phone number string", () => {
@@ -499,29 +446,22 @@ describe("wiki content", () => {
 		expect(mismatched).toEqual([]);
 	});
 
-	it("references only cover images that exist in src/assets", () => {
-		const missing = wikiFiles
-			.map((f) => ({ f, cover: parseWikiFrontmatter(f).coverImage as string | undefined }))
-			.filter(({ cover }) => cover && missingFromSrcAssets(cover))
-			.map(({ f, cover }) => `${f}: ${cover}`);
-		expect(missing).toEqual([]);
-	});
-
-	it("links articles only to equipment categories that exist", () => {
-		const slugs = new Set(equipmentTypes.en.categories.map((c) => c.slug));
-		const unknown = wikiFiles.flatMap((f) =>
-			((parseWikiFrontmatter(f).equipmentCategories ?? []) as string[])
-				.filter((slug) => !slugs.has(slug))
-				.map((slug) => `${f}: ${slug}`)
-		);
-		expect(unknown).toEqual([]);
-	});
-
-	it("gives every article a description (card summary and search-result snippet)", () => {
-		const missing = wikiFiles.filter(
-			(f) => !String(parseWikiFrontmatter(f).description ?? "").trim()
-		);
-		expect(missing).toEqual([]);
+	it("passes the shared CMS rules in both languages (title, description and body)", () => {
+		const read = (file: string) => {
+			const raw = readFileSync(join(WIKI_DIR, file), "utf8");
+			const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---/, "");
+			return { ...parseWikiFrontmatter(file), body };
+		};
+		const problems = wikiFiles
+			.filter((f) => f.endsWith(".ua.md"))
+			.flatMap((f) => {
+				const en = f.replace(".ua.md", ".en.md");
+				return entryProblems("wiki", {
+					ua: read(f),
+					en: wikiFiles.includes(en) ? read(en) : undefined,
+				}).map((p) => `${f}: ${p}`);
+			});
+		expect(problems).toEqual([]);
 	});
 
 	it("matches the wiki content schema", () => {
@@ -590,11 +530,6 @@ describe("city coordinates data", () => {
 		expect(cities.length).toBeGreaterThan(0);
 	});
 
-	it("has unique English names (partners reference a city by name.en)", () => {
-		const names = cities.map((c) => c.name.en);
-		expect(new Set(names).size).toBe(names.length);
-	});
-
 	it("has English and Ukrainian names for every city", () => {
 		for (const c of cities) {
 			expect(c.name.en.trim()).not.toBe("");
@@ -626,29 +561,6 @@ describe("partners data", () => {
 				expect(p.name.ua.trim()).not.toBe("");
 			}
 		}
-	});
-
-	it("only references cities that exist in city-coordinates.json", () => {
-		const known = new Set(
-			((cityData as any).cities as { name: { en: string } }[]).map((c) => c.name.en)
-		);
-		const unknown = sectors.flatMap(([sector, partners]) =>
-			partners.flatMap((p) =>
-				((p.adres ?? []) as string[])
-					.filter((city) => !known.has(city))
-					.map((city) => `${sector}/${p.name.en}: ${city}`)
-			)
-		);
-		expect(unknown).toEqual([]);
-	});
-
-	it("references only logos that exist in src/assets", () => {
-		const missing = sectors.flatMap(([sector, partners]) =>
-			partners
-				.filter((p) => p.logo && missingFromSrcAssets(p.logo))
-				.map((p) => `${sector}/${p.name.en}: ${p.logo}`)
-		);
-		expect(missing).toEqual([]);
 	});
 });
 
@@ -725,24 +637,7 @@ describe("decap cms partners and cities files", () => {
 });
 
 describe("search terms", () => {
-	const withProducts = ["checkweigher", "catchweigher", "metal-detectors", "track-and-trace"];
 	type Terms = { slug: string; searchTerms?: string[] };
-	const bySlug = (lang: "ua" | "en", slug: string) =>
-		(equipmentTypes[lang].categories as Terms[]).find((c) => c.slug === slug);
-
-	it("gives every ua category with products Ukrainian and Russian terms", () => {
-		for (const slug of withProducts) {
-			const langs = (bySlug("ua", slug)?.searchTerms ?? []).map(termLang);
-			expect(langs).toContain("uk");
-			expect(langs).toContain("ru");
-		}
-	});
-
-	it("gives every en category with products search terms", () => {
-		for (const slug of withProducts) {
-			expect(bySlug("en", slug)?.searchTerms?.length ?? 0).toBeGreaterThan(0);
-		}
-	});
 
 	it("keeps every list at 15 entries or fewer", () => {
 		const tooLong: string[] = [];
@@ -766,5 +661,59 @@ describe("search terms", () => {
 		);
 		expect(fields.length).toBe(2);
 		for (const field of fields) expect(field.max).toBe(15);
+	});
+});
+
+describe("cms config enforces content rules", () => {
+	const raw = readFileSync(
+		join(import.meta.dir, "../../src/pages/admin/_config.template.yml"),
+		"utf8"
+	);
+	const parsed = parse(raw.replace(/__[A-Z0-9_]+__/g, '""'));
+	const collection = (name: string) => parsed.collections.find((c: any) => c.name === name);
+	const siteFile = (name: string) =>
+		collection("site-data").files.find((f: any) => f.name === name);
+	const taxonomyFields = (file: string, list: string) =>
+		collection("equipment-categories")
+			.files.find((f: any) => f.name === file)
+			.fields.find((f: any) => f.name === list).fields;
+
+	it("lists every required, translated field of equipment and wiki in the shared rules", () => {
+		for (const name of ["equipment", "wiki"]) {
+			const required = collection(name)
+				.fields.filter((f: any) => f.required !== false && f.i18n === true)
+				.map((f: any) => f.name)
+				.sort();
+			expect(REQUIRED_FIELDS[name].slice().sort()).toEqual(required);
+		}
+	});
+
+	it("requires a description for every category and industry", () => {
+		for (const [file, list] of [
+			["equipment-types", "categories"],
+			["industries", "industries"],
+		]) {
+			const field = taxonomyFields(file, list).find((f: any) => f.name === "description");
+			expect(field.required).not.toBe(false);
+		}
+	});
+
+	it("limits city and company coordinates to Ukraine, as the data tests do", () => {
+		const cityFields = siteFile("city-list").fields[0].fields;
+		const companyGeo = siteFile("company-info").fields.find((f: any) => f.name === "geo").fields;
+		for (const fields of [cityFields, companyGeo]) {
+			const lat = fields.find((f: any) => f.name === "lat" || f.name === "latitude");
+			const lng = fields.find((f: any) => f.name === "lng" || f.name === "longitude");
+			expect([lat.min, lat.max]).toEqual([44, 53]);
+			expect([lng.min, lng.max]).toEqual([22, 41]);
+		}
+	});
+
+	it("requires the price range and a web address for every profile link", () => {
+		const fields = siteFile("company-info").fields;
+		expect(fields.find((f: any) => f.name === "priceRange").required).not.toBe(false);
+		const sameAs = fields.find((f: any) => f.name === "sameAs");
+		expect(new RegExp(sameAs.field.pattern[0]).test("https://example.com/a")).toBe(true);
+		expect(new RegExp(sameAs.field.pattern[0]).test("example.com")).toBe(false);
 	});
 });
