@@ -146,9 +146,9 @@ collections:
             widget: "object"
             hint: "Office location published in search-engine data, in decimal degrees."
             fields:
-              - { label: "Latitude", name: "latitude", widget: "number", value_type: "float", hint: "e.g. 50.4578" }
-              - { label: "Longitude", name: "longitude", widget: "number", value_type: "float", hint: "e.g. 30.4024" }
-          - { label: "Price Range", name: "priceRange", widget: "string", required: false, hint: "e.g. $$$$ (Schema.org LocalBusiness priceRange)" }
+              - { label: "Latitude", name: "latitude", widget: "number", value_type: "float", min: 44, max: 53, hint: "e.g. 50.4578. Must be inside Ukraine (44 to 53)." }
+              - { label: "Longitude", name: "longitude", widget: "number", value_type: "float", min: 22, max: 41, hint: "e.g. 30.4024. Must be inside Ukraine (22 to 41)." }
+          - { label: "Price Range", name: "priceRange", widget: "string", hint: "e.g. $$$$ (Schema.org LocalBusiness priceRange)" }
           - label: "Same As (Social / Authority URLs)"
             name: "sameAs"
             widget: "list"
@@ -158,6 +158,7 @@ collections:
               label: "URL"
               name: "url"
               widget: "string"
+              pattern: ['^https?://\S+$', "Must start with http:// or https://"]
 
       # Authorization Documents
       - name: "authorization-letters"
@@ -292,8 +293,8 @@ collections:
                 fields:
                   - { label: "English", name: "en", widget: "string", hint: "Partners reference the city by this name. Renaming it needs the partners updated too." }
                   - { label: "Ukrainian", name: "ua", widget: "string", hint: "Shown on the Ukrainian version of the map and in client cities." }
-              - { label: "Latitude", name: "lat", widget: "number", value_type: "float", hint: "Decimal degrees, e.g. 50.4501 for Kyiv." }
-              - { label: "Longitude", name: "lng", widget: "number", value_type: "float", hint: "Decimal degrees, e.g. 30.5234 for Kyiv." }
+              - { label: "Latitude", name: "lat", widget: "number", value_type: "float", min: 44, max: 53, hint: "Decimal degrees inside Ukraine (44 to 53), e.g. 50.4501 for Kyiv." }
+              - { label: "Longitude", name: "lng", widget: "number", value_type: "float", min: 22, max: 41, hint: "Decimal degrees inside Ukraine (22 to 41), e.g. 30.5234 for Kyiv." }
 
   # ── Equipment Categories & Industries ───────────────────────────────────────
   # File collection backed by JSON. Adding an entry creates a new category or
@@ -338,9 +339,8 @@ collections:
               - label: "Description"
                 name: "description"
                 widget: "text"
-                required: false
                 i18n: true
-                hint: "Brief category overview shown at the top of the catalogue page."
+                hint: "Brief category overview shown at the top of the catalogue page. Required in both languages."
               - { label: "Other names (search)", name: "searchTerms", widget: "list", max: 15, required: false, i18n: true, hint: "Other names buyers type into Google: spellings, transliterations, Russian forms, phrases like 'купити ... в Україні'. Ukrainian and Russian can be mixed in one list; the site tells them apart. Shown in a small line at the bottom of the page. Keep it short: up to 15 entries." }
               - label: "Icon"
                 name: "icon"
@@ -372,9 +372,8 @@ collections:
               - label: "Description"
                 name: "description"
                 widget: "text"
-                required: false
                 i18n: true
-                hint: "Brief industry overview shown at the top of the industry page."
+                hint: "Brief industry overview shown at the top of the industry page. Required in both languages."
               - label: "Icon"
                 name: "icon"
                 widget: "icon-select"

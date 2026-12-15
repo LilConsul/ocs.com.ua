@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "yaml";
+import { REQUIRED_FIELDS } from "@/cms/content-rules";
 import { collections } from "@/content.config";
 import cityData from "@/data/city-coordinates.json";
 import companyData from "@/data/company.json";
@@ -766,5 +767,59 @@ describe("search terms", () => {
 		);
 		expect(fields.length).toBe(2);
 		for (const field of fields) expect(field.max).toBe(15);
+	});
+});
+
+describe("cms config enforces content rules", () => {
+	const raw = readFileSync(
+		join(import.meta.dir, "../../src/pages/admin/_config.template.yml"),
+		"utf8"
+	);
+	const parsed = parse(raw.replace(/__[A-Z0-9_]+__/g, '""'));
+	const collection = (name: string) => parsed.collections.find((c: any) => c.name === name);
+	const siteFile = (name: string) =>
+		collection("site-data").files.find((f: any) => f.name === name);
+	const taxonomyFields = (file: string, list: string) =>
+		collection("equipment-categories")
+			.files.find((f: any) => f.name === file)
+			.fields.find((f: any) => f.name === list).fields;
+
+	it("lists every required, translated field of equipment and wiki in the shared rules", () => {
+		for (const name of ["equipment", "wiki"]) {
+			const required = collection(name)
+				.fields.filter((f: any) => f.required !== false && f.i18n === true)
+				.map((f: any) => f.name)
+				.sort();
+			expect(REQUIRED_FIELDS[name].slice().sort()).toEqual(required);
+		}
+	});
+
+	it("requires a description for every category and industry", () => {
+		for (const [file, list] of [
+			["equipment-types", "categories"],
+			["industries", "industries"],
+		]) {
+			const field = taxonomyFields(file, list).find((f: any) => f.name === "description");
+			expect(field.required).not.toBe(false);
+		}
+	});
+
+	it("limits city and company coordinates to Ukraine, as the data tests do", () => {
+		const cityFields = siteFile("city-list").fields[0].fields;
+		const companyGeo = siteFile("company-info").fields.find((f: any) => f.name === "geo").fields;
+		for (const fields of [cityFields, companyGeo]) {
+			const lat = fields.find((f: any) => f.name === "lat" || f.name === "latitude");
+			const lng = fields.find((f: any) => f.name === "lng" || f.name === "longitude");
+			expect([lat.min, lat.max]).toEqual([44, 53]);
+			expect([lng.min, lng.max]).toEqual([22, 41]);
+		}
+	});
+
+	it("requires the price range and a web address for every profile link", () => {
+		const fields = siteFile("company-info").fields;
+		expect(fields.find((f: any) => f.name === "priceRange").required).not.toBe(false);
+		const sameAs = fields.find((f: any) => f.name === "sameAs");
+		expect(new RegExp(sameAs.field.pattern[0]).test("https://example.com/a")).toBe(true);
+		expect(new RegExp(sameAs.field.pattern[0]).test("example.com")).toBe(false);
 	});
 });
