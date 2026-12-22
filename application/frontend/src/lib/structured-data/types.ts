@@ -1,13 +1,7 @@
 export type SiteOrigin = string | URL;
 
 export type JsonValue =
-	| string
-	| number
-	| boolean
-	| null
-	| undefined
-	| { [key: string]: JsonValue }
-	| JsonValue[];
+	string | number | boolean | null | undefined | { [key: string]: JsonValue } | JsonValue[];
 
 export interface SchemaNode {
 	"@type": string | string[];
