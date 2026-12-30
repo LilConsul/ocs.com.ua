@@ -54,7 +54,8 @@ describe("decap-cms-core patch (file_name names and renames product files)", () 
 	it("opens a renamed entry that is still in editorial workflow (path from the branch's files, slug kept)", () => {
 		const src = installed("dist/esm/backend.js");
 		expect(src).toContain("normalizeFilePath, getLocaleFromPath } from './lib/i18n'");
-		expect(src).toContain("!dataFiles.some(f => expectedPaths.includes(f.path))");
+		// changed files are tried before the slug path, so old files still in the diff do not win
+		expect(src).toContain("uniq([...movedPaths, slugPath])");
 		expect(src).toContain("...grouped[0],\n        slug");
 	});
 

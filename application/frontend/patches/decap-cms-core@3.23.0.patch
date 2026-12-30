@@ -20,7 +20,7 @@ index 03ab875e32f264258284d837f1e143e13ba23986..99fb779674511f92fadba7e318c98db1
      } catch (error) {
        dispatch(addNotification({
 diff --git a/dist/esm/backend.js b/dist/esm/backend.js
-index d8df67925b0d41f6a255937ea596a798c401eea0..725ec097a5c6e396dfaba2b72c1e6529b41d16cd 100644
+index d8df67925b0d41f6a255937ea596a798c401eea0..0ac2408285b15b0647d27757e00ac60ca84bea20 100644
 --- a/dist/esm/backend.js
 +++ b/dist/esm/backend.js
 @@ -23,7 +23,7 @@ import { commitMessageFormatter, getSlugFormatter, previewUrlFormatter, slugByte
@@ -32,28 +32,33 @@ index d8df67925b0d41f6a255937ea596a798c401eea0..725ec097a5c6e396dfaba2b72c1e6529
  const {
    extractTemplateVars,
    dateParsers,
-@@ -940,12 +940,29 @@ export class Backend {
+@@ -940,12 +940,31 @@ export class Backend {
        return formatData(loadedEntry.data, loadedEntry.file.path, false);
      } else if (hasI18n(collection)) {
        // we need to read all locales files and not just the changes
 -      const path = selectEntryPath(collection, slug);
-+      let path = selectEntryPath(collection, slug);
-+      // A renamed entry keeps its original slug (it names the branch), so the files on the branch
-+      // no longer match the slug's path. Take the path from the changed files instead.
-+      if (collection.get('type') !== FILES) {
-+        const expectedPaths = getFilePaths(collection, extension, path, slug);
-+        if (!dataFiles.some(f => expectedPaths.includes(f.path))) {
-+          const {
-+            structure
-+          } = getI18nInfo(collection);
-+          const changedPath = dataFiles[0].path;
-+          const folder = collection.get('folder');
-+          path = normalizeFilePath(structure, changedPath, getLocaleFromPath(structure, extension, changedPath, folder), folder);
-+        }
+-      const i18nFiles = getI18nDataFiles(collection, extension, path, slug, dataFiles);
+-      let entries = await Promise.all(i18nFiles.map(dataFile => readAndFormatDataFile(dataFile).catch(() => null)));
+-      entries = entries.filter(Boolean);
++      const slugPath = selectEntryPath(collection, slug);
++      const {
++        structure
++      } = getI18nInfo(collection);
++      const folder = collection.get('folder');
++      // A moved or renamed entry keeps its slug (it names the branch), so its files are no longer
++      // where the slug says. Try the paths the branch changed first: some backends can still read
++      // the deleted files at the old path.
++      const movedPaths = dataFiles.map(({
++        path
++      }) => normalizeFilePath(structure, path, getLocaleFromPath(structure, extension, path, folder), folder)).filter(path => path !== slugPath);
++      let entries = [];
++      for (const path of uniq([...movedPaths, slugPath])) {
++        const pathSlug = path === slugPath ? slug : slugFromCustomPath(collection, path);
++        const i18nFiles = getI18nDataFiles(collection, extension, path, pathSlug, dataFiles);
++        const results = await Promise.all(i18nFiles.map(dataFile => readAndFormatDataFile(dataFile).catch(() => null)));
++        entries = results.filter(Boolean);
++        if (entries.length > 0) break;
 +      }
-       const i18nFiles = getI18nDataFiles(collection, extension, path, slug, dataFiles);
-       let entries = await Promise.all(i18nFiles.map(dataFile => readAndFormatDataFile(dataFile).catch(() => null)));
-       entries = entries.filter(Boolean);
        const grouped = await groupEntries(collection, extension, entries);
 -      return grouped[0];
 +      // Keep the branch's slug: it identifies the branch when the entry is saved or opened again
@@ -64,7 +69,7 @@ index d8df67925b0d41f6a255937ea596a798c401eea0..725ec097a5c6e396dfaba2b72c1e6529
      } else {
        const entryWithFormat = await readAndFormatDataFile(dataFiles[0]);
        return entryWithFormat;
-@@ -1131,6 +1148,17 @@ export class Backend {
+@@ -1131,6 +1150,17 @@ export class Backend {
      } else {
        const slug = entryDraft.getIn(['entry', 'slug']);
        const path = entryDraft.getIn(['entry', 'path']);
