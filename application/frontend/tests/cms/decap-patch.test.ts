@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
 const root = join(import.meta.dir, "../..");
-const PATCH_KEY = "decap-cms-core@3.22.0";
+const PATCH_KEY = "decap-cms-core@3.23.0";
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 // decap-cms-core is a transitive dependency, so it is not hoisted under bun's isolated linker (CI).
@@ -26,7 +26,7 @@ describe("decap-cms-core patch (file_name names and renames product files)", () 
 	});
 
 	it("is pinned to the Decap version it was written for", () => {
-		expect(JSON.parse(installed("package.json")).version).toBe("3.22.0");
+		expect(JSON.parse(installed("package.json")).version).toBe("3.23.0");
 	});
 
 	it("is applied to the installed Decap (run bun install if this fails)", () => {
@@ -54,7 +54,8 @@ describe("decap-cms-core patch (file_name names and renames product files)", () 
 	it("opens a renamed entry that is still in editorial workflow (path from the branch's files, slug kept)", () => {
 		const src = installed("dist/esm/backend.js");
 		expect(src).toContain("normalizeFilePath, getLocaleFromPath } from './lib/i18n'");
-		expect(src).toContain("!dataFiles.some(f => expectedPaths.includes(f.path))");
+		// changed files are tried before the slug path, so old files still in the diff do not win
+		expect(src).toContain("uniq([...movedPaths, slugPath])");
 		expect(src).toContain("...grouped[0],\n        slug");
 	});
 
