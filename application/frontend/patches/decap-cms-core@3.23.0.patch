@@ -20,7 +20,7 @@ index 03ab875e32f264258284d837f1e143e13ba23986..99fb779674511f92fadba7e318c98db1
      } catch (error) {
        dispatch(addNotification({
 diff --git a/dist/esm/backend.js b/dist/esm/backend.js
-index 6b3763b8f0de8d925c1b682b9dca2b12a73c10a9..ddc03678f515d792a06a62200f396789bdce0e96 100644
+index d8df67925b0d41f6a255937ea596a798c401eea0..725ec097a5c6e396dfaba2b72c1e6529b41d16cd 100644
 --- a/dist/esm/backend.js
 +++ b/dist/esm/backend.js
 @@ -23,7 +23,7 @@ import { commitMessageFormatter, getSlugFormatter, previewUrlFormatter, slugByte
@@ -32,7 +32,7 @@ index 6b3763b8f0de8d925c1b682b9dca2b12a73c10a9..ddc03678f515d792a06a62200f396789
  const {
    extractTemplateVars,
    dateParsers,
-@@ -940,12 +940,28 @@ export class Backend {
+@@ -940,12 +940,29 @@ export class Backend {
        return formatData(loadedEntry.data, loadedEntry.file.path, false);
      } else if (hasI18n(collection)) {
        // we need to read all locales files and not just the changes
@@ -47,7 +47,8 @@ index 6b3763b8f0de8d925c1b682b9dca2b12a73c10a9..ddc03678f515d792a06a62200f396789
 +            structure
 +          } = getI18nInfo(collection);
 +          const changedPath = dataFiles[0].path;
-+          path = normalizeFilePath(structure, changedPath, getLocaleFromPath(structure, extension, changedPath));
++          const folder = collection.get('folder');
++          path = normalizeFilePath(structure, changedPath, getLocaleFromPath(structure, extension, changedPath, folder), folder);
 +        }
 +      }
        const i18nFiles = getI18nDataFiles(collection, extension, path, slug, dataFiles);
@@ -63,7 +64,7 @@ index 6b3763b8f0de8d925c1b682b9dca2b12a73c10a9..ddc03678f515d792a06a62200f396789
      } else {
        const entryWithFormat = await readAndFormatDataFile(dataFiles[0]);
        return entryWithFormat;
-@@ -1123,6 +1139,17 @@ export class Backend {
+@@ -1131,6 +1148,17 @@ export class Backend {
      } else {
        const slug = entryDraft.getIn(['entry', 'slug']);
        const path = entryDraft.getIn(['entry', 'path']);

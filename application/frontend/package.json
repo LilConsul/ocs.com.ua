@@ -82,6 +82,6 @@
 		"yaml": "^2.9.1"
 	},
 	"patchedDependencies": {
-		"decap-cms-core@3.22.0": "patches/decap-cms-core@3.22.0.patch"
+		"decap-cms-core@3.23.0": "patches/decap-cms-core@3.23.0.patch"
 	}
 }
